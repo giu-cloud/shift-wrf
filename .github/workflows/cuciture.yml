@@ -1,0 +1,222 @@
+name: Cuciture
+
+# F18, punto 2 (Fable, programma di precisione): all'ora di cucitura T = corsa + 15 h, quattro pezzi a 1 km
+# della stessa ora: A finisce a T (da corsa+6, 9 ore); B3 comincia a T con 3 ore di avvio (da corsa+12);
+# B6 con 6 ore di avvio (da corsa+9); C, il riferimento, con 12 ore di avvio (da corsa+3).
+# Domini 9/3/1 km (aree/eolie-scene, ECMWF 0,25°), costa da WorldCover, senza 333 m.
+# GRIB nella release pubblica "cuciture"; confronto e figure nel ramo sonde, cartella cuciture/.
+
+on:
+  workflow_dispatch:
+    inputs:
+      scene:
+        description: "Corse ECMWF delle scene (AAAAMMGG_HH, separate da spazi)"
+        default: "20250112_00 20250301_12 20250313_00 20250524_00 20251226_00 20260508_00"
+      pezzi:
+        description: "Pezzi: A B3 B6 C"
+        default: "A B3 B6 C"
+      paralleli:
+        description: "Lavori insieme al massimo (i 20 dell'account sono condivisi con le altre chat)"
+        default: "6"
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  ETICHETTA: cuciture
+  COSTA: si
+  AVVIO: "3"
+
+jobs:
+  piano:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      matrice: ${{ steps.matrice.outputs.matrice }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install eccodes numpy
+      - name: ECMWF 0,25° delle scene (copia Google)
+        run: |
+          mkdir -p ecmwf
+          for c in ${{ inputs.scene }}; do
+            python strumenti/archivio_ecmwf.py corsa "$c" ecmwf --risoluzione 0p25 --passi 0,3,6,9,12,15,18 --fonte google > "ecmwf/$c.txt" 2>&1 &
+          done
+          wait
+          grep -h -e superficie -e neve -e 'campi in' -e Error ecmwf/*.txt || true
+          for c in ${{ inputs.scene }}; do test -s "ecmwf/ecmwf_0p25_${c}z.grib2" || { echo "manca $c"; tail -5 "ecmwf/$c.txt"; exit 1; }; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ecmwf-scene
+          path: ecmwf/*.grib2
+          retention-days: 5
+      - name: Release cuciture
+        run: |
+          gh release view cuciture >/dev/null 2>&1 || gh release create cuciture --title "Phoenician, cuciture" \
+            --notes "GRIB2 a 1 km del giro delle cuciture (scene passate, ECMWF 0,25°). Dati ECMWF CC BY 4.0; rilievo Copernicus DEM GLO-30; uso del suolo ESA WorldCover 2021 (CC BY 4.0)."
+      - name: Matrice
+        id: matrice
+        run: |
+          python - <<'EOF2' >> "$GITHUB_OUTPUT"
+          import json
+          inizio = {"A": 6, "B3": 12, "B6": 9, "C": 3}
+          ore = {"A": 9, "B3": 4, "B6": 7, "C": 13}
+          scene = "${{ inputs.scene }}".split()
+          pezzi = "${{ inputs.pezzi }}".split()
+          print("matrice=" + json.dumps({"include": [{"scena": s, "versione": p, "inizio": inizio[p], "ore": ore[p]}
+                                                     for s in scene for p in pezzi]}))
+          EOF2
+
+  pezzo:
+    needs: piano
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.paralleli) }}
+      matrix: ${{ fromJSON(needs.piano.outputs.matrice) }}
+    name: ${{ matrix.scena }} ${{ matrix.versione }}
+    env:
+      SCENA: ${{ matrix.scena }}
+      VERSIONE: ${{ matrix.versione }}
+      INIZIO: ${{ matrix.inizio }}
+      ORE: ${{ matrix.ore }}
+      AREA: eolie-scene
+      AREA_DATI: eolie
+      RIS: copdem+default
+      IMMAGINE: ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Contenitore e librerie
+        run: |
+          docker pull -q $IMMAGINE
+          pip install eccodes numpy netCDF4 scipy
+          case "$VERSIONE" in
+            A|B3|B6|C|normale)   echo "MAXDOM=3" >> "$GITHUB_ENV"; echo "INV=no" >> "$GITHUB_ENV"; echo "TARDI=" >> "$GITHUB_ENV"; echo "DOMINI_GRIB=3" >> "$GITHUB_ENV" ;;
+            inviluppo) echo "MAXDOM=3" >> "$GITHUB_ENV"; echo "INV=si" >> "$GITHUB_ENV"; echo "TARDI=" >> "$GITHUB_ENV"; echo "DOMINI_GRIB=3" >> "$GITHUB_ENV" ;;
+            333m)      echo "MAXDOM=4" >> "$GITHUB_ENV"; echo "INV=no" >> "$GITHUB_ENV"; echo "TARDI=4:$AVVIO" >> "$GITHUB_ENV"; echo "DOMINI_GRIB=3,4" >> "$GITHUB_ENV" ;;
+            *) echo "versione sconosciuta: $VERSIONE"; exit 1 ;;
+          esac
+      - uses: actions/download-artifact@v4
+        with:
+          name: ecmwf-scene
+          path: lavoro/ecmwf
+      - name: ECMWF nei file intermedi
+        run: |
+          d="${SCENA%_*}"; h="${SCENA#*_}"
+          ultimo=$(( INIZIO + (ORE + 2) / 3 * 3 ))
+          python strumenti/intermedi.py "lavoro/ecmwf/ecmwf_0p25_${SCENA}z.grib2" lavoro/intermedi "$(seq -s, $INIZIO 3 $ultimo)"
+          rm -rf lavoro/ecmwf
+          echo "T0=$(date -u -d "${d} ${h}:00 +${INIZIO} hours" +%Y-%m-%d_%H)" >> "$GITHUB_ENV"
+          echo "T1=$(date -u -d "${d} ${h}:00 +${ultimo} hours" +%Y-%m-%d_%H)" >> "$GITHUB_ENV"
+      - name: Dati fissi
+        run: |
+          gh release download dati-fissi -p wps_geog_tirreno.tar.gz -p "copdem_${AREA_DATI}.tar.gz" -p "copdem_${AREA_DATI}.npz" -D lavoro
+          gh release download dati-fissi -p "worldcover_${AREA_DATI}.npz" -D lavoro || echo "WorldCover per ${AREA_DATI} non c'è: costa di WPS"
+          mkdir -p lavoro/geog && tar xzf lavoro/wps_geog_tirreno.tar.gz -C lavoro/geog && rm lavoro/wps_geog_tirreno.tar.gz
+          g=$(dirname "$(find lavoro/geog -maxdepth 3 -type d -name topo_gmted2010_30s | head -1)")
+          tar xzf "lavoro/copdem_${AREA_DATI}.tar.gz" -C "$g" && rm "lavoro/copdem_${AREA_DATI}.tar.gz"
+      - name: Catena
+        run: |
+          echo "scena $SCENA, versione $VERSIONE: WRF da $T0 per $ORE ore, $MAXDOM domini, inviluppo $INV, partenza ritardata ${TARDI:-nessuna}"
+          mkdir -p lavoro/registri
+          fase() { docker run --rm --ulimit stack=1073741824:1073741824 -v "$PWD/lavoro:/lavoro" -v "$PWD:/lavoro/repo:ro" $IMMAGINE \
+                     bash /lavoro/repo/strumenti/catena.sh "$1" "$AREA" "$T0" "$T1" "$ORE" "$MAXDOM" "$RIS" "$TARDI"; }
+          inizio=$(date +%s)
+          {
+            fase geogrid || exit 1
+            if [ "$COSTA" = "si" ] && [ -f "lavoro/worldcover_${AREA_DATI}.npz" ]; then
+              sudo chown -R "$(id -u):$(id -g)" lavoro
+              python strumenti/costa.py "lavoro/worldcover_${AREA_DATI}.npz" lavoro/wps/geo_em.d0*.nc > lavoro/registri/costa.md || exit 1
+              cat lavoro/registri/costa.md
+            fi
+            if [ "$INV" = "si" ]; then
+              sudo chown -R "$(id -u):$(id -g)" lavoro
+              python strumenti/inviluppo.py lavoro/wps/geo_em.d03.nc "lavoro/copdem_${AREA_DATI}.npz" || exit 1
+            fi
+            fase metgrid || exit 1
+            fase wrf || exit 1
+          } 2>&1 | tee lavoro/catena.txt
+          echo "fine: $(( $(date +%s) - inizio )) s" | tee -a lavoro/catena.txt
+          sudo chown -R "$(id -u):$(id -g)" lavoro
+          cp lavoro/catena.txt lavoro/registri/
+          w=$(awk '/^wrf: codice/{print $(NF-1)}' lavoro/catena.txt)
+          [ -f lavoro/registri/wrf.rsl.error.0000 ] && python strumenti/tempi_wrf.py lavoro/registri/wrf.rsl.error.0000 "${w:-nan}" lavoro/registri/namelist.input > lavoro/registri/tempi.md || true
+          ls lavoro/uscite/wrfout_d0* >/dev/null 2>&1 && python strumenti/controlla_wrfout.py lavoro/uscite > lavoro/registri/controllo.md || true
+          cat lavoro/registri/tempi.md 2>/dev/null || true
+          grep -q "SUCCESS COMPLETE WRF" lavoro/registri/wrf.rsl.error.0000
+      - name: GRIB2
+        if: always()
+        run: |
+          ls lavoro/uscite/wrfout_d0* >/dev/null 2>&1 || { echo "nessuna uscita"; exit 0; }
+          python strumenti/wrf_grib.py lavoro/uscite lavoro/grib "cuciture_${SCENA}_${VERSIONE}" "$DOMINI_GRIB"
+          cp lavoro/grib/resoconto.md lavoro/registri/grib.md
+          gh release upload cuciture lavoro/grib/*.grb2 --clobber
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: registri-${{ matrix.scena }}-${{ matrix.versione }}
+          path: lavoro/registri/
+          retention-days: 30
+          if-no-files-found: ignore
+      - name: Registri nel ramo sonde
+        if: always()
+        run: |
+          { echo "## $SCENA $VERSIONE"; echo '```'; tail -30 lavoro/catena.txt 2>/dev/null; echo '```'; cat lavoro/registri/tempi.md lavoro/registri/grib.md 2>/dev/null; } >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cartella="cuciture/registri/${SCENA}_${VERSIONE}"
+          mkdir -p /tmp/salva && find lavoro/registri -maxdepth 1 -type f -size -5M -exec cp {} /tmp/salva/ \;
+          for n in 1 2 3 4 5; do
+            git fetch -q origin sonde && git checkout -q -B sonde origin/sonde
+            rm -rf "$cartella"; mkdir -p "$cartella"; cp /tmp/salva/* "$cartella/" 2>/dev/null || true
+            git add cuciture
+            git commit -qm "Cuciture $SCENA $VERSIONE" || { echo "niente da salvare"; exit 0; }
+            git push -q origin sonde && exit 0
+            sleep $(( RANDOM % 20 + 5 ))
+          done
+          echo "non sono riuscito a salvare nel ramo sonde (registri comunque nell'artefatto)"
+
+  confronto:
+    needs: pezzo
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install eccodes numpy scipy matplotlib
+      - name: Confronto
+        run: |
+          mkdir -p grib uscita
+          gh release download cuciture -p "phoenician_cuciture_*_1km.grb2" -D grib
+          gh release download dati-fissi -p copdem_eolie.npz -D .
+          python strumenti/cuciture_confronto.py grib copdem_eolie.npz uscita/cuciture ${{ inputs.scene }}
+          cat uscita/cuciture.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cuciture-confronto
+          path: uscita/
+          retention-days: 30
+      - name: Nel ramo sonde
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5; do
+            git fetch -q origin sonde && git checkout -q -B sonde origin/sonde
+            mkdir -p cuciture && cp uscita/* cuciture/
+            git add cuciture
+            git commit -qm "Cuciture: confronto" || exit 0
+            git push -q origin sonde && exit 0
+            sleep $(( RANDOM % 20 + 5 ))
+          done
