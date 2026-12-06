@@ -42,9 +42,13 @@ def conta(wc, lat, lon):
         lut[k] = v - 1
     lat_c = s0 + (np.arange(classe.shape[0]) + 0.5) * p
     lon_c = w0 + (np.arange(classe.shape[1]) + 0.5) * p
-    # indice di cella più vicino: lungo le colonne la longitudine è lineare, lungo le righe si interpola
-    fj = np.interp(lat_c, lat[:, 0], np.arange(ny), left=-1, right=ny)
-    fi = np.interp(lon_c, lon[0, :], np.arange(nx), left=-1, right=nx)
+    # indice di cella più vicino: lungo le colonne la longitudine è lineare, lungo le righe si interpola.
+    # Gli assi si allungano di una cella per lato, così la cornice del dominio riceve la cella intera
+    # (prima riceveva solo la metà interna e restava fuori dalle celle coperte).
+    def esteso(v):
+        return np.concatenate([[2 * v[0] - v[1]], v, [2 * v[-1] - v[-2]]])
+    fj = np.interp(lat_c, esteso(lat[:, 0]), np.arange(-1, ny + 1), left=-1, right=ny)
+    fi = np.interp(lon_c, esteso(lon[0, :]), np.arange(-1, nx + 1), left=-1, right=nx)
     jj = np.round(fj).astype(np.int64); ii = np.round(fi).astype(np.int64)
     rok = (jj >= 0) & (jj < ny); cok = (ii >= 0) & (ii < nx)
     conti = np.zeros(ny * nx * 21, dtype=np.int64)
@@ -89,7 +93,11 @@ def main():
             conti = conta(wc, lat, lon)
             n = conti.sum(axis=2)
             pieno = np.median(n[n > 0])
-            coperte = n >= 0.9 * pieno
+            # Soglia larga: a 333 m una cella riceve 10 o 11 righe e 13 o 14 colonne di pixel di 1",
+            # quindi celle interne piene arrivano all'84% della mediana (con 0,9 restavano alla costa di WPS).
+            # Una cella coperta per metà decide comunque giusto: se il centro è in mare oltre mezza maglia,
+            # anche la metà coperta è acqua per almeno il 78%.
+            coperte = n >= 0.5 * pieno
             mask0 = np.array(geo["LANDMASK"][0])
             prima = verifica(mask0, lat, lon, wc, dx)
 
