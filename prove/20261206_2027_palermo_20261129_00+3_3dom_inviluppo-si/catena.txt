@@ -1,0 +1,48 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo dei domini fini: copdem+default; partenza ritardata: 3:3
+geogrid: codice 0 in 2 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+geo_em.d03.nc
+# Costa e uso del suolo da WorldCover
+
+| File | Maglia | Celle coperte | Cambiate in terra | Cambiate in mare | Terra falsa prima → dopo | Mare falso prima → dopo |
+|---|---|---|---|---|---|---|
+| geo_em.d01.nc | 3000 m | – | saltato (maglia larga) | | | |
+| geo_em.d02.nc | 1000 m | 11088 di 11088 | 25 | 223 | 112 → 0 | 15 → 0 |
+| geo_em.d03.nc | 333 m | 5796 di 5796 | 4 | 468 | 383 → 0 | 0 → 0 |
+
+Terra falsa: celle segnate terra con il centro in mare vero a più di mezza maglia dalla costa (la prova di Fable chiede 0 dopo). Mare falso: il contrario.
+celle alzate: 331; quota massima nel riquadro 863 → 1089 m; alzata media sulle celle cambiate 123 m
+pendenza massima nel riquadro dopo: 22°
+metgrid: codice 0 in 2 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2026-11-29_03:00:00.nc
+met_em.d01.2026-11-29_06:00:00.nc
+met_em.d01.2026-11-29_09:00:00.nc
+met_em.d01.2026-11-29_12:00:00.nc
+met_em.d02.2026-11-29_03:00:00.nc
+met_em.d02.2026-11-29_06:00:00.nc
+met_em.d02.2026-11-29_09:00:00.nc
+met_em.d02.2026-11-29_12:00:00.nc
+met_em.d03.2026-11-29_06:00:00.nc
+met_em.d03.2026-11-29_09:00:00.nc
+met_em.d03.2026-11-29_12:00:00.nc
+livelli di metgrid: 15
+processori: 4
+ulimit -s non cambiato
+/lavoro/repo/strumenti/catena.sh: line 45: ulimit: stack size: cannot modify limit: Operation not permitted
+real: codice 0 in 3 s
+d03 2026-11-29_06:00:00 Timing for loop #    1 =          0 s.
+d01 2026-11-29_12:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+wrf: codice 0 in 10140 s
+Timing for Writing wrfout_d02_2026-11-29_12:00:00 for domain        2:    0.80169 elapsed seconds
+Timing for main: time 2026-11-29_12:00:00 on domain   1:    7.75452 elapsed seconds
+Timing for Writing wrfout_d01_2026-11-29_12:00:00 for domain        1:    0.77504 elapsed seconds
+d01 2026-11-29_12:00:00 wrf: SUCCESS COMPLETE WRF
+236916056 wrfout_d01_2026-11-29_03_00_00
+945312481 wrfout_d02_2026-11-29_03_00_00
+323724866 wrfout_d03_2026-11-29_06_00_00
+fine: 10160 s
