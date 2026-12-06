@@ -1,0 +1,31 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo per d02 e d03: copdem+default
+geogrid: codice 0 in 3 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+geo_em.d03.nc
+metgrid: codice 0 in 2 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2026-11-21_00:00:00.nc
+met_em.d01.2026-11-21_03:00:00.nc
+met_em.d02.2026-11-21_00:00:00.nc
+met_em.d02.2026-11-21_03:00:00.nc
+met_em.d03.2026-11-21_00:00:00.nc
+met_em.d03.2026-11-21_03:00:00.nc
+livelli di metgrid: 15
+processori: 4
+real: codice 0 in 3 s
+d03 2026-11-21_00:00:00 Timing for loop #    1 =          0 s.
+d01 2026-11-21_03:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+wrf: codice 139 in 128 s
+Timing for main: time 2026-11-21_00:00:18 on domain   3:    0.37952 elapsed seconds
+Timing for main: time 2026-11-21_00:00:18 on domain   2:    2.02005 elapsed seconds
+Timing for main: time 2026-11-21_00:00:18 on domain   1:   16.84183 elapsed seconds
+Timing for main: time 2026-11-21_00:00:20 on domain   3:    0.37745 elapsed seconds
+13229098 wrfout_d01_2026-11-21_00_00_00
+14968077 wrfout_d02_2026-11-21_00_00_00
+7609354 wrfout_d03_2026-11-21_00_00_00
+wrf non è riuscito
+fine: 139 s
