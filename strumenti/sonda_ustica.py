@@ -32,10 +32,51 @@ def direzione(u, v):
     return (math.degrees(math.atan2(-u, -v)) + 360) % 360
 
 
+def candidati_ncei(out):
+    """Codici USAF-WBAN di Ustica dall'elenco delle stazioni del NCEI."""
+    ids = []
+    try:
+        st, b = prendi("https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv", timeout=180)
+        for r in csv.DictReader(io.StringIO(b.decode("utf-8-sig", "replace"))):
+            if "USTICA" in (r.get("STATION NAME") or "").upper():
+                ids.append(r["USAF"] + r["WBAN"])
+                out.append(f"- Elenco NCEI: {r['USAF']}-{r['WBAN']} {r.get('STATION NAME')} ({r.get('LAT')}, {r.get('LON')}), "
+                           f"dal {r.get('BEGIN')} al {r.get('END')}")
+    except Exception as e:
+        out.append(f"- Elenco NCEI: errore {e}")
+    return ids or ["16400099999"]
+
+
+def ustica_meteostat(out):
+    """Ripiego: archivio orario di Meteostat (stazione 16400), CC BY-NC 4.0."""
+    import gzip
+    try:
+        st, b = prendi("https://bulk.meteostat.net/v2/hourly/16400.csv.gz", timeout=180)
+        righe = gzip.decompress(b).decode("utf-8", "replace").splitlines()
+        giorno = [r.split(",") for r in righe if r.startswith("2026-11-29,")]
+        out.append(f"- Meteostat 16400: {len(righe)} righe; il 29/11: {len(giorno)} ore.")
+        if not giorno:
+            return False
+        # colonne: data, ora, temp, dwpt, rhum, prcp, snow, wdir, wspd (km/h), wpgt, pres, tsun, coco
+        out += ["", "| Ora UTC | Da (°) | Nodi | Raffica (nodi) | Temperatura (°C) |", "|---|---|---|---|---|"]
+        for c in giorno:
+            h = int(c[1])
+            if 3 <= h <= 15:
+                kmh = lambda x: f"{float(x) / 1.852:.0f}" if x else "–"
+                out.append(f"| {h:02d}:00 | {c[7] or '–'} | {kmh(c[8])} | {kmh(c[9])} | {c[2] or '–'} |")
+        out.append("")
+        out.append("Dati Meteostat (meteostat.net), licenza CC BY-NC 4.0; derivano dai bollettini SYNOP/METAR.")
+        return True
+    except Exception as e:
+        out.append(f"- Meteostat: errore {e}")
+        return False
+
+
 def ustica_ncei(out):
-    out += ["## 1. Ustica osservata (NCEI Global Hourly)", ""]
-    for sid in ("16400099999",):
-        url = f"https://www.ncei.noaa.gov/data/global-hourly/access/2026/{sid}.csv"
+    out += ["## 1. Ustica osservata", ""]
+    for sid in candidati_ncei(out):
+        url = (f"https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations={sid}"
+               f"&startDate=2026-11-29T00:00:00&endDate=2026-11-29T23:59:59&format=csv")
         try:
             st, b = prendi(url, timeout=180)
         except Exception as e:
@@ -55,8 +96,8 @@ def ustica_ncei(out):
                    f"{len(righe)} righe nel 2026, ultima {righe[-1].get('DATE')}.")
         giorno = [r for r in righe if r["DATE"].startswith("2026-11-29T") and 3 <= int(r["DATE"][11:13]) <= 15]
         if not giorno:
-            out.append("- **Il 29/11 non c'è** (dalle 03 alle 15 UTC).")
-            return
+            out.append(f"- {sid}: il 29/11 non c'è (dalle 03 alle 15 UTC).")
+            continue
         out += ["", "| Ora UTC | Tipo | Da (°) | Nodi | Raffica (nodi) | Temperatura (°C) |", "|---|---|---|---|---|---|"]
         for r in giorno:
             w = r.get("WND", "").split(",")
@@ -71,8 +112,11 @@ def ustica_ncei(out):
             t = r.get("TMP", "").split(",")[0]
             t = f"{int(t) / 10:.1f}" if t and t not in ("+9999", "9999") else "–"
             out.append(f"| {r['DATE'][11:16]} | {r.get('REPORT_TYPE', '').strip()} | {d} | {v} | {raff} | {t} |")
+        out += ["", "Dati NCEI Global Hourly (ISD), dominio pubblico."]
         return
-    out.append("- Ustica non trovata.")
+    out.append("- NCEI: Ustica non trovata il 29/11; provo Meteostat.")
+    if not ustica_meteostat(out):
+        out.append("- **Ustica non trovata.**")
 
 
 def campi_grib(percorso, punti, nomi=("10u", "10v")):
