@@ -1,0 +1,44 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo dei domini fini: copdem+default; partenza ritardata: nessuna
+geogrid: codice 0 in 4 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+geo_em.d03.nc
+# Costa e uso del suolo da WorldCover
+
+| File | Maglia | Celle coperte | Cambiate in terra | Cambiate in mare | Terra falsa prima → dopo | Mare falso prima → dopo |
+|---|---|---|---|---|---|---|
+| geo_em.d01.nc | 9000 m | – | saltato (maglia larga) | | | |
+| geo_em.d02.nc | 3000 m | – | saltato (maglia larga) | | | |
+| geo_em.d03.nc | 1000 m | 15840 di 15840 | 25 | 232 | 113 → 0 | 2 → 0 |
+
+Terra falsa: celle segnate terra con il centro in mare vero a più di mezza maglia dalla costa (la prova di Fable chiede 0 dopo). Mare falso: il contrario.
+metgrid: codice 0 in 3 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2025-03-13_12:00:00.nc
+met_em.d01.2025-03-13_15:00:00.nc
+met_em.d01.2025-03-13_18:00:00.nc
+met_em.d02.2025-03-13_12:00:00.nc
+met_em.d02.2025-03-13_15:00:00.nc
+met_em.d02.2025-03-13_18:00:00.nc
+met_em.d03.2025-03-13_12:00:00.nc
+met_em.d03.2025-03-13_15:00:00.nc
+met_em.d03.2025-03-13_18:00:00.nc
+livelli di metgrid: 14
+processori: 4
+ulimit -s non cambiato
+/lavoro/repo/strumenti/catena.sh: line 45: ulimit: stack size: cannot modify limit: Operation not permitted
+real: codice 0 in 4 s
+d03 2025-03-13_12:00:00 Timing for loop #    1 =          1 s.
+d01 2025-03-13_18:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+wrf: codice 0 in 4247 s
+Timing for main: time 2025-03-13_16:00:18 on domain   3:    0.91931 elapsed seconds
+Timing for main: time 2025-03-13_16:00:18 on domain   2:   14.34571 elapsed seconds
+Timing for main: time 2025-03-13_16:00:18 on domain   1:   24.84889 elapsed seconds
+d01 2025-03-13_16:00:18 wrf: SUCCESS COMPLETE WRF
+17107269 wrfout_d01_2025-03-13_12_00_00
+120731156 wrfout_d02_2025-03-13_12_00_00
+529534900 wrfout_d03_2025-03-13_12_00_00
+fine: 4267 s
