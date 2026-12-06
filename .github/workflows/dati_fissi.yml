@@ -1,0 +1,40 @@
+name: Dati fissi WPS
+
+# Scarica una volta il pacchetto dei dati fissi di WPS (2,6 GB) da NCAR,
+# tiene solo i tasselli sul Tirreno e li salva nella release "dati-fissi".
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  dati:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Spazio su disco
+        run: df -h / | tail -1
+      - name: Scarica il pacchetto di NCAR
+        run: |
+          curl -fsSL --retry 3 -o geog.tar.gz https://www2.mmm.ucar.edu/wrf/src/wps_files/geog_high_res_mandatory.tar.gz
+          ls -l geog.tar.gz
+      - name: Ritaglia sul Tirreno
+        run: |
+          python3 strumenti/dati_fissi.py geog.tar.gz geog
+          rm -f geog.tar.gz
+          du -sh geog/*/* | sort -h | tail -30
+          tar czf wps_geog_tirreno.tar.gz -C geog .
+          ls -l wps_geog_tirreno.tar.gz
+      - name: Salva nella release dati-fissi
+        run: |
+          gh release view dati-fissi >/dev/null 2>&1 || gh release create dati-fissi --latest=false \
+            --title "Dati fissi di WPS, ritagliati sul Tirreno" \
+            --notes "Dal pacchetto geog_high_res_mandatory di WPS (NCAR/UCAR), solo i tasselli tra 33 e 47 N e tra 5 e 21,5 E. Ogni insieme di dati ha la sua licenza e la sua fonte, descritte da NCAR: https://www2.mmm.ucar.edu/wrf/users/download/get_sources_wps_geog.html"
+          gh release upload dati-fissi wps_geog_tirreno.tar.gz --clobber
+          echo "## Dati fissi" >> "$GITHUB_STEP_SUMMARY"
+          ls -l wps_geog_tirreno.tar.gz >> "$GITHUB_STEP_SUMMARY"
