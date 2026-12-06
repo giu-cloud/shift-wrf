@@ -1,0 +1,24 @@
+name: Sonda Ginostra
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sonda
+        run: python3 strumenti/sonda_ginostra.py | tee ginostra.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Nel ramo sonde
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp ginostra.md /tmp/
+          git fetch -q origin sonde && git checkout -q -B sonde origin/sonde
+          mkdir -p stazioni && cp /tmp/ginostra.md "stazioni/ginostra_$(date -u +%Y%m%d_%H%M).md"
+          git add stazioni && git commit -qm "Sonda Ginostra" && git push -q origin sonde || true
