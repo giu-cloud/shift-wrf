@@ -96,25 +96,30 @@ def ora_vera(p):
     a = p["giorno"] + dt.timedelta(hours=ora - 2)
     b = p["giorno"] + dt.timedelta(hours=ora + 2)
     filtro = (f"Collection/Name eq 'SENTINEL-1' and "
-              f"OData.CSC.Intersects(area=geography'SRID=4326;POINT({CENTRO[1]} {CENTRO[0]})') and "
+              f"OData.CSC.Intersects(area=geography'SRID=4326;POLYGON(({AREA[2]} {AREA[0]},{AREA[3]} {AREA[0]},"
+              f"{AREA[3]} {AREA[1]},{AREA[2]} {AREA[1]},{AREA[2]} {AREA[0]}))') and "
               f"ContentDate/Start gt {a:%Y-%m-%dT%H:%M:%S}.000Z and ContentDate/Start lt {b:%Y-%m-%dT%H:%M:%S}.000Z")
     url = CDSE + "?" + urllib.parse.urlencode({"$filter": filtro, "$orderby": "ContentDate/Start", "$top": "50"})
     try:
         d = json.loads(prendi(url, tentativi=3))
     except Exception as e:
         return None, f"catalogo: {e}"
-    candidati = []
+    # le fette IW (circa 25 s l'una) dello stesso tipo che toccano l'area: ora media del tratto
+    fette = {}
     for v in d.get("value", []):
         nome = v.get("Name", "")
         if not nome.startswith(p["piattaforma"]) or "_IW_" not in nome:
             continue
+        tipo = nome.split("_")[2]          # GRDH, SLC_, OCN_, RAW_
         s = dt.datetime.fromisoformat(v["ContentDate"]["Start"].replace("Z", "+00:00")).replace(tzinfo=None)
         e = dt.datetime.fromisoformat(v["ContentDate"]["End"].replace("Z", "+00:00")).replace(tzinfo=None)
-        candidati.append((s + (e - s) / 2, nome))
-    if not candidati:
+        fette.setdefault(tipo, []).append((s, e, nome))
+    if not fette:
         return None, "nessun prodotto IW nel catalogo"
-    candidati.sort()
-    return candidati[0][0], candidati[0][1]
+    tipo = next((t for t in ("GRDH", "OCN", "SLC") if t in fette), next(iter(fette)))
+    inizio = min(x[0] for x in fette[tipo])
+    fine = max(x[1] for x in fette[tipo])
+    return inizio + (fine - inizio) / 2, f"{tipo} {len(fette[tipo])} fette, {inizio:%H:%M:%S}-{fine:%H:%M:%S}"
 
 
 # ------------------------------------------------------------------ ECMWF
