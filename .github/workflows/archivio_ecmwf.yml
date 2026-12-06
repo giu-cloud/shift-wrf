@@ -1,0 +1,67 @@
+name: Archivio ECMWF
+
+# Ogni 6 ore archivia le corse 00 e 12 di ECMWF (0,1°) appena complete,
+# ritagliate sul Tirreno, in una release per mese (ecmwf-AAAA-MM).
+# A mano si possono archiviare corse vecchie dalla copia su AWS.
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      corse:
+        description: "Corse da archiviare, per esempio 20261121_00 20261121_12. Vuoto: le corse nuove del portale."
+        required: false
+        default: ""
+
+concurrency:
+  group: archivio-ecmwf
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  archivio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Librerie
+        run: pip install eccodes numpy
+      - name: Quali corse
+        id: piano
+        env:
+          CORSE: ${{ inputs.corse }}
+        run: python strumenti/archivio_ecmwf.py pianifica
+      - name: Scarica, ritaglia, salva
+        if: steps.piano.outputs.corse != ''
+        env:
+          CORSE: ${{ steps.piano.outputs.corse }}
+        run: |
+          fallite=""
+          for c in $CORSE; do
+            if ! python strumenti/archivio_ecmwf.py corsa "$c" uscita; then
+              echo "::error::corsa $c non riuscita"
+              fallite="$fallite $c"
+              continue
+            fi
+            d="${c%_*}"
+            tag="ecmwf-${d:0:4}-${d:4:2}"
+            if ! gh release view "$tag" >/dev/null 2>&1; then
+              gh release create "$tag" --title "ECMWF 0,1° ritagliato, ${d:0:4}-${d:4:2}" \
+                --notes-file strumenti/nota_release.md --latest=false
+            fi
+            gh release upload "$tag" "uscita/ecmwf_0p1_${c}z.grib2" "uscita/ecmwf_0p1_${c}z.json" --clobber
+            cat "uscita/ecmwf_0p1_${c}z.md" >> "$GITHUB_STEP_SUMMARY"
+            rm -f "uscita/ecmwf_0p1_${c}z.grib2"
+          done
+          if [ -n "$fallite" ]; then
+            echo "Non riuscite:$fallite" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi

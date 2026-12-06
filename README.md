@@ -5,7 +5,8 @@ Un modello meteo occasionale per piccole aree di regata: WRF 4.8 con la fisica d
 In costruzione. Che cosa c'è adesso:
 
 - `strumenti/ritaglio.py`: ritaglia campi GRIB2 su griglia regolare lat/lon.
-- `strumenti/sonda_ecmwf.py` e il flusso "Sonda ECMWF": controllano che cosa offrono i dati aperti ECMWF.
+- `strumenti/sonda_ecmwf.py` e il flusso "Sonda ECMWF": controllano che cosa offrono i dati aperti ECMWF (rapporti nel ramo `sonde`).
+- `strumenti/archivio_ecmwf.py` e il flusso "Archivio ECMWF": ogni 6 ore archiviano le corse 00 e 12 di ECMWF a 0,1°, ritagliate sul Tirreno (35-45 N, 7-19,5 E), passi 0-60 h, nelle release `ecmwf-AAAA-MM`.
 
 ## Dati e licenze
 
