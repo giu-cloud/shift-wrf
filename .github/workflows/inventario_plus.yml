@@ -1,0 +1,63 @@
+name: Inventario Plus
+
+# Inventario per Phoenician Plus (richiesta F5): clima delle classi, scene del
+# radar, stazioni, pendenze delle isole, stato del contenitore. Nessuna corsa di WRF.
+# Il rapporto va nel ramo "sonde", cartella inventario/.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  inventario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Librerie
+        run: pip install numpy rasterio && mkdir -p uscita
+      - name: Clima delle classi
+        run: python strumenti/inventario_plus.py clima uscita || echo "clima non riuscito" >> uscita/errori.txt
+      - name: Scene della cassaforte
+        run: python strumenti/inventario_plus.py scene uscita || echo "scene non riuscite" >> uscita/errori.txt
+      - name: Stazioni
+        run: python strumenti/inventario_plus.py stazioni uscita || echo "stazioni non riuscite" >> uscita/errori.txt
+      - name: Pendenze delle isole
+        run: python strumenti/inventario_plus.py rilievo uscita || echo "rilievo non riuscito" >> uscita/errori.txt
+      - name: Contenitore visto da fuori
+        run: |
+          mkdir -p uscita
+          {
+            echo "# Il contenitore visto senza credenziali"
+            echo
+            docker logout ghcr.io >/dev/null 2>&1 || true
+            if docker pull -q ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1 >/dev/null 2>&1; then
+              echo "- Scaricabile senza credenziali: il package è **pubblico**."
+              echo "- Dimensione aperta: $(docker image inspect ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1 --format '{{.Size}}' | awk '{printf "%.0f MB", $1/1e6}')"
+            else
+              echo "- **Non** scaricabile senza credenziali: il package è privato."
+            fi
+          } > uscita/contenitore.md
+          cat uscita/contenitore.md
+      - name: Salva nel ramo sonde
+        if: always()
+        run: |
+          giorno=$(date -u +%Y%m%d_%H%M)
+          cat uscita/*.md > riassunto.md 2>/dev/null || true
+          cat riassunto.md >> "$GITHUB_STEP_SUMMARY" || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin sonde
+          git checkout -B sonde origin/sonde
+          mkdir -p "inventario/$giorno"
+          cp uscita/* "inventario/$giorno/" 2>/dev/null || true
+          git add inventario
+          git commit -m "Inventario Plus $giorno"
+          git push origin sonde

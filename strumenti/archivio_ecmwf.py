@@ -8,13 +8,14 @@ Due comandi:
         00 e 12 complete sul portale ECMWF e non ancora nelle release.
         Scrive l'elenco in GITHUB_OUTPUT (chiave "corse").
 
-    python archivio_ecmwf.py corsa AAAAMMGG_HH CARTELLA [--fonte auto|portale|aws]
+    python archivio_ecmwf.py corsa AAAAMMGG_HH CARTELLA [--fonte auto|portale|google|aws]
         Scarica i campi di una corsa (passi PASSI), li ritaglia sul RIQUADRO
         e scrive CARTELLA/ecmwf_0p1_AAAAMMGG_HHz.grib2 più un riassunto
         .json e .md. Si ferma con errore se manca qualcosa che serve a WRF.
 
-Fonti: il portale data.ecmwf.int tiene circa 4 giorni; la copia su AWS
-(bucket ecmwf-forecasts) tiene lo 0,1° dal 21/10/2026.
+Fonti: il portale data.ecmwf.int tiene circa 4 giorni; le copie su Google e AWS
+tengono lo 0,1° dal 21/10/2026. Dal runner AWS risponde 503, quindi per le corse
+vecchie si usa Google.
 Dati: © ECMWF, licenza CC BY 4.0.
 """
 
@@ -30,6 +31,7 @@ import urllib.request
 
 PORTALE = "https://data.ecmwf.int/forecasts"
 AWS = "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com"
+GOOGLE = "https://storage.googleapis.com/ecmwf-open-data"  # dal runner AWS risponde 503, Google no (prova di Lens)
 UA = {"User-Agent": "giu-cloud-shift-wrf-archivio"}
 
 RIQUADRO = (35.0, 45.0, 7.0, 19.5)  # sud, nord, ovest, est: tutto il Tirreno
@@ -79,7 +81,7 @@ def esiste(url):
 
 
 def cartella(fonte, data, ora):
-    base = PORTALE if fonte == "portale" else AWS
+    base = {"portale": PORTALE, "aws": AWS, "google": GOOGLE}[fonte]
     return f"{base}/{data}/{ora}z/ifs/0p1/oper"
 
 
@@ -114,7 +116,7 @@ def scegli_fonte(data, ora, fonte):
         return fonte
     if esiste(f"{cartella('portale', data, ora)}/{nome_file(data, ora, 0, 'pl', 'index')}"):
         return "portale"
-    return "aws"
+    return "google"
 
 
 def archivia_corsa(corsa, uscita, fonte="auto"):
