@@ -394,6 +394,30 @@ def stazioni(uscita):
                              f"{r['BEGIN']} | {r['END']} |")
         dati["isd"] = lista
         righe.append("")
+        # quante misure di vento negli anni del radar
+        righe += ["### Misure di vento per anno (ISD, file global-hourly)", "",
+                  "| Stazione | 2024 | 2025 | 2026 | Ore tipiche |", "|---|---|---|---|---|"]
+        conteggi = {}
+        for r in lista:
+            codice = f"{r['USAF']}{r['WBAN']}"
+            celle, ore = [], {}
+            for anno in (2024, 2025, 2026):
+                try:
+                    testo2 = prendi(f"https://www.ncei.noaa.gov/data/global-hourly/access/{anno}/{codice}.csv",
+                                    tentativi=2).decode("latin-1")
+                    righe2 = list(csv.DictReader(io.StringIO(testo2)))
+                    buone = [x for x in righe2 if x.get("WND", "").split(",")[3:4] != ["9999"]]
+                    celle.append(str(len(buone)))
+                    for x in buone:
+                        h = x["DATE"][11:13]
+                        ore[h] = ore.get(h, 0) + 1
+                except Exception:
+                    celle.append("0")
+            tipiche = ", ".join(sorted(ore, key=lambda k: -ore[k])[:8])
+            conteggi[codice] = celle
+            righe.append(f"| {r['STATION NAME']} | " + " | ".join(celle) + f" | {tipiche} |")
+        dati["isd_conteggi"] = conteggi
+        righe.append("")
     except Exception as ex:
         righe.append(f"ISD non raggiungibile: {ex}")
     try:
