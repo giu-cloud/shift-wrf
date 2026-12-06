@@ -25,6 +25,9 @@ on:
       area:
         description: "Area (cartella in aree/)"
         default: "eolie"
+      costa:
+        description: "Costa e uso del suolo da WorldCover sui domini fini (si o no)"
+        default: "si"
 
 permissions:
   contents: write
@@ -41,6 +44,7 @@ jobs:
       RIS: ${{ inputs.rilievo }}
       INVILUPPO: ${{ inputs.inviluppo }}
       AREA: ${{ inputs.area }}
+      COSTA: ${{ inputs.costa }}
       IMMAGINE: ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1
     steps:
       - uses: actions/checkout@v4
@@ -50,7 +54,7 @@ jobs:
       - name: Contenitore e librerie
         run: |
           docker pull -q $IMMAGINE
-          pip install eccodes numpy netCDF4
+          pip install eccodes numpy netCDF4 scipy
       - name: ECMWF nei file intermedi
         run: |
           d="${CORSA%_*}"
@@ -64,6 +68,7 @@ jobs:
       - name: Dati fissi
         run: |
           gh release download dati-fissi -p wps_geog_tirreno.tar.gz -p "copdem_${AREA}.tar.gz" -p "copdem_${AREA}.npz" -D lavoro
+          gh release download dati-fissi -p "worldcover_${AREA}.npz" -D lavoro || echo "WorldCover per ${AREA} non c'è: costa di WPS"
           mkdir -p lavoro/geog && tar xzf lavoro/wps_geog_tirreno.tar.gz -C lavoro/geog && rm lavoro/wps_geog_tirreno.tar.gz
           g=$(dirname "$(find lavoro/geog -maxdepth 3 -type d -name topo_gmted2010_30s | head -1)")
           tar xzf "lavoro/copdem_${AREA}.tar.gz" -C "$g" && rm "lavoro/copdem_${AREA}.tar.gz"
@@ -76,6 +81,11 @@ jobs:
           inizio=$(date +%s)
           {
             fase geogrid || exit 1
+            if [ "$COSTA" = "si" ] && [ -f "lavoro/worldcover_${AREA}.npz" ]; then
+              sudo chown -R "$(id -u):$(id -g)" lavoro
+              python strumenti/costa.py "lavoro/worldcover_${AREA}.npz" lavoro/wps/geo_em.d0*.nc > lavoro/registri/costa.md || exit 1
+              cat lavoro/registri/costa.md
+            fi
             if [ "$INVILUPPO" = "si" ] || [ "$INVILUPPO" = "sì" ]; then
               sudo chown -R "$(id -u):$(id -g)" lavoro
               python strumenti/inviluppo.py lavoro/wps/geo_em.d02.nc "lavoro/copdem_${AREA}.npz" || exit 1
