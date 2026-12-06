@@ -98,6 +98,16 @@ def main():
             # Una cella coperta per metà decide comunque giusto: se il centro è in mare oltre mezza maglia,
             # anche la metà coperta è acqua per almeno il 78%.
             coperte = n >= 0.5 * pieno
+            if not coperte.all():
+                # Blocco (Fable, F19): niente costa di WPS tenuta in silenzio. Se WorldCover non copre
+                # tutto il dominio fine, la corsa si ferma: va rifatto worldcover_<area>.npz più largo.
+                righe.append(f"| {percorso.split('/')[-1]} | {dx:.0f} m | {int(coperte.sum())} di {coperte.size} | "
+                             f"FERMO: celle non coperte da WorldCover | | | |")
+                print("\n".join(righe))
+                jj, ii = np.where(~coperte)
+                sys.exit(f"costa.py: {int((~coperte).sum())} celle di {percorso} non coperte da WorldCover "
+                         f"(lat {lat[jj, ii].min():.3f}-{lat[jj, ii].max():.3f}, "
+                         f"lon {lon[jj, ii].min():.3f}-{lon[jj, ii].max():.3f})")
             mask0 = np.array(geo["LANDMASK"][0])
             prima = verifica(mask0, lat, lon, wc, dx)
 

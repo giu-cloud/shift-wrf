@@ -99,9 +99,10 @@ jobs:
           inizio=$(date +%s)
           {
             fase geogrid || exit 1
-            if [ "$COSTA" = "si" ] && [ -f "lavoro/worldcover_${AREA}.npz" ]; then
+            if [ "$COSTA" = "si" ]; then
+              [ -f "lavoro/worldcover_${AREA}.npz" ] || { echo "Costa chiesta ma worldcover_${AREA}.npz non c'è: fermo (niente costa di WPS in silenzio)"; exit 1; }
               sudo chown -R "$(id -u):$(id -g)" lavoro
-              python strumenti/costa.py "lavoro/worldcover_${AREA}.npz" lavoro/wps/geo_em.d0*.nc > lavoro/registri/costa.md || exit 1
+              python strumenti/costa.py "lavoro/worldcover_${AREA}.npz" lavoro/wps/geo_em.d0*.nc > lavoro/registri/costa.md || { cat lavoro/registri/costa.md; exit 1; }
               cat lavoro/registri/costa.md
             fi
             if [ "$INVILUPPO" = "si" ] || [ "$INVILUPPO" = "sì" ]; then
