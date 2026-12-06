@@ -272,14 +272,24 @@ def clima(uscita):
 # ------------------------------------------------------------------ scene
 
 def file_radar_eolie(token):
-    req = urllib.request.Request("https://api.github.com/repos/giu-cloud/lens/releases/tags/radar",
-                                 headers={**UA, "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        rel = json.load(r)
-    nomi = [a["name"] for a in rel.get("assets", [])]
-    print(f"release radar: {len(nomi)} file; primi: {nomi[:40]}", flush=True)
-    return [(a["name"], a["browser_download_url"]) for a in rel.get("assets", []) if "eolie" in a["name"].lower()
-            and a["name"].endswith(".npz")]
+    """I file del radar sulle Eolie: release costa-sar di shift-grib (le 10 aree di partenza) o radar di lens."""
+    trovati = []
+    for repo, tag in (("giu-cloud/shift-grib", "costa-sar"), ("giu-cloud/lens", "radar")):
+        req = urllib.request.Request(f"https://api.github.com/repos/{repo}/releases/tags/{tag}",
+                                     headers={**UA, "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                rel = json.load(r)
+        except Exception as e:
+            print(f"{repo} {tag}: {e}", flush=True)
+            continue
+        nomi = [a["name"] for a in rel.get("assets", [])]
+        print(f"{repo} {tag}: {len(nomi)} file; con eolie: {[n for n in nomi if 'eolie' in n.lower()]}", flush=True)
+        trovati += [(f"{repo}:{a['name']}", a["browser_download_url"]) for a in rel.get("assets", [])
+                    if "eolie" in a["name"].lower() and a["name"].endswith(".npz")]
+        if trovati:
+            break
+    return trovati
 
 
 def corsa_17h(t):
@@ -319,7 +329,7 @@ def scene(uscita):
         righe.append(f"Release `radar` di `giu-cloud/lens` non leggibile: {e}")
         scrivi(uscita, "scene", righe, {})
         return
-    righe.append(f"- File del radar (release `radar` di `giu-cloud/lens`): {', '.join(n for n, _ in files)}")
+    righe.append(f"- File del radar: {', '.join(n for n, _ in files)}")
     tutti = []
     for nome, url in files:
         z = np.load(io.BytesIO(prendi(url)), allow_pickle=False)
