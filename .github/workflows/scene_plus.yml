@@ -1,0 +1,47 @@
+name: Scene Plus
+
+# Liste delle scene per Phoenician Plus (F10): ora vera dal catalogo Copernicus,
+# vento ECMWF all'ora del passaggio, sorteggi con seme fisso. Più l'ultimo
+# tentativo sui dati di Stromboli e Salina in GHCNh. Rapporto nel ramo "sonde".
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Librerie e serie GFS dell'inventario
+        run: |
+          pip install numpy eccodes
+          git fetch origin sonde
+          git show origin/sonde:inventario/20261206_1152/serie_L.npz > serie_L.npz
+          mkdir -p uscita
+      - name: Liste delle scene
+        run: python strumenti/scene_plus.py serie_L.npz uscita
+      - name: Stromboli e Salina in GHCNh
+        if: always()
+        run: python strumenti/stromboli_ghcnh.py uscita/stazioni_ghcnh.md || true
+      - name: Salva nel ramo sonde
+        if: always()
+        run: |
+          giorno=$(date -u +%Y%m%d_%H%M)
+          cat uscita/*.md >> "$GITHUB_STEP_SUMMARY" || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B sonde origin/sonde
+          mkdir -p "scene/$giorno"
+          cp uscita/* "scene/$giorno/" 2>/dev/null || true
+          git add scene
+          git commit -m "Scene Plus $giorno"
+          git push origin sonde
