@@ -30,20 +30,20 @@ def main():
     righe = ["# Velocità di WRF sul runner", "",
              "| Dominio | Passi | Secondi (somma) | Media per passo (s) | Media senza i primi 10 | Ore simulate |",
              "|---|---|---|---|---|---|"]
-    ore_sim = None
-    secondi_ora = 0.0
+    # Il tempo di un passo di d01 comprende i passi dei domini annidati: il totale è d01.
     passi_punti_ora = 0.0
     for d in sorted(per_dom):
         v = per_dom[d]
         dopo = v[10:] if len(v) > 20 else v
         ore = len(v) * PASSO[d] / 3600
-        ore_sim = ore if d == 1 else ore_sim
         media = sum(dopo) / len(dopo)
         righe.append(f"| d0{d} | {len(v)} | {sum(v):.0f} | {sum(v) / len(v):.3f} | {media:.3f} | {ore:.2f} |")
-        secondi_ora += media * 3600 / PASSO[d]
         passi_punti_ora += PUNTI[d] * 3600 / PASSO[d]
+    v1 = per_dom[1][10:] if len(per_dom[1]) > 20 else per_dom[1]
+    secondi_ora = sum(v1) / len(v1) * 3600 / PASSO[1]
     righe += ["", f"- Scrittura dei file: {scrittura:.0f} s in tutto.",
               f"- Tempo di WRF misurato dal flusso: {totale:.0f} s (comprese le tabelle di Thompson e l'avvio).",
+              "- Il tempo di un passo di d01 comprende quelli dei domini annidati: il totale è quello di d01.",
               f"- **Calcolo per ora di previsione (a regime): {secondi_ora / 60:.1f} minuti di runner.**",
               f"- **Costante: {1e6 * secondi_ora / passi_punti_ora:.2f} µs per punto e per passo** "
               f"(stima della fase 0: 3, forchetta 2-4,5, più il 20% di contorno).",

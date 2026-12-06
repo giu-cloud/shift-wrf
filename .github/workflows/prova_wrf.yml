@@ -1,7 +1,8 @@
 name: Prova WRF
 
-# Passi 3 e 4: la catena intera su una corsa dell'archivio (geogrid, metgrid, real,
-# wrf) e la velocità vera sul runner. Registri nel ramo "sonde", cartella prove/.
+# Passi 3 e 4: la catena intera su una corsa dell'archivio (geogrid, inviluppo se
+# chiesto, metgrid, real, wrf), la velocità vera e un controllo delle uscite.
+# Registri nel ramo "sonde", cartella prove/; uscite come artefatto per 14 giorni.
 
 on:
   workflow_dispatch:
@@ -15,6 +16,12 @@ on:
       max_dom:
         description: "Domini (2 = 3 km e 1 km; 3 = anche 333 m)"
         default: "2"
+      rilievo:
+        description: "Rilievo per 1 km e 333 m (copdem+default oppure default)"
+        default: "copdem+default"
+      inviluppo:
+        description: "Rilievo a inviluppo sul 1 km (si o no)"
+        default: "no"
       area:
         description: "Area (cartella in aree/)"
         default: "eolie"
@@ -31,7 +38,10 @@ jobs:
       CORSA: ${{ inputs.corsa }}
       ORE: ${{ inputs.ore }}
       MAXDOM: ${{ inputs.max_dom }}
+      RIS: ${{ inputs.rilievo }}
+      INVILUPPO: ${{ inputs.inviluppo }}
       AREA: ${{ inputs.area }}
+      IMMAGINE: ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,8 +49,8 @@ jobs:
           python-version: "3.12"
       - name: Contenitore e librerie
         run: |
-          docker pull -q ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1
-          pip install eccodes numpy
+          docker pull -q $IMMAGINE
+          pip install eccodes numpy netCDF4
       - name: ECMWF nei file intermedi
         run: |
           d="${CORSA%_*}"
@@ -53,44 +63,54 @@ jobs:
           echo "T1=$(date -u -d "${d} ${CORSA#*_}:00 +${ultimo} hours" +%Y-%m-%d_%H)" >> "$GITHUB_ENV"
       - name: Dati fissi
         run: |
-          gh release download dati-fissi -p wps_geog_tirreno.tar.gz -D lavoro
+          gh release download dati-fissi -p wps_geog_tirreno.tar.gz -p "copdem_${AREA}.tar.gz" -p "copdem_${AREA}.npz" -D lavoro
           mkdir -p lavoro/geog && tar xzf lavoro/wps_geog_tirreno.tar.gz -C lavoro/geog && rm lavoro/wps_geog_tirreno.tar.gz
-          du -sh lavoro/geog
+          g=$(dirname "$(find lavoro/geog -maxdepth 3 -type d -name topo_gmted2010_30s | head -1)")
+          tar xzf "lavoro/copdem_${AREA}.tar.gz" -C "$g" && rm "lavoro/copdem_${AREA}.tar.gz"
+          ls "$g" | tr '\n' ' '; echo; du -sh lavoro/geog
       - name: Catena
         run: |
           mkdir -p lavoro/registri
+          fase() { docker run --rm -v "$PWD/lavoro:/lavoro" -v "$PWD:/lavoro/repo:ro" $IMMAGINE \
+                     bash /lavoro/repo/strumenti/catena.sh "$1" "$AREA" "$T0" "$T1" "$ORE" "$MAXDOM" "$RIS"; }
           inizio=$(date +%s)
-          docker run --rm -v "$PWD/lavoro:/lavoro" -v "$PWD:/lavoro/repo:ro" \
-            ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1 bash /lavoro/repo/strumenti/catena.sh "$AREA" "$T0" "$T1" "$ORE" "$MAXDOM" \
-            2>&1 | tee lavoro/catena.txt
+          {
+            fase geogrid || exit 1
+            if [ "$INVILUPPO" = "si" ] || [ "$INVILUPPO" = "sì" ]; then
+              sudo chown -R "$(id -u):$(id -g)" lavoro
+              python strumenti/inviluppo.py lavoro/wps/geo_em.d02.nc "lavoro/copdem_${AREA}.npz" || exit 1
+            fi
+            fase metgrid || exit 1
+            fase wrf || exit 1
+          } 2>&1 | tee lavoro/catena.txt
           echo "fine: $(( $(date +%s) - inizio )) s" | tee -a lavoro/catena.txt
           sudo chown -R "$(id -u):$(id -g)" lavoro
           cp lavoro/catena.txt lavoro/registri/
           w=$(awk '/^wrf: codice/{print $(NF-1)}' lavoro/catena.txt)
           [ -f lavoro/registri/wrf.rsl.error.0000 ] && python strumenti/tempi_wrf.py lavoro/registri/wrf.rsl.error.0000 "${w:-nan}" > lavoro/registri/tempi.md || true
-          cat lavoro/registri/tempi.md 2>/dev/null || true
+          ls lavoro/uscite/wrfout_d0* >/dev/null 2>&1 && python strumenti/controlla_wrfout.py lavoro/uscite > lavoro/registri/controllo.md || true
+          cat lavoro/registri/tempi.md lavoro/registri/controllo.md 2>/dev/null || true
           grep -q "SUCCESS COMPLETE WRF" lavoro/registri/wrf.rsl.error.0000
       - name: Uscite di WRF
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: wrfout-${{ inputs.corsa }}
-          path: lavoro/wrf/wrfout_d0*
+          name: wrfout-${{ inputs.corsa }}-${{ inputs.max_dom }}dom-inviluppo-${{ inputs.inviluppo }}
+          path: lavoro/uscite/
           retention-days: 14
           if-no-files-found: ignore
       - name: Salva i registri nel ramo sonde
         if: always()
         run: |
-          set -x
           giorno=$(date -u +%Y%m%d_%H%M)
-          { echo "## Prova WRF $CORSA, $ORE h, $MAXDOM domini"; echo '```'; tail -40 lavoro/catena.txt 2>/dev/null; echo '```'; cat lavoro/registri/tempi.md 2>/dev/null; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "## Prova WRF $CORSA, $ORE h, $MAXDOM domini, rilievo $RIS, inviluppo $INVILUPPO"; echo '```'; tail -40 lavoro/catena.txt 2>/dev/null; echo '```'; cat lavoro/registri/tempi.md lavoro/registri/controllo.md 2>/dev/null; } >> "$GITHUB_STEP_SUMMARY"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin sonde
           git checkout -B sonde origin/sonde
-          mkdir -p "prove/$giorno"
-          find lavoro/registri -maxdepth 1 -type f -size -5M -exec cp {} "prove/$giorno/" \;
-          [ -d lavoro/registri/real_rsl ] && cp lavoro/registri/real_rsl/rsl.error.0000 "prove/$giorno/real_rsl.error.0000" || true
+          cartella="prove/${giorno}_${MAXDOM}dom_inviluppo-${INVILUPPO}"
+          mkdir -p "$cartella"
+          find lavoro/registri -maxdepth 1 -type f -size -5M -exec cp {} "$cartella/" \;
           git add prove
           git commit -m "Prova WRF $giorno" || { echo "niente da salvare"; exit 0; }
-          git push origin sonde
+          git push origin sonde || { git pull --rebase origin sonde && git push origin sonde; }

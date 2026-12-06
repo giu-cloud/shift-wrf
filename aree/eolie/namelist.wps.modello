@@ -15,7 +15,7 @@
  j_parent_start    =   1,  31,  38,
  e_we              = 111, 133,  91,
  e_sn              = 101, 121,  91,
- geog_data_res     = 'default', 'default', 'default',
+ geog_data_res     = 'default', '{RIS}', '{RIS}',
  dx = 3000,
  dy = 3000,
  map_proj  = 'mercator',
@@ -24,7 +24,7 @@
  truelat1  = 38.5,
  stand_lon = 14.85,
  geog_data_path = '{GEOG}',
- opt_geogrid_tbl_path = '/opt/phoenician/wps/geogrid/',
+ opt_geogrid_tbl_path = '{TABELLA_GEOGRID}',
 /
 
 &ungrib
