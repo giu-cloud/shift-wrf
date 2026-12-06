@@ -1,0 +1,46 @@
+name: Contenitore WRF
+
+# Compila WRF e WPS una volta e salva l'immagine nei Packages del deposito
+# (ghcr.io/giu-cloud/shift-wrf). Si lancia a mano, o quando cambia contenitore/.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["contenitore/**"]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  costruisci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Compila e salva
+        uses: docker/build-push-action@v6
+        with:
+          context: contenitore
+          push: true
+          provenance: false
+          tags: |
+            ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1
+            ghcr.io/giu-cloud/shift-wrf:latest
+      - name: Prova
+        run: |
+          docker run --rm ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1 /opt/phoenician/prova.sh | tee prova.txt
+          {
+            echo '## Contenitore WRF'
+            echo '```'
+            cat prova.txt
+            echo '```'
+            docker image inspect ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1 --format 'Dimensione: {{.Size}} byte'
+          } >> "$GITHUB_STEP_SUMMARY"

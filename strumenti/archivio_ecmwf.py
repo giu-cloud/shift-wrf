@@ -33,7 +33,7 @@ AWS = "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com"
 UA = {"User-Agent": "giu-cloud-shift-wrf-archivio"}
 
 RIQUADRO = (35.0, 45.0, 7.0, 19.5)  # sud, nord, ovest, est: tutto il Tirreno
-PASSI = list(range(0, 61, 3))       # 0-60 ore ogni 3 ore
+PASSI = list(range(0, 85, 3))       # 0-84 ore ogni 3 ore (72 h di previsione più avvio)
 PARAMETRI_PL = {"gh", "t", "u", "v", "r", "q"}
 LIVELLI_PL = 14
 # campi di superficie senza i quali WRF non parte
