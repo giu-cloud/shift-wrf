@@ -1,0 +1,36 @@
+dati fissi in /lavoro/geog/WPS_GEOG/
+geogrid: codice 0 in 1 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+metgrid: codice 0 in 1 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2026-12-05_12:00:00.nc
+met_em.d01.2026-12-05_15:00:00.nc
+met_em.d02.2026-12-05_12:00:00.nc
+met_em.d02.2026-12-05_15:00:00.nc
+livelli di metgrid: 15
+processori: 4
+real: codice 0 in 2 s
+ starting wrf task            0  of            4
+ starting wrf task            1  of            4
+ starting wrf task            2  of            4
+ starting wrf task            3  of            4
+d02 2026-12-05_12:00:00 Timing for output          1 s.
+d02 2026-12-05_12:00:00 Timing for loop #    1 =          1 s.
+d01 2026-12-05_15:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+wrf: codice 0 in 633 s
+ starting wrf task            0  of            4
+ starting wrf task            2  of            4
+ starting wrf task            3  of            4
+ starting wrf task            1  of            4
+Timing for main: time 2026-12-05_13:00:00 on domain   2:    0.63179 elapsed seconds
+Timing for Writing wrfout_d02_2026-12-05_13:00:00 for domain        2:    0.86561 elapsed seconds
+Timing for main: time 2026-12-05_13:00:00 on domain   1:    3.48186 elapsed seconds
+Timing for Writing wrfout_d01_2026-12-05_13:00:00 for domain        1:    0.67530 elapsed seconds
+d01 2026-12-05_13:00:00 wrf: SUCCESS COMPLETE WRF
+38142190 wrfout_d01_2026-12-05_12:00:00
+45995101 wrfout_d02_2026-12-05_12:00:00
+fine: 643 s
