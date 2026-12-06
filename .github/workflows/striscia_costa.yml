@@ -1,0 +1,73 @@
+name: Striscia costiera
+
+# F18, terza attesa della prova della costa: la striscia di calma lungo le coste del 333 m sparisce dove
+# il modello aveva "terra"? Confronta le uscite di WRF di due corse della stessa prova (costa di WPS e
+# costa da WorldCover). Misura e soglia in strumenti/striscia_costa.py. Risultato nel ramo sonde.
+
+on:
+  workflow_dispatch:
+    inputs:
+      corsa_vecchia:
+        description: "Numero della corsa di GitHub con la costa di WPS"
+        default: "47653543305"
+      corsa_nuova:
+        description: "Numero della corsa di GitHub con la costa da WorldCover"
+        default: "47679796876"
+      area:
+        description: "Area dei dati fissi (worldcover_<area>.npz)"
+        default: "eolie"
+      dominio:
+        description: "Dominio da confrontare"
+        default: "d03"
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  striscia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install netCDF4 numpy scipy matplotlib
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wrfout-*
+          path: vecchia
+          merge-multiple: true
+          run-id: ${{ inputs.corsa_vecchia }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wrfout-*
+          path: nuova
+          merge-multiple: true
+          run-id: ${{ inputs.corsa_nuova }}
+          github-token: ${{ github.token }}
+      - name: Confronto
+        run: |
+          ls vecchia nuova
+          gh release download dati-fissi -p "worldcover_${{ inputs.area }}.npz" -D .
+          python strumenti/striscia_costa.py vecchia nuova "worldcover_${{ inputs.area }}.npz" esito ${{ inputs.dominio }}
+          cat esito/striscia.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Salva nel ramo sonde
+        if: always()
+        run: |
+          giorno=$(date -u +%Y%m%d_%H%M)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin sonde
+          git checkout -B sonde origin/sonde
+          cartella="prove/${giorno}_striscia_${{ inputs.area }}_${{ inputs.dominio }}"
+          mkdir -p "$cartella"
+          cp esito/* "$cartella/" 2>/dev/null || { echo "niente da salvare"; exit 0; }
+          git add prove
+          git commit -m "Striscia costiera $giorno" || exit 0
+          for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep $(( RANDOM % 20 + 5 )); git pull -q --rebase origin sonde; done
