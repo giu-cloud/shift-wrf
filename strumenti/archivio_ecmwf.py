@@ -9,9 +9,12 @@ Due comandi:
         Scrive l'elenco in GITHUB_OUTPUT (chiave "corse").
 
     python archivio_ecmwf.py corsa AAAAMMGG_HH CARTELLA [--fonte auto|portale|google|aws]
-        Scarica i campi di una corsa (passi PASSI), li ritaglia sul RIQUADRO
-        e scrive CARTELLA/ecmwf_0p1_AAAAMMGG_HHz.grib2 più un riassunto
+                                 [--risoluzione 0p1|0p25] [--passi 0,9,12,15,18]
+        Scarica i campi di una corsa (passi PASSI o quelli chiesti), li ritaglia sul
+        RIQUADRO e scrive CARTELLA/ecmwf_<ris>_AAAAMMGG_HHz.grib2 più un riassunto
         .json e .md. Si ferma con errore se manca qualcosa che serve a WRF.
+        Lo 0,25° (per le giornate prima del 21/10/2026) ha un solo file per passo,
+        con superficie, suolo e livelli insieme; i livelli di pressione sono 13 o più.
 
 Fonti: il portale data.ecmwf.int tiene circa 4 giorni; le copie su Google e AWS
 tengono lo 0,1° dal 21/10/2026. Dal runner AWS risponde 503, quindi per le corse
@@ -80,13 +83,15 @@ def esiste(url):
         return False
 
 
-def cartella(fonte, data, ora):
+def cartella(fonte, data, ora, ris="0p1"):
     base = {"portale": PORTALE, "aws": AWS, "google": GOOGLE}[fonte]
-    return f"{base}/{data}/{ora}z/ifs/0p1/oper"
+    return f"{base}/{data}/{ora}z/ifs/{ris}/oper"
 
 
 def nome_file(data, ora, passo, tipo, estensione):
-    return f"{data}{ora}0000-{passo}h-oper-fc-{tipo}.{estensione}"
+    """tipo None: un solo file per passo (lo 0,25°)."""
+    coda = f"-{tipo}" if tipo else ""
+    return f"{data}{ora}0000-{passo}h-oper-fc{coda}.{estensione}"
 
 
 def leggi_indice(url):
@@ -111,20 +116,23 @@ def _ritaglia(buf):
 
 # ---------------------------------------------------------------- comandi
 
-def scegli_fonte(data, ora, fonte):
+def scegli_fonte(data, ora, fonte, ris="0p1"):
     if fonte != "auto":
         return fonte
-    if esiste(f"{cartella('portale', data, ora)}/{nome_file(data, ora, 0, 'pl', 'index')}"):
+    tipo = "pl" if ris == "0p1" else None
+    if esiste(f"{cartella('portale', data, ora, ris)}/{nome_file(data, ora, 0, tipo, 'index')}"):
         return "portale"
     return "google"
 
 
-def archivia_corsa(corsa, uscita, fonte="auto"):
+def archivia_corsa(corsa, uscita, fonte="auto", ris="0p1", passi=None):
+    passi = passi or PASSI
     data, ora = corsa.split("_")
-    fonte = scegli_fonte(data, ora, fonte)
-    base = cartella(fonte, data, ora)
+    fonte = scegli_fonte(data, ora, fonte, ris)
+    base = cartella(fonte, data, ora, ris)
+    tipi = ("sfc", "pl") if ris == "0p1" else (None,)
     os.makedirs(uscita, exist_ok=True)
-    nome = f"ecmwf_0p1_{data}_{ora}z"
+    nome = f"ecmwf_{ris}_{data}_{ora}z"
     percorso = os.path.join(uscita, nome + ".grib2")
     t0 = time.time()
     scaricati = 0
@@ -132,9 +140,9 @@ def archivia_corsa(corsa, uscita, fonte="auto"):
     with open(percorso + ".parziale", "wb") as fo, \
             cf.ThreadPoolExecutor(PARALLELI) as rete, \
             cf.ProcessPoolExecutor(os.cpu_count() or 2) as calcolo:
-        for passo in PASSI:
+        for passo in passi:
             voci = []
-            for tipo in ("sfc", "pl"):
+            for tipo in tipi:
                 indice = leggi_indice(f"{base}/{nome_file(data, ora, passo, tipo, 'index')}")
                 grib = f"{base}/{nome_file(data, ora, passo, tipo, 'grib2')}"
                 for v in indice:
@@ -148,8 +156,13 @@ def archivia_corsa(corsa, uscita, fonte="auto"):
             mancano = (NECESSARI_SFC - sfc) | (NECESSARI_SOL - {v.get("param") for v in sol})
             if passo == 0 and "z" not in sfc:
                 mancano.add("z")
-            if len(pl) != len(PARAMETRI_PL) * LIVELLI_PL:
-                mancano.add(f"livelli di pressione ({len(pl)} campi invece di {len(PARAMETRI_PL) * LIVELLI_PL})")
+            livelli = {}
+            for v in pl:
+                livelli.setdefault(v.get("param"), set()).add(v.get("levelist"))
+            n_liv = {len(x) for x in livelli.values()}
+            minimo = LIVELLI_PL if ris == "0p1" else 13
+            if set(livelli) != PARAMETRI_PL or len(n_liv) != 1 or min(n_liv) < minimo:
+                mancano.add(f"livelli di pressione ({ {k: len(x) for k, x in livelli.items()} })")
             if len(sol) != 8:
                 mancano.add(f"suolo ({len(sol)} campi invece di 8)")
             if mancano:
@@ -169,9 +182,9 @@ def archivia_corsa(corsa, uscita, fonte="auto"):
     riassunto = {
         "corsa": corsa,
         "fonte": fonte,
-        "risoluzione": "0.1",
+        "risoluzione": ris.replace("0p", "0."),
         "riquadro_sud_nord_ovest_est": RIQUADRO,
-        "passi": PASSI,
+        "passi": passi,
         "parametri_pl": sorted(PARAMETRI_PL),
         "campi_per_passo": campi_per_passo,
         "campi_totali": sum(campi_per_passo.values()),
@@ -183,7 +196,7 @@ def archivia_corsa(corsa, uscita, fonte="auto"):
     with open(os.path.join(uscita, nome + ".json"), "w") as f:
         json.dump(riassunto, f, indent=1)
     with open(os.path.join(uscita, nome + ".md"), "w") as f:
-        f.write(f"- **{corsa}** da {fonte}: {riassunto['campi_totali']} campi in {len(PASSI)} passi, "
+        f.write(f"- **{corsa}** ({ris}) da {fonte}: {riassunto['campi_totali']} campi in {len(passi)} passi, "
                 f"{riassunto['scaricati_GB']} GB scaricati, file {riassunto['file_MB']} MB, "
                 f"{secondi / 60:.1f} minuti\n")
     print(json.dumps(riassunto), flush=True)
@@ -240,9 +253,12 @@ if __name__ == "__main__":
     if len(sys.argv) >= 2 and sys.argv[1] == "pianifica":
         pianifica()
     elif len(sys.argv) >= 4 and sys.argv[1] == "corsa":
-        fonte = "auto"
-        if "--fonte" in sys.argv:
-            fonte = sys.argv[sys.argv.index("--fonte") + 1]
-        archivia_corsa(sys.argv[2], sys.argv[3], fonte)
+        def opzione(nome, predefinito):
+            return sys.argv[sys.argv.index(nome) + 1] if nome in sys.argv else predefinito
+        fonte = opzione("--fonte", "auto")
+        ris = opzione("--risoluzione", "0p1")
+        passi = opzione("--passi", None)
+        passi = [int(x) for x in passi.split(",")] if passi else None
+        archivia_corsa(sys.argv[2], sys.argv[3], fonte, ris, passi)
     else:
         sys.exit(__doc__)

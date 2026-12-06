@@ -3,7 +3,8 @@
     python wrf_grib.py CARTELLA_WRFOUT CARTELLA_USCITA NOME [DOMINI]
 
 - Cerca i file wrfout_d0N_* in CARTELLA_WRFOUT (anche nelle sottocartelle). DOMINI, per esempio "2,3" (predefinito).
-- Per ogni dominio scrive CARTELLA_USCITA/phoenician_NOME_<maglia>.grb2, con tutte le ore del dominio.
+- Per ogni dominio scrive CARTELLA_USCITA/phoenician_NOME_<maglia>.grb2 (maglia dal DX del file: 9km, 3km,
+  1km, 333m; passo lat/lon 0,09°, 0,03°, 0,01°, 0,003°), con tutti gli istanti del dominio.
 - Campi (come li legge Shift, app/regata/core/Grib.kt):
     vento a 10 m: 0/2/2 e 0/2/3, superficie 103, livello 10 (verso est e verso nord);
     pressione al livello del mare: 0/3/1, superficie 101;
@@ -27,8 +28,13 @@ import numpy as np
 import eccodes as ec
 
 CORNICE = 5
-PASSO_MICRO = {1: 30000, 2: 10000, 3: 3000}      # passo della griglia lat/lon in milionesimi di grado
-NOME_MAGLIA = {1: "3km", 2: "1km", 3: "333m"}
+# maglia di WRF (m) → nome e passo della griglia lat/lon in milionesimi di grado
+MAGLIE = {9000: ("9km", 90000), 3000: ("3km", 30000), 1000: ("1km", 10000), 333: ("333m", 3000)}
+
+
+def maglia(dx):
+    m = min(MAGLIE, key=lambda k: abs(k - dx))
+    return MAGLIE[m]
 G, RD = 9.80665, 287.05
 
 # nome, disciplina, categoria, numero, superficie, livello, cifre decimali
@@ -115,12 +121,14 @@ def leggi_wrfout(percorso):
     uscita = []
     with netCDF4.Dataset(percorso) as nc:
         rif = datetime.strptime(nc.getncattr("SIMULATION_START_DATE"), "%Y-%m-%d_%H:%M:%S").replace(tzinfo=timezone.utc)
+        dx = float(nc.getncattr("DX"))
         for k in range(nc.variables["Times"].shape[0]):
             t = "".join(c.decode() for c in nc.variables["Times"][k])
             d = {n: np.array(nc.variables[n][k], dtype=float) for n in ("U10", "V10", "T2", "PSFC", "HGT", "XLAT", "XLONG")}
             for n in ("SINALPHA", "COSALPHA"):
                 d[n] = np.array(nc.variables[n][k], dtype=float) if n in nc.variables else None
             quando = datetime.strptime(t, "%Y-%m-%d_%H:%M:%S").replace(tzinfo=timezone.utc)
+            d["DX"] = dx
             uscita.append((quando, rif, d))
     return uscita
 
@@ -136,13 +144,13 @@ def campi_terra(d):
     return {"u10": u, "v10": v, "prmsl": prmsl, "t2m": d["T2"]}
 
 
-def scrivi_dominio(files, uscita, nome, dom, passo=None):
-    passo = passo or PASSO_MICRO[dom]
-    percorso = os.path.join(uscita, f"phoenician_{nome}_{NOME_MAGLIA[dom]}.grb2")
+def scrivi_dominio(files, uscita, nome, dom):
+    istanti = sorted((x for f in files for x in leggi_wrfout(f)), key=lambda x: x[0])
+    nome_maglia, passo = maglia(istanti[0][2]["DX"])
+    percorso = os.path.join(uscita, f"phoenician_{nome}_{nome_maglia}.grb2")
     attesi, w, lats_u, lons_u, rif0 = [], None, None, None, None
     vento = []
     with open(percorso, "wb") as fo:
-        istanti = sorted((x for f in files for x in leggi_wrfout(f)), key=lambda x: x[0])
         visti = set()
         for quando, rif, d in istanti:
             if quando in visti:

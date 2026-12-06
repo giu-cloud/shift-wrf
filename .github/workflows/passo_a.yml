@@ -1,0 +1,190 @@
+name: Passo A
+
+# Phoenician Plus, passo A (modello_meteo/plus_soglie_scene_fable_06_12.md): per ogni scena tre versioni
+# (1 km normale, 1 km con rilievo a inviluppo, 1 km più 333 m acceso dopo l'avvio), un lavoro ciascuna.
+# ECMWF 0,25° (le scene sono prima del 21/10/2026), quindi domini 9/3/1/0,333 km (aree/eolie-scene).
+# Ogni pezzo parte INIZIO ore dopo la corsa ECMWF e dura ORE ore. Il radar non si guarda qui.
+# Uscite: GRIB2 nella release pubblica passo-a; registri nel ramo sonde, cartella passo_a/ETICHETTA/.
+
+on:
+  workflow_dispatch:
+    inputs:
+      scene:
+        description: "Corse ECMWF delle scene (AAAAMMGG_HH, separate da spazi)"
+        default: "20250112_00 20250301_12 20250313_00 20250524_00 20251226_00 20260508_00"
+      versioni:
+        description: "Versioni: normale inviluppo 333m"
+        default: "normale inviluppo 333m"
+      ore:
+        description: "Ore di WRF per pezzo"
+        default: "9"
+      inizio:
+        description: "Ore dalla corsa ECMWF alla partenza di WRF"
+        default: "9"
+      avvio:
+        description: "Ore dopo le quali si accende il 333 m"
+        default: "3"
+      etichetta:
+        description: "Nome del giro (cartella nel ramo sonde e prefisso dei GRIB)"
+        default: "giro1"
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  ORE: ${{ inputs.ore }}
+  INIZIO: ${{ inputs.inizio }}
+  AVVIO: ${{ inputs.avvio }}
+  ETICHETTA: ${{ inputs.etichetta }}
+
+jobs:
+  piano:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      matrice: ${{ steps.matrice.outputs.matrice }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install eccodes numpy
+      - name: Passi di ECMWF
+        run: |
+          ultimo=$(( INIZIO + (ORE + 2) / 3 * 3 ))
+          echo "PASSI=0,$(seq -s, $INIZIO 3 $ultimo)" >> "$GITHUB_ENV"
+      - name: ECMWF 0,25° delle scene (copia Google)
+        run: |
+          mkdir -p ecmwf
+          for c in ${{ inputs.scene }}; do
+            python strumenti/archivio_ecmwf.py corsa "$c" ecmwf --risoluzione 0p25 --passi "$PASSI" --fonte google > "ecmwf/$c.txt" 2>&1 &
+          done
+          wait
+          tail -n 3 ecmwf/*.txt
+          cat ecmwf/*.md
+          for c in ${{ inputs.scene }}; do test -s "ecmwf/ecmwf_0p25_${c}z.grib2" || { echo "manca $c"; exit 1; }; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ecmwf-scene
+          path: ecmwf/*.grib2
+          retention-days: 5
+      - name: Release passo-a
+        run: |
+          gh release view passo-a >/dev/null 2>&1 || gh release create passo-a --title "Phoenician Plus, passo A" \
+            --notes "GRIB2 delle prove del passo A (scene passate, ECMWF 0,25°). Dati ECMWF CC BY 4.0; rilievo Copernicus DEM GLO-30."
+      - name: Matrice
+        id: matrice
+        run: |
+          python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          scene = "${{ inputs.scene }}".split()
+          versioni = "${{ inputs.versioni }}".split()
+          print("matrice=" + json.dumps({"include": [{"scena": s, "versione": v} for s in scene for v in versioni]}))
+          EOF
+
+  pezzo:
+    needs: piano
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix: ${{ fromJSON(needs.piano.outputs.matrice) }}
+    name: ${{ matrix.scena }} ${{ matrix.versione }}
+    env:
+      SCENA: ${{ matrix.scena }}
+      VERSIONE: ${{ matrix.versione }}
+      AREA: eolie-scene
+      AREA_DATI: eolie
+      RIS: copdem+default
+      IMMAGINE: ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Contenitore e librerie
+        run: |
+          docker pull -q $IMMAGINE
+          pip install eccodes numpy netCDF4
+          case "$VERSIONE" in
+            normale)   echo "MAXDOM=3" >> "$GITHUB_ENV"; echo "INV=no" >> "$GITHUB_ENV"; echo "TARDI=" >> "$GITHUB_ENV"; echo "DOMINI_GRIB=3" >> "$GITHUB_ENV" ;;
+            inviluppo) echo "MAXDOM=3" >> "$GITHUB_ENV"; echo "INV=si" >> "$GITHUB_ENV"; echo "TARDI=" >> "$GITHUB_ENV"; echo "DOMINI_GRIB=3" >> "$GITHUB_ENV" ;;
+            333m)      echo "MAXDOM=4" >> "$GITHUB_ENV"; echo "INV=no" >> "$GITHUB_ENV"; echo "TARDI=4:$AVVIO" >> "$GITHUB_ENV"; echo "DOMINI_GRIB=3,4" >> "$GITHUB_ENV" ;;
+            *) echo "versione sconosciuta: $VERSIONE"; exit 1 ;;
+          esac
+      - uses: actions/download-artifact@v4
+        with:
+          name: ecmwf-scene
+          path: lavoro/ecmwf
+      - name: ECMWF nei file intermedi
+        run: |
+          d="${SCENA%_*}"; h="${SCENA#*_}"
+          ultimo=$(( INIZIO + (ORE + 2) / 3 * 3 ))
+          python strumenti/intermedi.py "lavoro/ecmwf/ecmwf_0p25_${SCENA}z.grib2" lavoro/intermedi "$(seq -s, $INIZIO 3 $ultimo)"
+          rm -rf lavoro/ecmwf
+          echo "T0=$(date -u -d "${d} ${h}:00 +${INIZIO} hours" +%Y-%m-%d_%H)" >> "$GITHUB_ENV"
+          echo "T1=$(date -u -d "${d} ${h}:00 +${ultimo} hours" +%Y-%m-%d_%H)" >> "$GITHUB_ENV"
+      - name: Dati fissi
+        run: |
+          gh release download dati-fissi -p wps_geog_tirreno.tar.gz -p "copdem_${AREA_DATI}.tar.gz" -p "copdem_${AREA_DATI}.npz" -D lavoro
+          mkdir -p lavoro/geog && tar xzf lavoro/wps_geog_tirreno.tar.gz -C lavoro/geog && rm lavoro/wps_geog_tirreno.tar.gz
+          g=$(dirname "$(find lavoro/geog -maxdepth 3 -type d -name topo_gmted2010_30s | head -1)")
+          tar xzf "lavoro/copdem_${AREA_DATI}.tar.gz" -C "$g" && rm "lavoro/copdem_${AREA_DATI}.tar.gz"
+      - name: Catena
+        run: |
+          echo "scena $SCENA, versione $VERSIONE: WRF da $T0 per $ORE ore, $MAXDOM domini, inviluppo $INV, partenza ritardata ${TARDI:-nessuna}"
+          mkdir -p lavoro/registri
+          fase() { docker run --rm --ulimit stack=1073741824:1073741824 -v "$PWD/lavoro:/lavoro" -v "$PWD:/lavoro/repo:ro" $IMMAGINE \
+                     bash /lavoro/repo/strumenti/catena.sh "$1" "$AREA" "$T0" "$T1" "$ORE" "$MAXDOM" "$RIS" "$TARDI"; }
+          inizio=$(date +%s)
+          {
+            fase geogrid || exit 1
+            if [ "$INV" = "si" ]; then
+              sudo chown -R "$(id -u):$(id -g)" lavoro
+              python strumenti/inviluppo.py lavoro/wps/geo_em.d03.nc "lavoro/copdem_${AREA_DATI}.npz" || exit 1
+            fi
+            fase metgrid || exit 1
+            fase wrf || exit 1
+          } 2>&1 | tee lavoro/catena.txt
+          echo "fine: $(( $(date +%s) - inizio )) s" | tee -a lavoro/catena.txt
+          sudo chown -R "$(id -u):$(id -g)" lavoro
+          cp lavoro/catena.txt lavoro/registri/
+          w=$(awk '/^wrf: codice/{print $(NF-1)}' lavoro/catena.txt)
+          [ -f lavoro/registri/wrf.rsl.error.0000 ] && python strumenti/tempi_wrf.py lavoro/registri/wrf.rsl.error.0000 "${w:-nan}" lavoro/registri/namelist.input > lavoro/registri/tempi.md || true
+          ls lavoro/uscite/wrfout_d0* >/dev/null 2>&1 && python strumenti/controlla_wrfout.py lavoro/uscite > lavoro/registri/controllo.md || true
+          cat lavoro/registri/tempi.md 2>/dev/null || true
+          grep -q "SUCCESS COMPLETE WRF" lavoro/registri/wrf.rsl.error.0000
+      - name: GRIB2
+        if: always()
+        run: |
+          ls lavoro/uscite/wrfout_d0* >/dev/null 2>&1 || { echo "nessuna uscita"; exit 0; }
+          python strumenti/wrf_grib.py lavoro/uscite lavoro/grib "${ETICHETTA}_${SCENA}_${VERSIONE}" "$DOMINI_GRIB"
+          cp lavoro/grib/resoconto.md lavoro/registri/grib.md
+          gh release upload passo-a lavoro/grib/*.grb2 --clobber
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: registri-${{ matrix.scena }}-${{ matrix.versione }}
+          path: lavoro/registri/
+          retention-days: 30
+          if-no-files-found: ignore
+      - name: Registri nel ramo sonde
+        if: always()
+        run: |
+          { echo "## $SCENA $VERSIONE"; echo '```'; tail -30 lavoro/catena.txt 2>/dev/null; echo '```'; cat lavoro/registri/tempi.md lavoro/registri/grib.md 2>/dev/null; } >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cartella="passo_a/${ETICHETTA}/${SCENA}_${VERSIONE}"
+          mkdir -p /tmp/salva && find lavoro/registri -maxdepth 1 -type f -size -5M -exec cp {} /tmp/salva/ \;
+          for n in 1 2 3 4 5; do
+            git fetch -q origin sonde && git checkout -q -B sonde origin/sonde
+            rm -rf "$cartella"; mkdir -p "$cartella"; cp /tmp/salva/* "$cartella/" 2>/dev/null || true
+            git add passo_a
+            git commit -qm "Passo A $ETICHETTA $SCENA $VERSIONE" || { echo "niente da salvare"; exit 0; }
+            git push -q origin sonde && exit 0
+            sleep $(( RANDOM % 20 + 5 ))
+          done
+          echo "non sono riuscito a salvare nel ramo sonde (registri comunque nell'artefatto)"
