@@ -315,8 +315,9 @@ def contenuto_ecmwf(r):
                 break
         if voci:
             liv = sorted({int(v["levelist"]) for v in voci if v.get("param") == "gh" and "levelist" in v})
-            suolo = any(v.get("param") in ("sot", "vsw") for v in voci)
-            risultati[ris] = {"livelli_gh": liv, "suolo": suolo}
+            param = sorted({v.get("param") for v in voci if v.get("levtype") != "pl"})
+            suolo = [p for p in param if p in ("sot", "vsw", "stl1", "stl2", "swvl1", "swvl2", "st", "sm")]
+            risultati[ris] = {"livelli_gh": liv, "suolo": suolo, "superficie": param}
     return risultati
 
 
@@ -334,8 +335,10 @@ def scene(uscita):
     for nome, url in files:
         z = np.load(io.BytesIO(prendi(url)), allow_pickle=False)
         t = z["time"].astype(float)
-        # costa.py salva il tempo in ore dal 1970 (datetime64 / 3600)
+        # costa.py salva il giorno in ore dal 1970 (prodotto giornaliero): l'ora del passaggio
+        # sulle Eolie è circa le 05 UTC in discesa (desc) e le 17 UTC in salita (asc)
         secondi = t * 3600 if np.nanmax(t) < 1e8 else t
+        secondi = np.floor(secondi / 86400) * 86400 + (17 if "-asc" in nome else 5) * 3600
         ws = z["wind_speed"] if "wind_speed" in z.files else None
         for i, s in enumerate(secondi):
             if not np.isfinite(s):
@@ -372,7 +375,7 @@ def scene(uscita):
                 U, D, L = float(serie["U"][k]), float(serie["D"][k]), float(serie["L"][k])
         r = corsa_17h(t)
         cont = contenuto_ecmwf(r)
-        ecm = "; ".join(f"{k}: {len(v['livelli_gh'])} livelli{', suolo' if v['suolo'] else ''}" for k, v in cont.items()) or "no"
+        ecm = "; ".join(f"{k}: {len(v['livelli_gh'])} livelli, suolo {'/'.join(v['suolo']) if v['suolo'] else 'no'}" for k, v in cont.items()) or "no"
         icon = "sì" if t.date() >= dt.date(2025, 4, 13) else "no"
         Ls = "neutra" if L >= 1e8 else (f"{L:.0f}" if np.isfinite(L) else "-")
         righe.append(f"| {t:%Y-%m-%d %H:%M} | {p['celle']} | {p['vento_radar']:.1f} | {U:.1f} | {quadrante(D)} | {Ls} | "
@@ -415,6 +418,8 @@ def stazioni(uscita):
                 try:
                     testo2 = prendi(f"https://www.ncei.noaa.gov/data/global-hourly/access/{anno}/{codice}.csv",
                                     tentativi=2).decode("latin-1")
+                    if not testo2.startswith('"STATION"'):
+                        raise ValueError("non è un file di misure")
                     righe2 = list(csv.DictReader(io.StringIO(testo2)))
                     buone = [x for x in righe2 if x.get("WND", "").split(",")[3:4] != ["9999"]]
                     celle.append(str(len(buone)))
