@@ -80,9 +80,12 @@ def serie_open_meteo(inizio, fine):
                 f"wind_speed_{p}hPa", f"wind_direction_{p}hPa"]
     fonti = [
         ("ERA5 (Open-Meteo, archivio)", "https://archive-api.open-meteo.com/v1/archive", {"models": "era5"}),
-        ("ECMWF IFS 9 km (Open-Meteo, archivio)", "https://archive-api.open-meteo.com/v1/archive", {"models": "ecmwf_ifs"}),
-        ("ECMWF IFS (Open-Meteo, previsioni storiche)", "https://historical-forecast-api.open-meteo.com/v1/forecast",
-         {"models": "ecmwf_ifs"}),
+        ("GFS (Open-Meteo, previsioni storiche)", "https://historical-forecast-api.open-meteo.com/v1/forecast",
+         {"models": "gfs_seamless"}),
+        ("modello migliore (Open-Meteo, previsioni storiche)", "https://historical-forecast-api.open-meteo.com/v1/forecast",
+         {"models": "best_match"}),
+        ("ECMWF IFS 0,25 (Open-Meteo, previsioni storiche)", "https://historical-forecast-api.open-meteo.com/v1/forecast",
+         {"models": "ecmwf_ifs025"}),
     ]
     for nome, base, extra in fonti:
         blocchi = []
@@ -273,6 +276,8 @@ def file_radar_eolie(token):
                                  headers={**UA, "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
     with urllib.request.urlopen(req, timeout=60) as r:
         rel = json.load(r)
+    nomi = [a["name"] for a in rel.get("assets", [])]
+    print(f"release radar: {len(nomi)} file; primi: {nomi[:40]}", flush=True)
     return [(a["name"], a["browser_download_url"]) for a in rel.get("assets", []) if "eolie" in a["name"].lower()
             and a["name"].endswith(".npz")]
 

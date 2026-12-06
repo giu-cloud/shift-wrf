@@ -6,6 +6,11 @@ name: Inventario Plus
 
 on:
   workflow_dispatch:
+    inputs:
+      parti:
+        description: "Parti da fare: clima scene stazioni rilievo contenitore"
+        required: false
+        default: "clima scene stazioni rilievo contenitore"
 
 permissions:
   contents: write
@@ -24,14 +29,19 @@ jobs:
       - name: Librerie
         run: pip install numpy rasterio && mkdir -p uscita
       - name: Clima delle classi
+        if: contains(github.event.inputs.parti, 'clima')
         run: python strumenti/inventario_plus.py clima uscita || echo "clima non riuscito" >> uscita/errori.txt
       - name: Scene della cassaforte
+        if: contains(github.event.inputs.parti, 'scene')
         run: python strumenti/inventario_plus.py scene uscita || echo "scene non riuscite" >> uscita/errori.txt
       - name: Stazioni
+        if: contains(github.event.inputs.parti, 'stazioni')
         run: python strumenti/inventario_plus.py stazioni uscita || echo "stazioni non riuscite" >> uscita/errori.txt
       - name: Pendenze delle isole
+        if: contains(github.event.inputs.parti, 'rilievo')
         run: python strumenti/inventario_plus.py rilievo uscita || echo "rilievo non riuscito" >> uscita/errori.txt
       - name: Contenitore visto da fuori
+        if: contains(github.event.inputs.parti, 'contenitore')
         run: |
           mkdir -p uscita
           {
