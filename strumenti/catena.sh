@@ -40,6 +40,7 @@ wrf)
   python3 $R/strumenti/namelist.py input $R/aree/$AREA $T0 $T1 $ORE $MAXDOM $LIV > namelist.input || exit 1
   cp namelist.input $REG/
   NP=$(nproc); echo "processori: $NP"
+  ulimit -s unlimited || echo "ulimit -s non cambiato"
   t=$(secondi)
   mpirun --allow-run-as-root --oversubscribe -np $NP ./real.exe > $REG/real.mpirun.txt 2>&1
   echo "real: codice $? in $(( $(secondi) - t )) s"

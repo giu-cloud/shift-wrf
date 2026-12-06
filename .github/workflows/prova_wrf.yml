@@ -71,7 +71,7 @@ jobs:
       - name: Catena
         run: |
           mkdir -p lavoro/registri
-          fase() { docker run --rm -v "$PWD/lavoro:/lavoro" -v "$PWD:/lavoro/repo:ro" $IMMAGINE \
+          fase() { docker run --rm --ulimit stack=1073741824:1073741824 -v "$PWD/lavoro:/lavoro" -v "$PWD:/lavoro/repo:ro" $IMMAGINE \
                      bash /lavoro/repo/strumenti/catena.sh "$1" "$AREA" "$T0" "$T1" "$ORE" "$MAXDOM" "$RIS"; }
           inizio=$(date +%s)
           {
