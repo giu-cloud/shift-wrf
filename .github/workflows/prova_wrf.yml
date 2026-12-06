@@ -28,6 +28,18 @@ on:
       costa:
         description: "Costa e uso del suolo da WorldCover sui domini fini (si o no)"
         default: "si"
+      inizio:
+        description: "Ore dalla corsa ECMWF alla partenza di WRF"
+        default: "0"
+      tardi:
+        description: "Dominio che parte dopo, D:ORE (vuoto = nessuno)"
+        default: ""
+      riquadro_inviluppo:
+        description: "Riquadro dell'inviluppo, sud nord ovest est (vuoto = le Eolie)"
+        default: ""
+      analisi:
+        description: "Analisi dopo la corsa (vuoto, oppure palermo_29_11); fa anche i GRIB"
+        default: ""
 
 permissions:
   contents: write
@@ -45,6 +57,10 @@ jobs:
       INVILUPPO: ${{ inputs.inviluppo }}
       AREA: ${{ inputs.area }}
       COSTA: ${{ inputs.costa }}
+      INIZIO: ${{ inputs.inizio }}
+      TARDI: ${{ inputs.tardi }}
+      RIQ_INV: ${{ inputs.riquadro_inviluppo }}
+      ANALISI: ${{ inputs.analisi }}
       IMMAGINE: ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1
     steps:
       - uses: actions/checkout@v4
@@ -54,16 +70,18 @@ jobs:
       - name: Contenitore e librerie
         run: |
           docker pull -q $IMMAGINE
-          pip install eccodes numpy netCDF4 scipy
+          pip install eccodes numpy netCDF4 scipy matplotlib
       - name: ECMWF nei file intermedi
         run: |
           d="${CORSA%_*}"
-          gh release download "ecmwf-${d:0:4}-${d:4:2}" -p "ecmwf_0p1_${CORSA}z.grib2" -D lavoro
-          ultimo=$(( (ORE + 2) / 3 * 3 ))
-          passi=$(seq -s, 0 3 $ultimo)
+          ultimo=$(( INIZIO + (ORE + 2) / 3 * 3 ))
+          passi=$(seq -s, $INIZIO 3 $ultimo)
+          # dall'archivio; se la corsa non c'è, dalla copia Google (lo 0,1° c'è dal 21/10/2026)
+          gh release download "ecmwf-${d:0:4}-${d:4:2}" -p "ecmwf_0p1_${CORSA}z.grib2" -D lavoro || \
+            python strumenti/archivio_ecmwf.py corsa "$CORSA" lavoro --risoluzione 0p1 --passi "0,$passi" --fonte google
           python strumenti/intermedi.py "lavoro/ecmwf_0p1_${CORSA}z.grib2" lavoro/intermedi "$passi"
           rm -f lavoro/*.grib2
-          echo "T0=$(date -u -d "${d} ${CORSA#*_}:00" +%Y-%m-%d_%H)" >> "$GITHUB_ENV"
+          echo "T0=$(date -u -d "${d} ${CORSA#*_}:00 +${INIZIO} hours" +%Y-%m-%d_%H)" >> "$GITHUB_ENV"
           echo "T1=$(date -u -d "${d} ${CORSA#*_}:00 +${ultimo} hours" +%Y-%m-%d_%H)" >> "$GITHUB_ENV"
       - name: Dati fissi
         run: |
@@ -77,7 +95,7 @@ jobs:
         run: |
           mkdir -p lavoro/registri
           fase() { docker run --rm --ulimit stack=1073741824:1073741824 -v "$PWD/lavoro:/lavoro" -v "$PWD:/lavoro/repo:ro" $IMMAGINE \
-                     bash /lavoro/repo/strumenti/catena.sh "$1" "$AREA" "$T0" "$T1" "$ORE" "$MAXDOM" "$RIS"; }
+                     bash /lavoro/repo/strumenti/catena.sh "$1" "$AREA" "$T0" "$T1" "$ORE" "$MAXDOM" "$RIS" "$TARDI"; }
           inizio=$(date +%s)
           {
             fase geogrid || exit 1
@@ -88,7 +106,7 @@ jobs:
             fi
             if [ "$INVILUPPO" = "si" ] || [ "$INVILUPPO" = "sì" ]; then
               sudo chown -R "$(id -u):$(id -g)" lavoro
-              python strumenti/inviluppo.py lavoro/wps/geo_em.d02.nc "lavoro/copdem_${AREA}.npz" || exit 1
+              python strumenti/inviluppo.py lavoro/wps/geo_em.d02.nc "lavoro/copdem_${AREA}.npz" $RIQ_INV || exit 1
             fi
             fase metgrid || exit 1
             fase wrf || exit 1
@@ -97,15 +115,23 @@ jobs:
           sudo chown -R "$(id -u):$(id -g)" lavoro
           cp lavoro/catena.txt lavoro/registri/
           w=$(awk '/^wrf: codice/{print $(NF-1)}' lavoro/catena.txt)
-          [ -f lavoro/registri/wrf.rsl.error.0000 ] && python strumenti/tempi_wrf.py lavoro/registri/wrf.rsl.error.0000 "${w:-nan}" > lavoro/registri/tempi.md || true
+          [ -f lavoro/registri/wrf.rsl.error.0000 ] && python strumenti/tempi_wrf.py lavoro/registri/wrf.rsl.error.0000 "${w:-nan}" lavoro/registri/namelist.input > lavoro/registri/tempi.md || true
           ls lavoro/uscite/wrfout_d0* >/dev/null 2>&1 && python strumenti/controlla_wrfout.py lavoro/uscite > lavoro/registri/controllo.md || true
           cat lavoro/registri/tempi.md lavoro/registri/controllo.md 2>/dev/null || true
           grep -q "SUCCESS COMPLETE WRF" lavoro/registri/wrf.rsl.error.0000
+      - name: Analisi e GRIB
+        if: always() && inputs.analisi != ''
+        run: |
+          ls lavoro/uscite/wrfout_d0* >/dev/null 2>&1 || { echo "nessuna uscita"; exit 0; }
+          python strumenti/$ANALISI.py lavoro/uscite "lavoro/registri/$ANALISI" || true
+          etichetta="${AREA}_${CORSA}_inv-${INVILUPPO}_${MAXDOM}dom"
+          python strumenti/wrf_grib.py lavoro/uscite lavoro/grib "$etichetta" "2,3" && cp lavoro/grib/resoconto.md lavoro/registri/grib.md
+          gh release upload prove-grib lavoro/grib/*.grb2 --clobber || true
       - name: Uscite di WRF
-        if: always()
+        if: always() && inputs.analisi == ''
         uses: actions/upload-artifact@v4
         with:
-          name: wrfout-${{ inputs.corsa }}-${{ inputs.max_dom }}dom-inviluppo-${{ inputs.inviluppo }}
+          name: wrfout-${{ inputs.area }}-${{ inputs.corsa }}-${{ inputs.inizio }}-${{ inputs.max_dom }}dom-inviluppo-${{ inputs.inviluppo }}
           path: lavoro/uscite/
           retention-days: 14
           if-no-files-found: ignore
@@ -118,9 +144,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin sonde
           git checkout -B sonde origin/sonde
-          cartella="prove/${giorno}_${MAXDOM}dom_inviluppo-${INVILUPPO}"
+          cartella="prove/${giorno}_${AREA}_${CORSA}+${INIZIO}_${MAXDOM}dom_inviluppo-${INVILUPPO}"
           mkdir -p "$cartella"
-          find lavoro/registri -maxdepth 1 -type f -size -5M -exec cp {} "$cartella/" \;
+          find lavoro/registri -maxdepth 1 -type f -size -8M -exec cp {} "$cartella/" \;
           git add prove
           git commit -m "Prova WRF $giorno" || { echo "niente da salvare"; exit 0; }
-          git push origin sonde || { git pull --rebase origin sonde && git push origin sonde; }
+          for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep $(( RANDOM % 20 + 5 )); git pull -q --rebase origin sonde; done
