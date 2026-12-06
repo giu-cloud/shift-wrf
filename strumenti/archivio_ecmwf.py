@@ -42,7 +42,8 @@ PASSI = list(range(0, 85, 3))       # 0-84 ore ogni 3 ore (72 h di previsione pi
 PARAMETRI_PL = {"gh", "t", "u", "v", "r", "q"}
 LIVELLI_PL = 14
 # campi di superficie senza i quali WRF non parte
-NECESSARI_SFC = {"sp", "msl", "2t", "2d", "10u", "10v", "lsm", "skt", "sd"}
+NECESSARI_SFC = {"sp", "msl", "2t", "2d", "10u", "10v", "lsm", "skt"}
+NEVE = ("sd", "sde")   # almeno una: equivalente in acqua (sd) o spessore (sde); lo 0,25° del 2025 non ha sd
 NECESSARI_SOL = {"sot", "vsw"}
 PARALLELI = 8
 
@@ -146,7 +147,7 @@ def archivia_corsa(corsa, uscita, fonte="auto", ris="0p1", passi=None):
                 indice = leggi_indice(f"{base}/{nome_file(data, ora, passo, tipo, 'index')}")
                 grib = f"{base}/{nome_file(data, ora, passo, tipo, 'grib2')}"
                 for v in indice:
-                    if tipo == "pl" and v.get("param") not in PARAMETRI_PL:
+                    if v.get("levtype") == "pl" and v.get("param") not in PARAMETRI_PL:
                         continue
                     voci.append((grib, v))
             # controlli prima di scaricare
@@ -154,6 +155,10 @@ def archivia_corsa(corsa, uscita, fonte="auto", ris="0p1", passi=None):
             sfc = {v.get("param") for _, v in voci if v.get("levtype") == "sfc"}
             sol = [v for _, v in voci if v.get("levtype") == "sol"]
             mancano = (NECESSARI_SFC - sfc) | (NECESSARI_SOL - {v.get("param") for v in sol})
+            if not sfc & set(NEVE):
+                mancano.add("neve (sd o sde)")
+            if passo == passi[0]:
+                print(f"{corsa}: superficie {sorted(sfc)}; suolo {len(sol)} campi", flush=True)
             if passo == 0 and "z" not in sfc:
                 mancano.add("z")
             livelli = {}

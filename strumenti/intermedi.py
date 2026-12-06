@@ -138,7 +138,12 @@ def main():
             t2, td2 = prendi("2t"), prendi("2d")
             u10, v10 = prendi("10u"), prendi("10v")
             sp, msl = prendi("sp"), prendi("msl")
-            skt, lsm, sd = prendi("skt"), prendi("lsm"), prendi("sd")
+            skt, lsm = prendi("skt"), prendi("lsm")
+            # neve: equivalente in acqua (sd, m) o, nello 0,25° del 2025, solo lo spessore (sde, m; densità 250 kg/m³)
+            sd = next((v for (n, t, l), v in c.items() if n == "sd"), None)
+            if sd is None:
+                sde = next((v for (n, t, l), v in c.items() if n == "sde"), None)
+                sd = sde * 0.25 if sde is not None else np.zeros_like(skt)
             if mancano:
                 raise RuntimeError(f"passo {passo}: mancano {mancano}")
             w("TT", "K", "Temperature at 2 m", SUPERFICIE, t2)
