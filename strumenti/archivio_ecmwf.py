@@ -1,4 +1,4 @@
-"""Archivio di ECMWF 0,1° ritagliato sul Tirreno, per le prove di Confluence.
+"""Archivio di ECMWF 0,1° ritagliato sul Tirreno, per le prove di Phoenician.
 
 Due comandi:
 

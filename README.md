@@ -1,4 +1,4 @@
-# Confluence
+# Phoenician
 
 Un modello meteo occasionale per piccole aree di regata: WRF 4.8 con la fisica dell'HRRR, partito dall'ultima corsa ECMWF, calcolato sui runner di GitHub. Prima area: le Eolie della Round Aeolian Race.
 

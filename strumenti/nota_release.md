@@ -1,4 +1,4 @@
-Archivio di previsioni ECMWF IFS (dati aperti, 0,1°), ritagliate sul Tirreno, per le prove del modello Confluence.
+Archivio di previsioni ECMWF IFS (dati aperti, 0,1°), ritagliate sul Tirreno, per le prove del modello Phoenician.
 
 - **Un file per corsa:** `ecmwf_0p1_AAAAMMGG_HHz.grib2`, corse 00 e 12 UTC, con il suo riassunto `.json`.
 - **Passi:** da 0 a 60 ore, ogni 3 ore.
