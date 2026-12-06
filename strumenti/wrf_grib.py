@@ -110,16 +110,19 @@ def messaggio(valori, lats_u, lons_u, rif, minuti, campo):
 
 
 def leggi_wrfout(percorso):
+    """Tutti gli istanti di un file wrfout (WRF ne mette più d'uno con frames_per_outfile > 1)."""
     import netCDF4
+    uscita = []
     with netCDF4.Dataset(percorso) as nc:
-        t = "".join(c.decode() for c in nc.variables["Times"][0])
-        inizio = nc.getncattr("SIMULATION_START_DATE")
-        d = {k: np.array(nc.variables[k][0], dtype=float) for k in ("U10", "V10", "T2", "PSFC", "HGT", "XLAT", "XLONG")}
-        for k in ("SINALPHA", "COSALPHA"):
-            d[k] = np.array(nc.variables[k][0], dtype=float) if k in nc.variables else None
-    quando = datetime.strptime(t, "%Y-%m-%d_%H:%M:%S").replace(tzinfo=timezone.utc)
-    rif = datetime.strptime(inizio, "%Y-%m-%d_%H:%M:%S").replace(tzinfo=timezone.utc)
-    return quando, rif, d
+        rif = datetime.strptime(nc.getncattr("SIMULATION_START_DATE"), "%Y-%m-%d_%H:%M:%S").replace(tzinfo=timezone.utc)
+        for k in range(nc.variables["Times"].shape[0]):
+            t = "".join(c.decode() for c in nc.variables["Times"][k])
+            d = {n: np.array(nc.variables[n][k], dtype=float) for n in ("U10", "V10", "T2", "PSFC", "HGT", "XLAT", "XLONG")}
+            for n in ("SINALPHA", "COSALPHA"):
+                d[n] = np.array(nc.variables[n][k], dtype=float) if n in nc.variables else None
+            quando = datetime.strptime(t, "%Y-%m-%d_%H:%M:%S").replace(tzinfo=timezone.utc)
+            uscita.append((quando, rif, d))
+    return uscita
 
 
 def campi_terra(d):
@@ -139,8 +142,12 @@ def scrivi_dominio(files, uscita, nome, dom, passo=None):
     attesi, w, lats_u, lons_u, rif0 = [], None, None, None, None
     vento = []
     with open(percorso, "wb") as fo:
-        for f in files:
-            quando, rif, d = leggi_wrfout(f)
+        istanti = sorted((x for f in files for x in leggi_wrfout(f)), key=lambda x: x[0])
+        visti = set()
+        for quando, rif, d in istanti:
+            if quando in visti:
+                continue
+            visti.add(quando)
             if w is None:
                 lats_u, lons_u = griglia_latlon(d["XLAT"], d["XLONG"], passo)
                 w = pesi(d["XLAT"], d["XLONG"], lats_u, lons_u)
