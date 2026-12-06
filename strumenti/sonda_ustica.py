@@ -41,9 +41,14 @@ def ustica_ncei(out):
         except Exception as e:
             out.append(f"- {url}: errore {e}")
             continue
-        righe = list(csv.DictReader(io.StringIO(b.decode("utf-8", "replace"))))
-        if not righe:
-            out.append(f"- {url}: vuoto")
+        testo = b.decode("utf-8-sig", "replace")
+        lettore = csv.DictReader(io.StringIO(testo))
+        campi = [c.strip().strip('"').upper() for c in (lettore.fieldnames or [])]
+        lettore.fieldnames = campi
+        righe = list(lettore)
+        if not righe or "DATE" not in campi:
+            out.append(f"- {url}: {len(righe)} righe, intestazione inattesa; prime righe:")
+            out += ["```", *testo.splitlines()[:4], "```"]
             continue
         r0 = righe[0]
         out.append(f"- Stazione {sid}: {r0.get('NAME')} ({r0.get('LATITUDE')} N, {r0.get('LONGITUDE')} E, {r0.get('ELEVATION')} m); "
