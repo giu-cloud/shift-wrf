@@ -81,6 +81,7 @@ jobs:
       - name: Salva i registri nel ramo sonde
         if: always()
         run: |
+          set -x
           giorno=$(date -u +%Y%m%d_%H%M)
           { echo "## Prova WRF $CORSA, $ORE h, $MAXDOM domini"; echo '```'; tail -40 lavoro/catena.txt 2>/dev/null; echo '```'; cat lavoro/registri/tempi.md 2>/dev/null; } >> "$GITHUB_STEP_SUMMARY"
           git config user.name "github-actions[bot]"
@@ -91,5 +92,5 @@ jobs:
           find lavoro/registri -maxdepth 1 -type f -size -5M -exec cp {} "prove/$giorno/" \;
           [ -d lavoro/registri/real_rsl ] && cp lavoro/registri/real_rsl/rsl.error.0000 "prove/$giorno/real_rsl.error.0000" || true
           git add prove
-          git commit -m "Prova WRF $giorno"
+          git commit -m "Prova WRF $giorno" || { echo "niente da salvare"; exit 0; }
           git push origin sonde

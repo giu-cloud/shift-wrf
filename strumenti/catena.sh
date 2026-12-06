@@ -33,12 +33,13 @@ ln -sf $L/wps/met_em.d0*.nc .
 python3 $R/strumenti/namelist.py input $R/aree/$AREA $T0 $T1 $ORE $MAXDOM $LIV > namelist.input || exit 1
 cp namelist.input $REG/
 t=$(secondi)
-mpirun --allow-run-as-root -np 4 ./real.exe > /dev/null 2>&1; echo "real: codice $? in $(( $(secondi) - t )) s"
+NP=$(nproc); echo "processori: $NP"
+mpirun --allow-run-as-root --oversubscribe -np $NP ./real.exe > $REG/real.mpirun.txt 2>&1; echo "real: codice $? in $(( $(secondi) - t )) s"; head -20 $REG/real.mpirun.txt
 cp rsl.error.0000 $REG/real.rsl.error.0000 2>/dev/null; tail -3 rsl.error.0000
 grep -q "SUCCESS COMPLETE REAL_EM" rsl.error.0000 || { echo "real non è riuscito"; exit 1; }
 mkdir -p $REG/real_rsl; mv rsl.* $REG/real_rsl/ 2>/dev/null
 t=$(secondi)
-mpirun --allow-run-as-root -np 4 ./wrf.exe > /dev/null 2>&1; echo "wrf: codice $? in $(( $(secondi) - t )) s"
+mpirun --allow-run-as-root --oversubscribe -np $NP ./wrf.exe > $REG/wrf.mpirun.txt 2>&1; echo "wrf: codice $? in $(( $(secondi) - t )) s"; head -5 $REG/wrf.mpirun.txt
 cp rsl.error.0000 $REG/wrf.rsl.error.0000 2>/dev/null; tail -5 rsl.error.0000
 grep -q "SUCCESS COMPLETE WRF" rsl.error.0000 || { echo "wrf non è riuscito"; exit 1; }
 ls -l wrfout_d0* | awk '{print $5, $9}'
