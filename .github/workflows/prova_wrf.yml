@@ -1,0 +1,95 @@
+name: Prova WRF
+
+# Passi 3 e 4: la catena intera su una corsa dell'archivio (geogrid, metgrid, real,
+# wrf) e la velocità vera sul runner. Registri nel ramo "sonde", cartella prove/.
+
+on:
+  workflow_dispatch:
+    inputs:
+      corsa:
+        description: "Corsa ECMWF dell'archivio (AAAAMMGG_HH)"
+        default: "20261205_12"
+      ore:
+        description: "Ore di WRF"
+        default: "1"
+      max_dom:
+        description: "Domini (2 = 3 km e 1 km; 3 = anche 333 m)"
+        default: "2"
+      area:
+        description: "Area (cartella in aree/)"
+        default: "eolie"
+
+permissions:
+  contents: write
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CORSA: ${{ inputs.corsa }}
+      ORE: ${{ inputs.ore }}
+      MAXDOM: ${{ inputs.max_dom }}
+      AREA: ${{ inputs.area }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Contenitore e librerie
+        run: |
+          docker pull -q ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1
+          pip install eccodes numpy
+      - name: ECMWF nei file intermedi
+        run: |
+          d="${CORSA%_*}"
+          gh release download "ecmwf-${d:0:4}-${d:4:2}" -p "ecmwf_0p1_${CORSA}z.grib2" -D lavoro
+          ultimo=$(( (ORE + 2) / 3 * 3 ))
+          passi=$(seq -s, 0 3 $ultimo)
+          python strumenti/intermedi.py "lavoro/ecmwf_0p1_${CORSA}z.grib2" lavoro/intermedi "$passi"
+          rm -f lavoro/*.grib2
+          echo "T0=$(date -u -d "${d} ${CORSA#*_}:00" +%Y-%m-%d_%H)" >> "$GITHUB_ENV"
+          echo "T1=$(date -u -d "${d} ${CORSA#*_}:00 +${ultimo} hours" +%Y-%m-%d_%H)" >> "$GITHUB_ENV"
+      - name: Dati fissi
+        run: |
+          gh release download dati-fissi -p wps_geog_tirreno.tar.gz -D lavoro
+          mkdir -p lavoro/geog && tar xzf lavoro/wps_geog_tirreno.tar.gz -C lavoro/geog && rm lavoro/wps_geog_tirreno.tar.gz
+          du -sh lavoro/geog
+      - name: Catena
+        run: |
+          mkdir -p lavoro/registri
+          inizio=$(date +%s)
+          docker run --rm -v "$PWD/lavoro:/lavoro" -v "$PWD:/lavoro/repo:ro" \
+            ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1 bash /lavoro/repo/strumenti/catena.sh "$AREA" "$T0" "$T1" "$ORE" "$MAXDOM" \
+            2>&1 | tee lavoro/catena.txt
+          echo "fine: $(( $(date +%s) - inizio )) s" | tee -a lavoro/catena.txt
+          sudo chown -R "$(id -u):$(id -g)" lavoro
+          cp lavoro/catena.txt lavoro/registri/
+          w=$(awk '/^wrf: codice/{print $(NF-1)}' lavoro/catena.txt)
+          [ -f lavoro/registri/wrf.rsl.error.0000 ] && python strumenti/tempi_wrf.py lavoro/registri/wrf.rsl.error.0000 "${w:-nan}" > lavoro/registri/tempi.md || true
+          cat lavoro/registri/tempi.md 2>/dev/null || true
+          grep -q "SUCCESS COMPLETE WRF" lavoro/registri/wrf.rsl.error.0000
+      - name: Uscite di WRF
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wrfout-${{ inputs.corsa }}
+          path: lavoro/wrf/wrfout_d0*
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Salva i registri nel ramo sonde
+        if: always()
+        run: |
+          giorno=$(date -u +%Y%m%d_%H%M)
+          { echo "## Prova WRF $CORSA, $ORE h, $MAXDOM domini"; echo '```'; tail -40 lavoro/catena.txt 2>/dev/null; echo '```'; cat lavoro/registri/tempi.md 2>/dev/null; } >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin sonde
+          git checkout -B sonde origin/sonde
+          mkdir -p "prove/$giorno"
+          find lavoro/registri -maxdepth 1 -type f -size -5M -exec cp {} "prove/$giorno/" \;
+          [ -d lavoro/registri/real_rsl ] && cp lavoro/registri/real_rsl/rsl.error.0000 "prove/$giorno/real_rsl.error.0000" || true
+          git add prove
+          git commit -m "Prova WRF $giorno"
+          git push origin sonde
