@@ -1,0 +1,30 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo per d02 e d03: copdem+default
+geogrid: codice 0 in 3 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+celle alzate: 199; quota massima nel riquadro 656 → 964 m; alzata media sulle celle cambiate 180 m
+pendenza massima nel riquadro dopo: 25°
+metgrid: codice 0 in 1 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2026-12-05_12:00:00.nc
+met_em.d01.2026-12-05_15:00:00.nc
+met_em.d02.2026-12-05_12:00:00.nc
+met_em.d02.2026-12-05_15:00:00.nc
+livelli di metgrid: 15
+processori: 4
+real: codice 0 in 4 s
+d02 2026-12-05_12:00:00 Timing for loop #    1 =          1 s.
+d01 2026-12-05_15:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+wrf: codice 139 in 210 s
+#10  0x5ef35f780f1a in solve_interface_
+#11  0x5ef35ec9dc98 in __module_integrate_MOD_integrate
+#12  0x5ef35ec8d177 in __module_wrf_top_MOD_wrf_run
+#13  0x5ef35ec8c5fe in main
+13154483 wrfout_d01_2026-12-05_12_00_00
+14856697 wrfout_d02_2026-12-05_12_00_00
+wrf non è riuscito
+Backtrace for this error:
+fine: 225 s
