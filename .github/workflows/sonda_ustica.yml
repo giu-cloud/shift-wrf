@@ -1,0 +1,42 @@
+name: Sonda Ustica
+
+# F21, punto 3: il nord-est al largo il 29/11 (Ustica osservata contro ECMWF e Phoenician) e il mareografo
+# di Palermo. Risultato nel ramo sonde, cartella stazioni/.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install eccodes numpy
+      - name: ECMWF del 29/11 e GRIB di Phoenician
+        run: |
+          mkdir -p ecmwf
+          python strumenti/archivio_ecmwf.py corsa 20261129_00 ecmwf --risoluzione 0p1 --passi 6,9,12 --fonte google || true
+          ls ecmwf
+          gh release download prove-grib -p "phoenician_palermo_20261129_00_inv-no_2dom_1km.grb2" -D .
+      - name: Sonda
+        run: python strumenti/sonda_ustica.py ecmwf phoenician_palermo_20261129_00_inv-no_2dom_1km.grb2 | tee ustica.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Nel ramo sonde
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp ustica.md /tmp/ 2>/dev/null || exit 0
+          git fetch -q origin sonde && git checkout -q -B sonde origin/sonde
+          mkdir -p stazioni && cp /tmp/ustica.md "stazioni/ustica_$(date -u +%Y%m%d_%H%M).md"
+          git add stazioni && git commit -qm "Sonda Ustica" || exit 0
+          for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep $(( RANDOM % 20 + 5 )); git pull -q --rebase origin sonde; done
