@@ -41,6 +41,9 @@ on:
         description: "Analisi dopo la corsa (vuoto, oppure palermo_29_11); fa anche i GRIB"
         default: ""
 
+      grib:
+        description: "GRIB2 del 1 km e del 333 m nella release prove-grib anche senza analisi (si o no)"
+        default: "no"
 permissions:
   contents: write
 
@@ -78,7 +81,11 @@ jobs:
           passi=$(seq -s, $INIZIO 3 $ultimo)
           # dall'archivio; se la corsa non c'è, dalla copia Google (lo 0,1° c'è dal 21/10/2026)
           gh release download "ecmwf-${d:0:4}-${d:4:2}" -p "ecmwf_0p1_${CORSA}z.grib2" -D lavoro || \
-            python strumenti/archivio_ecmwf.py corsa "$CORSA" lavoro --risoluzione 0p1 --passi "0,$passi" --fonte google
+            for n in 1 2 3 4 5 6 7 8 9; do
+              python strumenti/archivio_ecmwf.py corsa "$CORSA" lavoro --risoluzione 0p1 --passi "0,$passi" --fonte google && break
+              echo "ECMWF $CORSA non ancora completo: riprovo tra 10 minuti ($n di 9)"; sleep 600
+            done
+          test -s "lavoro/ecmwf_0p1_${CORSA}z.grib2" || { echo "ECMWF $CORSA non disponibile"; exit 1; }
           python strumenti/intermedi.py "lavoro/ecmwf_0p1_${CORSA}z.grib2" lavoro/intermedi "$passi"
           rm -f lavoro/*.grib2
           echo "T0=$(date -u -d "${d} ${CORSA#*_}:00 +${INIZIO} hours" +%Y-%m-%d_%H)" >> "$GITHUB_ENV"
@@ -121,10 +128,10 @@ jobs:
           cat lavoro/registri/tempi.md lavoro/registri/controllo.md 2>/dev/null || true
           grep -q "SUCCESS COMPLETE WRF" lavoro/registri/wrf.rsl.error.0000
       - name: Analisi e GRIB
-        if: always() && inputs.analisi != ''
+        if: always() && (inputs.analisi != '' || inputs.grib == 'si')
         run: |
           ls lavoro/uscite/wrfout_d0* >/dev/null 2>&1 || { echo "nessuna uscita"; exit 0; }
-          python strumenti/$ANALISI.py lavoro/uscite "lavoro/registri/$ANALISI" || true
+          [ -n "$ANALISI" ] && { python strumenti/$ANALISI.py lavoro/uscite "lavoro/registri/$ANALISI" || true; }
           etichetta="${AREA}_${CORSA}_inv-${INVILUPPO}_${MAXDOM}dom"
           python strumenti/wrf_grib.py lavoro/uscite lavoro/grib "$etichetta" "2,3" && cp lavoro/grib/resoconto.md lavoro/registri/grib.md
           gh release upload prove-grib lavoro/grib/*.grb2 --clobber || true
