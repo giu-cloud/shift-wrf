@@ -1,0 +1,46 @@
+name: Sonda ECMWF
+
+# Controlla che cosa offrono i dati aperti ECMWF (risoluzioni, campi, pesi,
+# velocità) e salva il rapporto nel ramo "sonde". Si lancia a mano.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Librerie
+        run: pip install eccodes numpy
+      - name: Sonda
+        run: |
+          mkdir -p uscita
+          python strumenti/sonda_ecmwf.py uscita/rapporto.md uscita/dettagli.json
+          cat uscita/rapporto.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Salva nel ramo sonde
+        run: |
+          giorno=$(date -u +%Y%m%d_%H%M)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin sonde || true
+          if git rev-parse --verify origin/sonde >/dev/null 2>&1; then
+            git checkout -B sonde origin/sonde
+          else
+            git checkout --orphan sonde
+            git rm -rf --cached . >/dev/null
+            find . -mindepth 1 -maxdepth 1 ! -name .git ! -name uscita -exec rm -rf {} +
+          fi
+          mkdir -p ecmwf
+          cp uscita/rapporto.md "ecmwf/sonda_${giorno}.md"
+          cp uscita/dettagli.json "ecmwf/sonda_${giorno}.json"
+          git add ecmwf
+          git commit -m "Sonda ECMWF ${giorno}"
+          git push origin sonde
