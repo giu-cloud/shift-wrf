@@ -62,7 +62,8 @@ jobs:
             python strumenti/archivio_ecmwf.py corsa "$c" ecmwf --risoluzione 0p25 --passi "$PASSI" --fonte google > "ecmwf/$c.txt" 2>&1 &
           done
           wait
-          tail -n 3 ecmwf/*.txt
+          grep -h -e superficie -e neve -e 'campi in' -e Error ecmwf/*.txt || true
+          tail -n 2 ecmwf/*.txt
           cat ecmwf/*.md
           for c in ${{ inputs.scene }}; do test -s "ecmwf/ecmwf_0p25_${c}z.grib2" || { echo "manca $c"; exit 1; }; done
       - uses: actions/upload-artifact@v4

@@ -155,8 +155,8 @@ def archivia_corsa(corsa, uscita, fonte="auto", ris="0p1", passi=None):
             sfc = {v.get("param") for _, v in voci if v.get("levtype") == "sfc"}
             sol = [v for _, v in voci if v.get("levtype") == "sol"]
             mancano = (NECESSARI_SFC - sfc) | (NECESSARI_SOL - {v.get("param") for v in sol})
-            if not sfc & set(NEVE):
-                mancano.add("neve (sd o sde)")
+            if not sfc & set(NEVE) and passo == passi[0]:
+                print(f"{corsa}: niente neve (sd o sde) in questa corsa: WRF partirà senza neve", flush=True)
             if passo == passi[0]:
                 print(f"{corsa}: superficie {sorted(sfc)}; suolo {len(sol)} campi", flush=True)
             if passo == 0 and "z" not in sfc:
