@@ -1,0 +1,51 @@
+name: GRIB di prova
+
+# Dalle uscite di una "Prova WRF" (artefatto wrfout) a GRIB2 per Shift, in una release pubblica.
+# Pochi minuti di runner, deposito pubblico: gratis.
+
+on:
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: "Numero della corsa di Prova WRF (nell'indirizzo della sua pagina)"
+        default: "47653543305"
+      nome:
+        description: "Nome nei file (area_data_ora)"
+        default: "eolie_2026112100"
+      domini:
+        description: "Domini da convertire: 2 = 1 km, 3 = 333 m"
+        default: "2,3"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  grib:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Librerie
+        run: pip install eccodes numpy netCDF4
+      - name: Uscite di WRF dalla prova
+        run: |
+          gh run download "${{ inputs.prova }}" -R "${{ github.repository }}" -D ingresso
+          find ingresso -name 'wrfout_*' | sort
+      - name: GRIB2
+        run: python strumenti/wrf_grib.py ingresso uscita "${{ inputs.nome }}" "${{ inputs.domini }}"
+      - name: Release prove-grib
+        run: |
+          gh release view prove-grib >/dev/null 2>&1 || \
+            gh release create prove-grib --title "Phoenician, GRIB di prova" --notes-file strumenti/nota_prove_grib.md
+          gh release edit prove-grib --notes-file strumenti/nota_prove_grib.md
+          gh release upload prove-grib uscita/*.grb2 --clobber
+          for f in uscita/*.grb2; do
+            echo "https://github.com/${{ github.repository }}/releases/download/prove-grib/$(basename $f)" >> uscita/indirizzi.txt
+          done
+      - name: Resoconto
+        run: |
+          { echo "## GRIB di prova"; echo; cat uscita/resoconto.md; echo; echo '```'; cat uscita/indirizzi.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cat uscita/indirizzi.txt
