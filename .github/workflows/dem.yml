@@ -1,0 +1,42 @@
+name: Rilievo Copernicus
+
+# Copernicus DEM GLO-30 nel formato di WPS per un'area (HGT_M a 1 km e 333 m) e la
+# griglia intera per il rilievo a inviluppo. Va nella release "dati-fissi".
+
+on:
+  workflow_dispatch:
+    inputs:
+      area:
+        description: "Nome dell'area"
+        default: "eolie"
+      riquadro:
+        description: "sud nord ovest est"
+        default: "37.9 39.2 14.0 15.7"
+
+permissions:
+  contents: write
+
+jobs:
+  dem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      AREA: ${{ inputs.area }}
+      RIQUADRO: ${{ inputs.riquadro }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy rasterio
+      - name: Converti
+        run: |
+          python strumenti/dem_wps.py uscita $RIQUADRO
+          tar czf "copdem_${AREA}.tar.gz" -C uscita copdem_30m
+          cp uscita/copdem_30m.npz "copdem_${AREA}.npz"
+          ls -l copdem_*
+      - name: Salva nella release dati-fissi
+        run: |
+          gh release upload dati-fissi "copdem_${AREA}.tar.gz" "copdem_${AREA}.npz" --clobber
+          { echo "## Rilievo Copernicus $AREA ($RIQUADRO)"; ls -l copdem_*; } >> "$GITHUB_STEP_SUMMARY"
