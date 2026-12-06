@@ -27,6 +27,9 @@ on:
       etichetta:
         description: "Nome del giro (cartella nel ramo sonde e prefisso dei GRIB)"
         default: "giro1"
+      paralleli:
+        description: "Lavori insieme al massimo (i 20 dell'account sono condivisi con le altre chat)"
+        default: "6"
 
 permissions:
   contents: write
@@ -91,7 +94,7 @@ jobs:
     timeout-minutes: 355
     strategy:
       fail-fast: false
-      max-parallel: 18
+      max-parallel: ${{ fromJSON(inputs.paralleli) }}
       matrix: ${{ fromJSON(needs.piano.outputs.matrice) }}
     name: ${{ matrix.scena }} ${{ matrix.versione }}
     env:
