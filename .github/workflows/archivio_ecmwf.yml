@@ -58,6 +58,7 @@ jobs:
                 --notes-file strumenti/nota_release.md --latest=false
             fi
             gh release upload "$tag" "uscita/ecmwf_0p1_${c}z.grib2" "uscita/ecmwf_0p1_${c}z.json" --clobber
+            gh release edit "$tag" --notes-file strumenti/nota_release.md
             cat "uscita/ecmwf_0p1_${c}z.md" >> "$GITHUB_STEP_SUMMARY"
             rm -f "uscita/ecmwf_0p1_${c}z.grib2"
           done
