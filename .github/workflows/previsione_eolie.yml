@@ -16,7 +16,7 @@ run-name: "Previsione Eolie · versione 0 · corsa ${{ inputs.corsa || 'del gior
 
 on:
   schedule:
-    - cron: "5 10 * * *"   # lo 0,1° della corsa delle 00 esce verso le 09:30-10:30 UTC
+    - cron: "17 10 * * *"  # 0,1° delle 00 verso le 09:30-10:30 UTC; al minuto 17 GitHub è meno affollato (il 7/12 il lancio delle :05 è partito alle 11:07)
   workflow_dispatch:
     inputs:
       corsa:
