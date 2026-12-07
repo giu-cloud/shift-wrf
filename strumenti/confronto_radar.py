@@ -27,7 +27,8 @@ Uso come libreria (confronta) o da riga di comando per le scene passate:
 
 ELENCO.json: lista di {"ora": "AAAA-MM-GG HH:MM", "corsa": "AAAA-MM-GG HHz ..."} (come liste_sviluppo); RADAR_DIR con
 i file del radar (costa_eolie_*.npz di costa-sar o radar_eolie_*.npz della copia giornaliera); GRIB_DIR con
-phoenician_<PREFISSO>_<corsa>_<versione>_1km.grb2. --ecmwf aggiunge ECMWF 0,25° della stessa corsa (copia Google).
+phoenician_<PREFISSO>_<corsa>_<versione>_1km.grb2. --ecmwf aggiunge ECMWF 0,25° della stessa corsa (copia Google);
+--icon aggiunge ICON-2I dalle previsioni storiche di Open-Meteo (dal 13/4/2025; vedi icon2i_forza).
 Ogni campo è confrontato anche il vento ECMWF del prodotto radar ("ECMWF del prodotto"), che serve da controllo.
 
     python confronto_radar.py prova RADAR_DIR USCITA
@@ -311,6 +312,55 @@ def vento_ecmwf_0p1(corsa, passo):
     return lat, lon, campi["10u"], campi["10v"]
 
 
+def icon2i_forza(quando, lat, lon, passo=0.035):
+    """ICON-2I dalle previsioni storiche di Open-Meteo (piano, aggiunta A3.1): vento a 10 m su una griglia di punti a
+    `passo` gradi sul riquadro del radar, all'ora più vicina se entro 10 minuti, altrimenti lineare tra le due ore;
+    poi bilineare sulle celle del radar. Attenzione, scritta nei risultati: Open-Meteo cuce le corse più recenti, quindi
+    ICON-2I qui è avvantaggiato da dati più freschi della corsa che sarebbe uscita alle 15. Circa 750 punti a scena."""
+    import time
+    import urllib.request
+    glat = np.arange(np.floor(lat.min() / passo) * passo, lat.max() + passo, passo)
+    glon = np.arange(np.floor(lon.min() / passo) * passo, lon.max() + passo, passo)
+    punti = [(a, b) for a in glat for b in glon]
+    giorno = quando.strftime("%Y-%m-%d")
+    giorno2 = (quando + dt.timedelta(hours=1)).strftime("%Y-%m-%d")
+    serie = {}
+    for k in range(0, len(punti), 100):
+        blocco = punti[k:k + 100]
+        url = ("https://historical-forecast-api.open-meteo.com/v1/forecast?latitude="
+               + ",".join(f"{a:.4f}" for a, _ in blocco) + "&longitude=" + ",".join(f"{b:.4f}" for _, b in blocco)
+               + f"&hourly=wind_speed_10m&models=italia_meteo_arpae_icon_2i&start_date={giorno}&end_date={giorno2}"
+               + "&wind_speed_unit=ms&timezone=GMT")
+        for t in range(6):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "phoenician-shift-wrf"}), timeout=120) as r:
+                    dati = json.load(r)
+                break
+            except Exception as e:
+                if t == 5:
+                    raise
+                print(f"Open-Meteo, riprovo: {e}", flush=True)
+                time.sleep(20 * (t + 1))
+        if isinstance(dati, dict):
+            dati = [dati]
+        for (a, b), d in zip(blocco, dati):
+            serie[(a, b)] = (d["hourly"]["time"], d["hourly"]["wind_speed_10m"])
+        time.sleep(1)
+    tempi = [dt.datetime.strptime(x, "%Y-%m-%dT%H:%M") for x in next(iter(serie.values()))[0]]
+    def campo(t):
+        i = tempi.index(t)
+        return np.array([[np.nan if serie[(a, b)][1][i] is None else serie[(a, b)][1][i] for b in glon] for a in glat], dtype=float)
+    ora = quando.replace(minute=0, second=0, microsecond=0)
+    if abs((quando - ora).total_seconds()) <= 600:
+        g = campo(ora)
+    elif abs((quando - ora - dt.timedelta(hours=1)).total_seconds()) <= 600:
+        g = campo(ora + dt.timedelta(hours=1))
+    else:
+        p = (quando - ora).total_seconds() / 3600
+        g = (1 - p) * campo(ora) + p * campo(ora + dt.timedelta(hours=1))  # sulla forza: le ore vicine hanno la stessa direzione
+    return bilineare(glat, glon, g, lat, lon)
+
+
 # ------------------------------------------------------------------ tabelle
 
 def riga_md(scena, nome, r):
@@ -361,7 +411,7 @@ def prova(radar_dir, uscita):
     print("\n".join(righe))
 
 
-def scene(elenco, radar_dir, grib_dir, prefisso, versioni, uscita, con_ecmwf=False):
+def scene(elenco, radar_dir, grib_dir, prefisso, versioni, uscita, con_ecmwf=False, con_icon=False):
     os.makedirs(uscita, exist_ok=True)
     lista = json.load(open(elenco))
     if isinstance(lista, dict):
@@ -400,6 +450,11 @@ def scene(elenco, radar_dir, grib_dir, prefisso, versioni, uscita, con_ecmwf=Fal
                 campi["ECMWF corsa"] = forza_al_tempo(ist, t, lat, lon)
             except Exception as e:
                 print(f"ECMWF {nome_corsa}: {e}")
+        if con_icon and t >= dt.datetime(2025, 4, 13):
+            try:
+                campi["ICON-2I (Open-Meteo)"] = icon2i_forza(t, lat, lon)
+            except Exception as e:
+                print(f"ICON-2I {nome_corsa}: {e}")
         r = confronta(rad, campi, spostati)
         scena = t.strftime("%Y-%m-%d %H:%M")
         risultati.append({"scena": scena, "corsa": nome_corsa, **r})
@@ -415,6 +470,7 @@ if __name__ == "__main__":
     if sys.argv[1] == "prova":
         prova(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "scene":
-        scene(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6].split(","), sys.argv[7], "--ecmwf" in sys.argv)
+        scene(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6].split(","), sys.argv[7], "--ecmwf" in sys.argv,
+              "--icon" in sys.argv)
     else:
         sys.exit(__doc__)

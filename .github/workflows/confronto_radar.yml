@@ -49,7 +49,7 @@ jobs:
           ls grib | wc -l
       - name: Misure
         run: |
-          python strumenti/confronto_radar.py scene elenco.json radar grib "${{ inputs.prefisso }}" "${{ inputs.versioni }}" /tmp/confronto --ecmwf
+          python strumenti/confronto_radar.py scene elenco.json radar grib "${{ inputs.prefisso }}" "${{ inputs.versioni }}" /tmp/confronto --ecmwf --icon
           cat /tmp/confronto/confronto.md >> "$GITHUB_STEP_SUMMARY"
       - name: Schede per Giano (senza numeri; i numeri sono già scritti sopra)
         run: python strumenti/schede_confronto.py elenco.json radar grib "${{ inputs.prefisso }}" "${{ inputs.versioni }}" /tmp/schede
