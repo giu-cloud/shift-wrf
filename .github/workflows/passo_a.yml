@@ -74,7 +74,13 @@ jobs:
           grep -h -e superficie -e neve -e 'campi in' -e Error ecmwf/*.txt || true
           tail -n 2 ecmwf/*.txt
           cat ecmwf/*.md
-          for c in ${{ inputs.scene }}; do test -s "ecmwf/ecmwf_0p25_${c}z.grib2" || { echo "manca $c"; exit 1; }; done
+          # una scena senza ECMWF esce dal giro e si scrive; il giro si ferma solo se ne mancano più di 2
+          mancano=0; : > scene_ok.txt
+          for c in ${{ inputs.scene }}; do
+            if test -s "ecmwf/ecmwf_0p25_${c}z.grib2"; then echo "$c" >> scene_ok.txt
+            else echo "manca ECMWF per $c: la scena esce dal giro" | tee -a "$GITHUB_STEP_SUMMARY"; mancano=$((mancano+1)); fi
+          done
+          [ "$mancano" -le 2 ] || { echo "mancano $mancano scene: fermo"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: ecmwf-scene
@@ -89,7 +95,7 @@ jobs:
         run: |
           python - <<'EOF' >> "$GITHUB_OUTPUT"
           import json
-          scene = "${{ inputs.scene }}".split()
+          scene = open("scene_ok.txt").read().split()
           versioni = "${{ inputs.versioni }}".split()
           print("matrice=" + json.dumps({"include": [{"scena": s, "versione": v} for s in scene for v in versioni]}))
           EOF
