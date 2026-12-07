@@ -26,7 +26,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -q eccodes numpy scipy global-land-mask
       - name: GRIB
-        run: gh release download passo-a -p "phoenician_${{ inputs.prefisso }}_*_normale_1km.grb2" -p "phoenician_${{ inputs.prefisso }}_*_inviluppo_1km.grb2" -p "phoenician_${{ inputs.prefisso }}_*_333m_333m.grb2" -D grib
+        run: gh release download passo-a -p "phoenician_${{ inputs.prefisso }}_*_normale_1km.grb2" -p "phoenician_${{ inputs.prefisso }}_*_inviluppo_1km.grb2" -p "phoenician_${{ inputs.prefisso }}_*_333m_333m.grb2" -p "phoenician_${{ inputs.prefisso }}_*_nudging_1km.grb2" -D grib || true; ls grib | wc -l
       - name: Lettura
         run: python strumenti/passo_a_lettura.py grib "${{ inputs.prefisso }}" /tmp/pa && cat /tmp/pa/passo_a.md >> "$GITHUB_STEP_SUMMARY"
       - name: Nel ramo sonde

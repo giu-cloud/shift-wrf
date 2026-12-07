@@ -31,7 +31,16 @@ import deriva_pezzi as dp  # noqa: E402
 import confronto_radar as cr  # noqa: E402
 
 SCENE = ["20250112_00", "20250301_12", "20250313_00", "20250524_00", "20251226_00", "20260508_00"]
-VERSIONI = {"normale": "normale_1km", "inviluppo": "inviluppo_1km", "333m": "333m_333m"}
+VERSIONI = {"normale": "normale_1km", "inviluppo": "inviluppo_1km", "nudging": "nudging_1km", "333m": "333m_333m"}
+GUARDIA = ("normale", "inviluppo", "nudging")
+
+
+def scene_dai_file(cartella, prefisso):
+    """Le scene sono quelle che hanno un file normale a 1 km (dal 7/12 sera: anche per B1)."""
+    import re
+    out = sorted({m.group(1) for f in os.listdir(cartella)
+                  if (m := re.match(rf"phoenician_{prefisso}_(\d{{8}}_\d{{2}})_normale_1km\.grb2$", f))})
+    return out or SCENE
 
 
 def analisi(T):
@@ -66,12 +75,13 @@ def guardia(cartella, prefisso):
             T = corsa + dt.timedelta(hours=ore)
             r = {"scena": scena, "ore": ore}
             campi = {}
-            for v in ("normale", "inviluppo"):
+            for v in GUARDIA:
                 f = os.path.join(cartella, f"phoenician_{prefisso}_{scena}_{v}_1km.grb2")
                 try:
                     campi[v] = dp.leggi_pezzo(f, T)
                 except Exception as e:  # noqa: BLE001
-                    r[f"nota_{v}"] = str(e)
+                    if os.path.exists(f):
+                        r[f"nota_{v}"] = str(e)
             if "normale" not in campi:
                 righe.append(r)
                 continue
@@ -160,6 +170,8 @@ def scie(cartella, prefisso):
 def main():
     cartella, prefisso, uscita = sys.argv[1], sys.argv[2], sys.argv[3]
     os.makedirs(uscita, exist_ok=True)
+    global SCENE
+    SCENE = scene_dai_file(cartella, prefisso)
     g = guardia(cartella, prefisso)
     s = scie(cartella, prefisso)
     json.dump({"guardia": g, "scie": s}, open(os.path.join(uscita, "passo_a.json"), "w"), indent=1)
@@ -167,24 +179,29 @@ def main():
           "## Guardia del mare aperto", "",
           "Oltre 30 km da terra. Errore vettoriale medio (m/s) contro l'analisi di ECMWF 0,25°; \"− ECMWF\" = errore di "
           "Phoenician meno quello della previsione di ECMWF della stessa ora.", "",
-          "| Scena | Ora | Vento (analisi) | ECMWF | normale | inviluppo | normale − ECMWF | inviluppo − ECMWF |",
-          "|---|---|---|---|---|---|---|---|"]
+          "| Scena | Ora | Vento (analisi) | ECMWF | normale | inviluppo | nudging | normale − ECMWF | inviluppo − ECMWF | nudging − ECMWF |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     for r in g:
         if "ECMWF" not in r:
             md.append(f"| {r['scena']} | +{r['ore']} | manca: {r.get('nota_normale', '')} |||||| ")
             continue
+        nan = float("nan")
         md.append(f"| {r['scena']} | +{r['ore']} | {r['vento_analisi']:.2f} | {r['ECMWF']:.2f} | {r['normale']:.2f} | "
-                  f"{r.get('inviluppo', float('nan')):.2f} | {r['normale_meno_ECMWF']:+.2f} | "
-                  f"{r.get('inviluppo_meno_ECMWF', float('nan')):+.2f} |")
+                  f"{r.get('inviluppo', nan):.2f} | {r.get('nudging', nan):.2f} | {r['normale_meno_ECMWF']:+.2f} | "
+                  f"{r.get('inviluppo_meno_ECMWF', nan):+.2f} | {r.get('nudging_meno_ECMWF', nan):+.2f} |")
     esiti = {}
     for ore in (12, 18):
         x = [r["normale_meno_ECMWF"] for r in g if r["ore"] == ore and "normale_meno_ECMWF" in r]
         y = [r["inviluppo_meno_ECMWF"] for r in g if r["ore"] == ore and "inviluppo_meno_ECMWF" in r]
+        z = [r["nudging_meno_ECMWF"] for r in g if r["ore"] == ore and "nudging_meno_ECMWF" in r]
         if x:
             mx = float(np.mean(x))
             esiti[ore] = mx
-            md.append(f"| **media** | +{ore} | | | | | **{mx:+.2f}** ({len(x)} scene) | "
-                      f"{float(np.mean(y)) if y else float('nan'):+.2f} |")
+            md.append(f"| **media** | +{ore} | | | | | | **{mx:+.2f}** ({len(x)} scene) | "
+                      f"{float(np.mean(y)) if y else float('nan'):+.2f} | {float(np.mean(z)) if z else float('nan'):+.2f} |")
+            if z:
+                md.append(f"| media senza la scena peggiore (normale) | +{ore} | | | | | | "
+                          f"{float(np.mean(sorted(x)[:-1])) if len(x) > 1 else float('nan'):+.2f} | | |")
     if 18 in esiti:
         x = esiti[18]
         es = "1 (tiene)" if x <= 0.2 else ("2 (avanti, scritto in testa; il nudging è già in B1)" if x <= 0.5
