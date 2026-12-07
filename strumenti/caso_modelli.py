@@ -69,20 +69,22 @@ def open_meteo(modello, pts, giorno):
                + "&longitude=" + ",".join(f"{p['lon']:.2f}" for p in b)
                + f"&hourly=wind_speed_10m,wind_direction_10m&models={modello}&start_date={giorno}&end_date={giorno}"
                + "&wind_speed_unit=kn&timezone=GMT&cell_selection=nearest")
-        for prova in range(3):
+        # Open-Meteo gratis: 600 richieste al minuto, e ogni punto conta come una. Lotti da 100 ogni 12 secondi;
+        # con "troppe richieste" (429) si aspetta il minuto dopo.
+        for prova in range(5):
             try:
                 with urllib.request.urlopen(url, timeout=60) as r:
                     dati = json.load(r)
                 break
             except Exception as e:  # noqa: BLE001
                 err = e
-                time.sleep(5)
+                time.sleep(65 if "429" in str(e) else 5)
         else:
             raise RuntimeError(f"{modello}: {err}")
         if isinstance(dati, dict):
             dati = [dati]
         righe.extend(dati)
-        time.sleep(1)
+        time.sleep(12)
     # campi [ora][punto]
     ore = [int(t[11:13]) for t in righe[0]["hourly"]["time"]]
     ff = np.array([d["hourly"]["wind_speed_10m"] for d in righe], dtype=float).T
