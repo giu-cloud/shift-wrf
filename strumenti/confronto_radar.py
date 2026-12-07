@@ -16,7 +16,8 @@ A  il disegno: vento diviso per la media della scena (sulle celle "isole"), lisc
 B  la scia di ogni isola: direzione di fondo = vento ECMWF del prodotto radar nell'anello tra 5 e 20 km dall'isola
    (dal 7/12: prima era quella media al largo, che sbagliava il verso quando il vento gira sull'area); riquadro da 2 a 15 km sottovento al bordo dell'isola, largo quanto l'isola più 1 km per
    lato; rapporto = vento medio nel riquadro / vento medio della scena. Si calcola per il campo e per il radar, se il
-   riquadro ha almeno il 60% delle celle valide.
+   riquadro ha almeno il 60% delle celle valide. Accanto, "il fondo della scia" (F53.3, 7/12): il 10° percentile del
+   vento nel riquadro diviso lo stesso vento della scena; vede una scia stretta e netta che la media diluisce.
 C  la forza: errore medio e quadratico (campo − radar) sulle celle "isole" e "largo". Non giudica il disegno.
 E  l'errore di orario: A ricalcolata con il campo spostato di −2, −1, +1, +2 ore dove l'uscita c'è; si scrivono lo
    spostamento migliore e quanto migliora. Il punteggio che conta resta quello senza spostamento.
@@ -178,7 +179,10 @@ def misura_b(campo, radar, riquadri, media_campo, media_radar):
         if q.sum() == 0 or valide.sum() < 0.6 * q.sum():
             continue
         righe[nome] = {"radar": float(np.nanmean(radar[valide]) / media_radar),
-                       "campo": float(np.nanmean(campo[valide]) / media_campo), "celle": int(valide.sum())}
+                       "campo": float(np.nanmean(campo[valide]) / media_campo), "celle": int(valide.sum()),
+                       # "il fondo della scia" (F53.3): il decimo più basso delle celle del riquadro / vento della scena
+                       "fondo_radar": float(np.nanpercentile(radar[valide], 10) / media_radar),
+                       "fondo_campo": float(np.nanpercentile(campo[valide], 10) / media_campo)}
     return righe
 
 
@@ -379,10 +383,11 @@ def riga_md(scena, nome, r):
     return (f"| {scena} | {nome} | {a} | " + ("–" if ci is None else f"{ci['medio']:+.2f} / {ci['quadratico']:.2f}") + " | "
             + ("–" if cl is None else f"{cl['medio']:+.2f} / {cl['quadratico']:.2f}") + " | "
             + ("–" if not e else f"{e['migliore_ore']:+d} h, +{e['guadagno']:.2f}") + " | "
-            + "; ".join(f"{k} {v['campo']:.2f}/{v['radar']:.2f}" for k, v in r["B"].items()) + " |")
+            + "; ".join(f"{k} {v['campo']:.2f}/{v['radar']:.2f} (fondo {v['fondo_campo']:.2f}/{v['fondo_radar']:.2f})"
+                        for k, v in r["B"].items()) + " |")
 
 
-INTESTAZIONE = ["| Scena | Campo | A (disegno) | C isole: medio / quadratico | C largo | E (orario) | B: scia campo/radar |",
+INTESTAZIONE = ["| Scena | Campo | A (disegno) | C isole: medio / quadratico | C largo | E (orario) | B: scia campo/radar (fondo della scia campo/radar) |",
                 "|---|---|---|---|---|---|---|"]
 
 
