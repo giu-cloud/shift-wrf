@@ -1,0 +1,45 @@
+name: Previsione Eolie
+
+# Previsione quotidiana delle Eolie, versione 0, non verificata (F22, 7/12/2026).
+# Versione 0 = area aree/eolie, 3 km + 1 km, costa da WorldCover, senza inviluppo, come le previsioni del 7/12
+# (commit 176e4f8). Le leve nuove non cambiano aree/eolie: passano da ingressi o aree diverse.
+# Ogni giorno dalla corsa ECMWF delle 00: 48 ore dalle 12 UTC, in 4 pezzi da 12 ore più 3 di avvio, che girano
+# insieme. Ogni pezzo è una corsa "Prova WRF" con il GRIB del 3 km e del 1 km nella release prove-grib.
+
+run-name: "Previsione Eolie · versione 0 · corsa ${{ inputs.corsa || 'del giorno, 00 UTC' }}"
+
+on:
+  schedule:
+    - cron: "5 10 * * *"   # lo 0,1° della corsa delle 00 esce verso le 09:30-10:30 UTC; Prova WRF aspetta fino a 90 minuti
+  workflow_dispatch:
+    inputs:
+      corsa:
+        description: "Corsa ECMWF (AAAAMMGG_HH); vuoto = oggi alle 00"
+        default: ""
+
+permissions:
+  actions: write
+
+jobs:
+  lancia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Quattro pezzi
+        run: |
+          corsa="${{ inputs.corsa }}"; [ -n "$corsa" ] || corsa="$(date -u +%Y%m%d)_00"
+          # niente doppioni: se i pezzi di questa corsa sono già partiti (a mano o da un'altra corsa), si salta
+          if gh run list -R "$GITHUB_REPOSITORY" --workflow prova_wrf.yml --limit 60 --json displayTitle -q '.[].displayTitle' \
+               | grep -q "eolie · corsa $corsa +9 "; then
+            echo "### Previsione Eolie, corsa $corsa: già lanciata, salto" >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          for inizio in 9 21 33 45; do
+            gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
+              -f area=eolie -f corsa="$corsa" -f inizio=$inizio -f ore=15 -f max_dom=2 \
+              -f inviluppo=no -f costa=si -f grib=si -f domini_grib=1,2
+            echo "lanciato pezzo da +$inizio ore della corsa $corsa"
+            sleep 3
+          done
+          echo "### Previsione Eolie, versione 0, corsa $corsa: 4 pezzi lanciati" >> "$GITHUB_STEP_SUMMARY"

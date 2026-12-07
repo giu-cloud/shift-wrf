@@ -174,11 +174,16 @@ function stima(){
     }
     return best;
   });
-  const inizio=$("corsa").value==="now"?new Date():prossimaECMWF();
-  const fine=new Date(inizio.getTime()+r[1].ore*3600e3);
+  const attesaECMWF=$("corsa").value!=="now";
+  const inizio=attesaECMWF?prossimaECMWF():new Date();
+  const fine0=new Date(inizio.getTime()+r[0].ore*3600e3), fine2=new Date(inizio.getTime()+r[2].ore*3600e3);
   const ok=r[1].pezzo<=LIMITE+PREP;
-  $("esito").textContent=ok?`${r[0].ore.toFixed(1)}–${r[2].ore.toFixed(1)} ore`:"troppo grande";
-  $("dettaglio").innerHTML=ok?`Area di ${Math.round(A).toLocaleString("it-IT")} km² · ${r[1].P} pezzi da ${(H/r[1].P).toFixed(0)} ore (+${AVVIO} di avvio), ${r[1].onde} ${r[1].onde>1?"ondate":"ondata"} con ${N} posti · circa ${Math.round(r[1].runner)} ore di runner, gratis.<br>Pronta verso <b>${esc(ora(fine))}</b>${$("corsa").value==="auto"?" (partenza appena ECMWF pubblica lo 0,1°, verso "+esc(ora(inizio))+")":""}.`:"Un pezzo non sta nelle 6 ore di un lavoro: riduci l'area o la maglia.";
+  const hm=d=>d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
+  const giorno=d=>d.toLocaleDateString("it-IT",{weekday:"short",day:"numeric"});
+  // forchetta scritta come ora di arrivo (F22, D5), con la causa che comanda l'attesa
+  $("esito").textContent=ok?`pronta tra le ${hm(fine0)} e le ${hm(fine2)}`:"troppo grande";
+  const causa=attesaECMWF?`aspetta ECMWF (lo 0,1° esce verso le ${hm(inizio)} di ${giorno(inizio)}), poi calcola`:(r[1].onde>1?"aspetta un posto libero tra un'ondata e l'altra":"sta calcolando");
+  $("dettaglio").innerHTML=ok?`${esc(giorno(fine2))} · ${esc(causa)}.<br>Area di ${Math.round(A).toLocaleString("it-IT")} km² · ${r[1].P} pezzi da ${(H/r[1].P).toFixed(0)} ore (+${AVVIO} di avvio), ${r[1].onde} ${r[1].onde>1?"ondate":"ondata"} con ${N} posti · circa ${Math.round(r[1].runner)} ore di runner, gratis.`:"Un pezzo non sta nelle 6 ore di un lavoro: riduci l'area o la maglia.";
 }
 ["maglia","ore","corsa","nposti"].forEach(id=>$(id).addEventListener("input",stima));
 $("preset").addEventListener("change",()=>{

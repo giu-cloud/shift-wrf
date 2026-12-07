@@ -1,0 +1,38 @@
+name: Prova dei posti
+
+# F22, punto 1: quanti lavori partono insieme nell'organizzazione. N lavori che aspettano qualche minuto
+# senza fare niente; il conto lo fa chi guarda (API dei lavori), con l'ora di partenza di ciascuno.
+
+run-name: "Prova dei posti · ${{ inputs.lavori }} lavori · ${{ inputs.minuti }} minuti"
+
+on:
+  workflow_dispatch:
+    inputs:
+      lavori:
+        description: "Quanti lavori (al massimo 64)"
+        default: "30"
+      minuti:
+        description: "Quanti minuti aspetta ciascuno"
+        default: "3"
+
+permissions:
+  contents: read
+
+jobs:
+  elenco:
+    runs-on: ubuntu-latest
+    outputs:
+      n: ${{ steps.e.outputs.n }}
+    steps:
+      - id: e
+        run: echo "n=$(python3 -c "import json;print(json.dumps(list(range(1,min(64,int('${{ inputs.lavori }}'))+1))))")" >> "$GITHUB_OUTPUT"
+  attesa:
+    needs: elenco
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      max-parallel: 64
+      matrix:
+        n: ${{ fromJSON(needs.elenco.outputs.n) }}
+    steps:
+      - run: date -u +%H:%M:%S; sleep $(( ${{ inputs.minuti }} * 60 )); date -u +%H:%M:%S
