@@ -5,9 +5,12 @@ name: Caso dei modelli
 # prove-grib) e API di Open-Meteo. Strumento: strumenti/caso_modelli.py. Risultato nel ramo sonde, cartella caso/.
 # youmeteo qui non entra (deposito pubblico).
 
-run-name: "Caso dei modelli · ${{ inputs.giorno }} · corsa Phoenician ${{ inputs.corsa }}"
+run-name: "Caso dei modelli · ${{ inputs.giorno || 'domani (quotidiano)' }}"
 
+# Ogni sera (F53.2): domani, tutte le 24 ore, con l'ultima corsa di Phoenician pubblicata; riga dei disaccordi.
 on:
+  schedule:
+    - cron: "37 18 * * *"
   workflow_dispatch:
     inputs:
       giorno: {description: "Giorno (AAAA-MM-GG)", default: "2026-12-08"}
@@ -29,15 +32,25 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q eccodes numpy scipy global-land-mask
+      - name: Che giorno e che corsa
+        run: |
+          if [ -n "${{ inputs.giorno }}" ]; then
+            echo "GIORNO=${{ inputs.giorno }}" >> $GITHUB_ENV; echo "ORE=${{ inputs.ore }}" >> $GITHUB_ENV; echo "CORSA=${{ inputs.corsa }}" >> $GITHUB_ENV
+          else
+            echo "GIORNO=$(date -u -d tomorrow +%F)" >> $GITHUB_ENV
+            echo "ORE=$(seq -s, 0 23)" >> $GITHUB_ENV
+            C=$(gh api "repos/${{ github.repository }}/releases/tags/prove-grib" --jq '.assets[].name' | sed -nE 's/^phoenician_eolie_([0-9]{8}_[0-9]{2})_h[0-9]+_inv-no_2dom_3km\.grb2$/\1/p' | sort -u | tail -1)
+            echo "CORSA=$C" >> $GITHUB_ENV
+          fi
       - name: GRIB di Phoenician
-        run: gh release download prove-grib -p "phoenician_eolie_${{ inputs.corsa }}_h*_inv-no_2dom_3km.grb2" -D grib || mkdir -p grib
+        run: gh release download prove-grib -p "phoenician_eolie_${CORSA}_h*_inv-no_2dom_3km.grb2" -D grib || mkdir -p grib
       - name: Modelli
-        run: python strumenti/caso_modelli.py "${{ inputs.giorno }}" "${{ inputs.ore }}" grib /tmp/caso && cat /tmp/caso/caso.md >> "$GITHUB_STEP_SUMMARY"
+        run: python strumenti/caso_modelli.py "$GIORNO" "$ORE" grib /tmp/caso && cat /tmp/caso/caso.md >> "$GITHUB_STEP_SUMMARY"
       - name: Nel ramo sonde
         run: |
-          D="caso/${{ inputs.giorno }}_letto_$(date -u +%d%H%M)"
+          D="caso/${GIORNO}_letto_$(date -u +%d%H%M)"
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch -q --depth 1 origin sonde && git checkout -q -B sonde FETCH_HEAD
           mkdir -p "$D" && cp -f /tmp/caso/caso.md /tmp/caso/caso.json "$D"/
-          git add caso && git commit -q -m "Caso dei modelli ${{ inputs.giorno }} (F53.1)" || exit 0
+          git add caso && git commit -q -m "Caso dei modelli $GIORNO (F53)" || exit 0
           for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep 10; git pull -q --rebase origin sonde; done

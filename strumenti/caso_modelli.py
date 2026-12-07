@@ -153,6 +153,30 @@ def riassunto(ff, dd, m):
             "sotto5_pc": round(float(np.mean(ff < 5) * 100)), "punti": int(len(ff))}
 
 
+def disaccordi(campi, ore, maschera):
+    """F53.2: per ogni ora e coppia di modelli, la quota del mare delle Eolie dove la direzione differisce più di 45°
+    (solo dove tutti e due hanno almeno 3 nodi: sotto, la direzione non conta) o la forza più di 5 nodi.
+    Si segnala la coppia se la quota supera un quarto."""
+    out = []
+    nomi = list(campi)
+    for ora in ore:
+        for i, a in enumerate(nomi):
+            for b in nomi[i + 1:]:
+                if ora not in campi[a] or ora not in campi[b]:
+                    continue
+                fa, da = campi[a][ora]
+                fb, db = campi[b][ora]
+                ok = maschera & np.isfinite(fa) & np.isfinite(fb) & np.isfinite(da) & np.isfinite(db)
+                if ok.sum() == 0:
+                    continue
+                ang = np.abs((da - db + 180) % 360 - 180)
+                diverso = ((ang > 45) & (fa >= 3) & (fb >= 3)) | (np.abs(fa - fb) > 5)
+                q = float(diverso[ok].mean())
+                if q > 0.25:
+                    out.append({"ora": ora, "a": NOMI[a], "b": NOMI[b], "quota_pc": round(q * 100)})
+    return out
+
+
 def bussola(g):
     return ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"][
         int((g + 11.25) % 360 // 22.5)]
@@ -183,7 +207,8 @@ def main():
                     r = riassunto(c[ora][0], c[ora][1], maschera)
                     if r:
                         risultati.setdefault(z, {}).setdefault(str(ora), {})[NOMI[m]] = r
-    json.dump({"giorno": giorno, "letto_alle_utc": time.strftime("%Y-%m-%d %H:%M", time.gmtime()),
+    dis = disaccordi(campi, ore, zone["Eolie (entro 40 km dalle isole)"])
+    json.dump({"giorno": giorno, "disaccordi_eolie": dis, "letto_alle_utc": time.strftime("%Y-%m-%d %H:%M", time.gmtime()),
                "punti": {z: int(m.sum()) for z, m in zone.items()}, "note": note, "risultati": risultati},
               open(uscita / "caso.json", "w"), indent=1, ensure_ascii=False)
     md = [f"# I modelli sul mare delle Eolie, {giorno} (letto il {time.strftime('%d/%m alle %H:%M UTC', time.gmtime())})",
@@ -202,7 +227,17 @@ def main():
                              f"{r['nordest_pc']}/{r['nordovest_pc']}/{r['sotto5_pc']}%")
             md.append(f"| {ora:02d} ({(ora + 1) % 24:02d}) | " + " | ".join(celle) + " |")
         md.append("")
-    md += ["## Note", ""] + [f"- {n}" for n in note]
+    md += ["## Dove i modelli non sono d'accordo (mare delle Eolie)", "",
+           "Coppie con direzione oltre 45° (dove tutti e due hanno almeno 3 nodi) o forza oltre 5 nodi su più di un "
+           "quarto del mare delle Eolie.", ""]
+    if dis:
+        per_ora = {}
+        for d in dis:
+            per_ora.setdefault(d["ora"], []).append(f"{d['a']} / {d['b']} {d['quota_pc']}%")
+        md += [f"- {o:02d} UTC ({(o + 1) % 24:02d} italiane): " + "; ".join(v) for o, v in sorted(per_ora.items())]
+    else:
+        md.append("- nessuna, alle ore guardate.")
+    md += ["", "## Note", ""] + [f"- {n}" for n in note]
     (uscita / "caso.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 
