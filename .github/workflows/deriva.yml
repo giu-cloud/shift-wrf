@@ -1,0 +1,37 @@
+name: Deriva dei pezzi
+
+# F38 punto 3 (7/12/2026): errore al largo per età del pezzo, sulle 6 scene delle cuciture, contro l'analisi di
+# ECMWF. Nessuna corsa di WRF: legge i GRIB della release "cuciture" e ECMWF dalla copia Google. Strumento:
+# strumenti/deriva_pezzi.py. Risultato nel ramo sonde, cartella deriva/.
+
+run-name: "Deriva dei pezzi · 6 scene delle cuciture"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  misura:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q eccodes numpy scipy global-land-mask
+      - name: GRIB delle cuciture
+        run: gh release download cuciture -p "phoenician_cuciture_*_B6_1km.grb2" -p "phoenician_cuciture_*_A_1km.grb2" -p "phoenician_cuciture_*_C_1km.grb2" -D grib
+      - name: Misura
+        run: python strumenti/deriva_pezzi.py grib /tmp/deriva && cat /tmp/deriva/deriva.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Nel ramo sonde
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q --depth 1 origin sonde && git checkout -q -B sonde FETCH_HEAD
+          mkdir -p deriva && cp -f /tmp/deriva/deriva.md /tmp/deriva/deriva.json deriva/
+          git add deriva && git commit -q -m "Deriva dei pezzi (F38 punto 3)" || exit 0
+          for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep 10; git pull -q --rebase origin sonde; done
