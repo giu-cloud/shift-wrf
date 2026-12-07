@@ -1,0 +1,39 @@
+name: Pagina di stato
+
+# La pagina web di Phoenician (GitHub Pages): legge lo stato delle corse da GitHub nel browser di chi la apre.
+# Per funzionare, nel deposito: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+    paths: ["pagina/**", "aree/**", "strumenti/aree_json.py", ".github/workflows/pagina.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pagina
+  cancel-in-progress: true
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aree
+        run: |
+          mkdir -p sito && cp -r pagina/* sito/
+          python3 strumenti/aree_json.py aree sito/aree.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sito
+      - id: deploy
+        uses: actions/deploy-pages@v4

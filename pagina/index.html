@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenician · stato</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: carta meteo di bordo, sobria e leggibile in pozzetto
+   IDEA: il tavolo di carteggio: carta grande, accanto il giornale del calcolo
+   PICTURE: la carta con le aree; quelle che calcolano pulsano
+   COLOUR: blu notte, scala del vento dal turchese al rosso, un accento ambra
+   TYPE: Red Hat Display per i titoli, Red Hat Text per il resto; LAYOUT: carta a sinistra, colonna a destra, impilate sotto 900px */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0b1433);--card:light-dark(#fff,#111d45);--ink:light-dark(#14161a,#e8ecf8);--soft:light-dark(#5a6275,#9aa6c8);--line:light-dark(#dfe3ec,#22306a);--acc:#e8452c;--blu:#3b4fd8;--tq:#4fc1c6;--amb:#f2a33a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif}
+h1,h2{font-family:"Red Hat Display",sans-serif;margin:0;line-height:1.1}
+h1{font-size:clamp(26px,4vw,40px);font-weight:800}h2{font-size:20px;font-weight:800;margin-bottom:10px}
+.wrap{max-width:1300px;margin:0 auto;padding:18px max(4vw,14px) 40px}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.sub{color:var(--soft);font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+#mappa{height:min(70vh,620px);border-radius:12px;border:1px solid var(--line)}
+.run{border-top:1px solid var(--line);padding:10px 0}.run:first-of-type{border-top:0}
+.run b{font-weight:700}.meta{color:var(--soft);font-size:13px}
+.barra{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--tq),var(--blu))}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:9px;background:var(--line);margin:2px 4px 2px 0}
+.pill.on{background:var(--tq);color:#06232b}.pill.ko{background:var(--acc);color:#fff}.pill.q{background:var(--amb);color:#2b1a00}
+label{display:block;font-size:14px;color:var(--soft);margin-top:10px}
+select,input[type=number],input[type=password]{width:100%;font:16px "Red Hat Text",sans-serif;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.esito{font-family:"Red Hat Display",sans-serif;font-size:clamp(28px,5vw,44px);font-weight:800;line-height:1.05;margin:12px 0 4px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--ink)}.chk input{width:20px;height:20px}
+button{font:500 15px "Red Hat Text",sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--amb);outline-offset:1px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-top:1px solid var(--line);text-align:left}td.n{text-align:right;white-space:nowrap}
+a{color:var(--blu)}:root[data-theme=dark] a{color:var(--tq)}@media(prefers-color-scheme:dark){a{color:var(--tq)}}
+.sez{margin-top:16px}
+@keyframes pulsa{50%{opacity:.35}}.pulsa{animation:pulsa 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Phoenician · che cosa sta calcolando</h1>
+  <div class="sub">Modello meteo WRF partito da ECMWF, deposito <a href="https://github.com/Phoenician-Meteo/shift-wrf">Phoenician-Meteo/shift-wrf</a>. Si aggiorna da solo ogni 10 minuti.</div></div>
+  <div class="sub" id="stato">Lettura in corso…</div>
+</header>
+
+<div class="grid">
+  <div>
+    <div id="mappa" aria-label="Carta delle aree"></div>
+    <div class="sub" style="margin-top:6px">Riquadri: tratteggio = 3 km, linea = 1 km, sottile = 333 m. In rosso le aree che stanno calcolando adesso. Per la stima, trascina i due angoli ambra.</div>
+  </div>
+  <div>
+    <section class="card">
+      <h2>In corso</h2>
+      <div id="posti" class="meta"></div>
+      <div id="incorso"><div class="meta">Lettura in corso…</div></div>
+      <div style="margin-top:8px"><button id="aggiorna">Aggiorna adesso</button></div>
+    </section>
+
+    <section class="card sez">
+      <h2>Quanto ci vuole per un'area</h2>
+      <label for="preset">Area</label>
+      <select id="preset"></select>
+      <div class="row">
+        <div><label for="maglia">Maglia</label>
+          <select id="maglia">
+            <option value="5">5 km</option><option value="3">3 km</option>
+            <option value="1" selected>1 km</option><option value="0.333">1 km con 333 m dentro</option>
+          </select></div>
+        <div><label for="ore">Ore di previsione</label><input id="ore" type="number" min="6" max="120" step="6" value="48"></div>
+      </div>
+      <div class="row">
+        <div><label for="corsa">Corsa ECMWF</label>
+          <select id="corsa"><option value="auto">la prossima pubblicata</option><option value="now">già pubblicata, si parte subito</option></select></div>
+        <div><label for="nposti">Posti di calcolo</label><input id="nposti" type="number" min="1" max="20" value="9"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="plus" disabled> Plus (non ancora disponibile)</label>
+      <div class="esito" id="esito">–</div>
+      <div class="meta" id="dettaglio"></div>
+      <div class="meta" style="margin-top:8px">Stima dalle corse vere fatte finora. Il lancio da qui arriverà dopo.</div>
+    </section>
+  </div>
+</div>
+
+<section class="card sez">
+  <h2>Ultime corse finite</h2>
+  <div class="scroll"><table id="finite"><thead><tr><th>Corsa</th><th>Esito</th><th>Finita</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="card sez">
+  <h2>GRIB pronti</h2>
+  <div class="scroll"><table id="grib"><thead><tr><th>File</th><th class="n">MB</th><th>Pubblicato</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<details class="card sez">
+  <summary>Chiave di GitHub (facoltativa)</summary>
+  <p class="meta">Senza chiave GitHub permette 60 letture all'ora per rete: bastano per questa pagina. Con una chiave (fine-grained, sola lettura) il limite sale a 5.000. Resta solo in questo browser.</p>
+  <input id="token" type="password" autocomplete="off" placeholder="github_pat_…">
+  <div style="margin-top:8px"><button id="salva">Salva</button> <button id="togli">Togli</button></div>
+</details>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const REPO="Phoenician-Meteo/shift-wrf", API="https://api.github.com/repos/"+REPO;
+// costanti dalle corse vere (6-7/12/2026): minuti di runner per ora di previsione ogni 1.000 km² del dominio indicato
+const K={ "1":[0.65,0.85,1.05],          // 1 km, compreso il 3 km attorno
+          "0.333":[13,17,21],            // in più, per il 333 m (sopra il suo 1 km)
+          "3":[0.05,0.07,0.10],          // 3 km da solo
+          "5":[0.011,0.015,0.022] };     // 5 km da solo
+const PREP=15, LIMITE=330, AVVIO=3;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let aree={}, maxPosti=9;
+const tok=()=>{try{return localStorage.getItem("phx_token")||""}catch(e){return ""}};
+async function gh(path){
+  const h={"Accept":"application/vnd.github+json"}; const t=tok(); if(t) h.Authorization="Bearer "+t;
+  const r=await fetch(path.startsWith("http")?path:API+path,{headers:h});
+  const rest=r.headers.get("x-ratelimit-remaining"); if(rest!==null) $("stato").dataset.rest=rest;
+  if(!r.ok) throw new Error(r.status+" "+path); return r.json();
+}
+const ora=d=>new Date(d).toLocaleString("it-IT",{weekday:"short",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
+
+// --- carta
+const mappa=L.map("mappa",{zoomSnap:0.5}).setView([38.4,14.2],7);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:13,attribution:"© OpenStreetMap"}).addTo(mappa);
+const strato=L.layerGroup().addTo(mappa);
+function disegnaAree(attive){
+  strato.clearLayers();
+  for(const [nome,dd] of Object.entries(aree)){
+    const on=attive.has(nome);
+    for(const d of dd){
+      if(d.maglia_m>3500) continue;
+      const st={color:on?"#e8452c":"#3b4fd8",weight:d.maglia_m<500?1:(d.maglia_m>=3000?1.5:2.5),dashArray:d.maglia_m>=3000?"6 6":null,fill:on&&d.maglia_m<=1000,fillOpacity:.12,className:on?"pulsa":""};
+      L.rectangle([[d.sud,d.ovest],[d.nord,d.est]],st).bindTooltip(`${nome} · ${d.maglia_m>=1000?d.maglia_m/1000+" km":d.maglia_m+" m"} · ${d.km2.toLocaleString("it-IT")} km²`).addTo(strato);
+    }
+  }
+}
+// angoli per la stima
+const icona=L.divIcon({className:"",html:'<div style="width:18px;height:18px;border-radius:50%;background:#f2a33a;border:2px solid #fff;box-shadow:0 1px 3px #0006"></div>',iconSize:[18,18],iconAnchor:[9,9]});
+const sw=L.marker([38.0,14.1],{draggable:true,icon:icona}).addTo(mappa), ne=L.marker([39.08,15.6],{draggable:true,icon:icona}).addTo(mappa);
+const scelta=L.rectangle([sw.getLatLng(),ne.getLatLng()],{color:"#f2a33a",weight:2,fillOpacity:.08}).addTo(mappa);
+const muovi=()=>{scelta.setBounds([sw.getLatLng(),ne.getLatLng()]);stima()};
+sw.on("drag",muovi);ne.on("drag",muovi);
+
+// --- stima
+function km2(){const a=sw.getLatLng(),b=ne.getLatLng();const lat=(a.lat+b.lat)/2;return Math.abs(b.lat-a.lat)*111.2*Math.abs(b.lng-a.lng)*111.2*Math.cos(lat*Math.PI/180)}
+function prossimaECMWF(){ // lo 0,1° arriva circa 10 ore dopo la corsa
+  const n=new Date(); const c=[];
+  for(let g=-1;g<=1;g++) for(const h of [0,12]){const d=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+g,h));c.push(new Date(d.getTime()+10*3600e3))}
+  return c.filter(x=>x>n).sort((a,b)=>a-b)[0];
+}
+function stima(){
+  const A=km2(), m=$("maglia").value, H=+$("ore").value||48, N=Math.max(1,+$("nposti").value||1);
+  const costo=i=>{ if(m==="0.333"){return K["1"][i]*A/1000+K["0.333"][i]*Math.min(A,900)/1000} return K[m][i]*A/1000 };
+  const r=[0,1,2].map(i=>{
+    const c=costo(i); let P=1;
+    while(P<64 && (H/P+AVVIO)*c>LIMITE) P++;
+    // tra i numeri di pezzi possibili (pezzi di almeno 3 ore) si sceglie quello che finisce prima
+    let best=null;
+    for(let p=P;p<=Math.max(P,Math.floor(H/3));p++){
+      const pezzo=(H/p+AVVIO)*c+PREP, onde=Math.ceil(p/N), ore=onde*pezzo/60;
+      if(!best||ore<best.ore-1e-9) best={c,P:p,pezzo,onde,ore,runner:p*pezzo/60};
+    }
+    return best;
+  });
+  const inizio=$("corsa").value==="now"?new Date():prossimaECMWF();
+  const fine=new Date(inizio.getTime()+r[1].ore*3600e3);
+  const ok=r[1].pezzo<=LIMITE+PREP;
+  $("esito").textContent=ok?`${r[0].ore.toFixed(1)}–${r[2].ore.toFixed(1)} ore`:"troppo grande";
+  $("dettaglio").innerHTML=ok?`Area di ${Math.round(A).toLocaleString("it-IT")} km² · ${r[1].P} pezzi da ${(H/r[1].P).toFixed(0)} ore (+${AVVIO} di avvio), ${r[1].onde} ${r[1].onde>1?"ondate":"ondata"} con ${N} posti · circa ${Math.round(r[1].runner)} ore di runner, gratis.<br>Pronta verso <b>${esc(ora(fine))}</b>${$("corsa").value==="auto"?" (partenza appena ECMWF pubblica lo 0,1°, verso "+esc(ora(inizio))+")":""}.`:"Un pezzo non sta nelle 6 ore di un lavoro: riduci l'area o la maglia.";
+}
+["maglia","ore","corsa","nposti"].forEach(id=>$(id).addEventListener("input",stima));
+$("preset").addEventListener("change",()=>{
+  const [nome,i]=$("preset").value.split("|"); if(!nome) return; const d=aree[nome][+i];
+  sw.setLatLng([d.sud,d.ovest]); ne.setLatLng([d.nord,d.est]);
+  $("maglia").value=d.maglia_m<500?"0.333":(d.maglia_m<2000?"1":"3"); muovi(); mappa.fitBounds(scelta.getBounds(),{padding:[30,30]});
+});
+
+// --- corse
+const areaDi=t=>{const m=String(t).match(/·\s*([a-z-]+)\s*·/);return m?m[1]:(/Cuciture|Passo A/.test(t)?"eolie-scene":"")};
+async function aggiorna(){
+  try{
+    const [vivi,coda,fin]=await Promise.all([gh("/actions/runs?status=in_progress&per_page=30"),gh("/actions/runs?status=queued&per_page=30"),gh("/actions/runs?status=completed&per_page=12")]);
+    const runs=[...vivi.workflow_runs,...coda.workflow_runs];
+    const attive=new Set(); let inCorso=0,inCoda=0; const html=[];
+    for(const r of runs){
+      const a=areaDi(r.display_title); if(a) attive.add(a);
+      let jobs={jobs:[]}; try{jobs=await gh(`/actions/runs/${r.id}/jobs?per_page=100`)}catch(e){}
+      const J=jobs.jobs, fatti=J.filter(j=>j.status==="completed").length, vai=J.filter(j=>j.status==="in_progress"), att=J.filter(j=>j.status==="queued"||j.status==="waiting");
+      inCorso+=vai.length; inCoda+=att.length;
+      // percentuale: pezzi finiti più il tempo trascorso dei pezzi in corso, sul tempo atteso di un pezzo
+      const m=String(r.display_title).match(/·\s*(\d+)\s*h/), H=m?+m[1]:9;
+      const atteso=(H+0)*13+PREP; // minuti, 1 km medio
+      const parz=vai.reduce((s,j)=>s+Math.min(.95,(Date.now()-new Date(j.started_at))/60000/atteso),0);
+      const tot=Math.max(J.length,1), pct=Math.round(100*(fatti+parz)/tot);
+      html.push(`<div class="run"><b>${esc(r.display_title)}</b><div class="barra"><i style="width:${pct}%"></i></div>
+        <div class="meta">${pct}% · lavori: ${fatti} finiti, ${vai.length} in corso, ${att.length} in coda · partita ${esc(ora(r.run_started_at||r.created_at))} · <a href="${esc(r.html_url)}">dettagli</a></div>
+        <div>${vai.slice(0,8).map(j=>`<span class="pill on">${esc(j.name)}</span>`).join("")}${att.slice(0,6).map(j=>`<span class="pill q">${esc(j.name)}</span>`).join("")}</div></div>`);
+    }
+    $("incorso").innerHTML=html.join("")||'<div class="meta">Niente in calcolo in questo momento.</div>';
+    maxPosti=Math.max(maxPosti,inCorso);
+    $("posti").textContent=`Lavori in corso: ${inCorso} · in coda: ${inCoda} · massimo visto finora: ${maxPosti}`;
+    disegnaAree(attive);
+    $("finite").querySelector("tbody").innerHTML=fin.workflow_runs.map(r=>`<tr><td><a href="${esc(r.html_url)}">${esc(r.display_title)}</a></td><td><span class="pill ${r.conclusion==="success"?"on":"ko"}">${esc(r.conclusion||"")}</span></td><td>${esc(ora(r.updated_at))}</td></tr>`).join("");
+    const rel=await gh("/releases/tags/prove-grib");
+    $("grib").querySelector("tbody").innerHTML=rel.assets.sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at)).slice(0,20).map(a=>`<tr><td><a href="${esc(a.browser_download_url)}">${esc(a.name)}</a></td><td class="n">${(a.size/1e6).toFixed(1)}</td><td>${esc(ora(a.updated_at))}</td></tr>`).join("");
+    $("stato").textContent=`Aggiornato ${new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})} · letture rimaste quest'ora: ${$("stato").dataset.rest??"?"}`;
+  }catch(e){ $("stato").textContent="Non riesco a leggere GitHub ("+e.message+"). Riprovo tra 10 minuti."; }
+}
+$("aggiorna").addEventListener("click",aggiorna);
+$("salva").addEventListener("click",()=>{try{localStorage.setItem("phx_token",$("token").value.trim())}catch(e){} aggiorna()});
+$("togli").addEventListener("click",()=>{try{localStorage.removeItem("phx_token")}catch(e){} $("token").value=""});
+
+fetch("aree.json").then(r=>r.json()).then(j=>{
+  aree=j;
+  $("preset").innerHTML='<option value="">— rettangolo libero —</option>'+Object.entries(aree).flatMap(([n,dd])=>dd.map((d,i)=>d.maglia_m<=3000?`<option value="${esc(n)}|${i}">${esc(n)} · ${d.maglia_m>=1000?d.maglia_m/1000+" km":d.maglia_m+" m"} (${d.km2.toLocaleString("it-IT")} km²)</option>`:"")).join("");
+  const e=(aree.eolie||[])[1]; if(e){$("preset").value="eolie|1";sw.setLatLng([e.sud,e.ovest]);ne.setLatLng([e.nord,e.est]);scelta.setBounds([sw.getLatLng(),ne.getLatLng()])}
+  disegnaAree(new Set()); stima(); aggiorna();
+}).catch(()=>{stima();aggiorna()});
+setInterval(aggiorna,10*60*1000);
+}
+</script>
+</body>
+</html>
