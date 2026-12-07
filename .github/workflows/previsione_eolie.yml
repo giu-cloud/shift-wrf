@@ -29,6 +29,11 @@ on:
 permissions:
   actions: write
 
+# un lanciatore alla volta: il secondo aspetta il primo e poi trova i pezzi già partiti
+concurrency:
+  group: previsione-eolie
+  cancel-in-progress: false
+
 jobs:
   lancia:
     runs-on: ubuntu-latest
