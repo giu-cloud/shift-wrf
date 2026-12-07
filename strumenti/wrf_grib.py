@@ -1,8 +1,10 @@
 """Phoenician: dalle uscite di WRF (wrfout) a GRIB2 su griglia regolare lat/lon, leggibile da Shift.
 
-    python wrf_grib.py CARTELLA_WRFOUT CARTELLA_USCITA NOME [DOMINI]
+    python wrf_grib.py CARTELLA_WRFOUT CARTELLA_USCITA NOME [DOMINI] [ORE_DI_AVVIO]
 
 - Cerca i file wrfout_d0N_* in CARTELLA_WRFOUT (anche nelle sottocartelle). DOMINI, per esempio "2,3" (predefinito).
+- ORE_DI_AVVIO (predefinito 0): le prime ore dalla partenza di WRF non si scrivono, così nessun file pubblicato
+  contiene ore di avvio (F40, 7/12/2026: "tutte le ore buone"). La previsione quotidiana usa 3.
 - Per ogni dominio scrive CARTELLA_USCITA/phoenician_NOME_<maglia>.grb2 (maglia dal DX del file: 9km, 3km,
   1km, 333m; passo lat/lon 0,09°, 0,03°, 0,01°, 0,003°), con tutti gli istanti del dominio.
 - Campi (come li legge Shift, app/regata/core/Grib.kt):
@@ -144,8 +146,11 @@ def campi_terra(d):
     return {"u10": u, "v10": v, "prmsl": prmsl, "t2m": d["T2"]}
 
 
-def scrivi_dominio(files, uscita, nome, dom):
+def scrivi_dominio(files, uscita, nome, dom, avvio=0.0):
     istanti = sorted((x for f in files for x in leggi_wrfout(f)), key=lambda x: x[0])
+    istanti = [x for x in istanti if (x[0] - x[1]).total_seconds() >= avvio * 3600 - 1]
+    if not istanti:
+        raise SystemExit(f"d0{dom}: nessun istante dopo {avvio} ore di avvio")
     nome_maglia, passo = maglia(istanti[0][2]["DX"])
     percorso = os.path.join(uscita, f"phoenician_{nome}_{nome_maglia}.grb2")
     attesi, w, lats_u, lons_u, rif0 = [], None, None, None, None
@@ -196,7 +201,8 @@ def controlla(percorso, attesi):
 
 def main():
     cartella, uscita, nome = sys.argv[1], sys.argv[2], sys.argv[3]
-    domini = [int(x) for x in (sys.argv[4] if len(sys.argv) > 4 else "2,3").split(",")]
+    domini = [int(x) for x in (sys.argv[4] if len(sys.argv) > 4 and sys.argv[4] else "2,3").split(",")]
+    avvio = float(sys.argv[5]) if len(sys.argv) > 5 and sys.argv[5] else 0.0
     os.makedirs(uscita, exist_ok=True)
     resoconto = []
     for dom in domini:
@@ -204,11 +210,11 @@ def main():
         if not files:
             print(f"d0{dom}: nessun wrfout, salto")
             continue
-        percorso, attesi, lats_u, lons_u, rif, vento = scrivi_dominio(files, uscita, nome, dom)
+        percorso, attesi, lats_u, lons_u, rif, vento = scrivi_dominio(files, uscita, nome, dom, avvio)
         n, scarti = controlla(percorso, attesi)
         resoconto.append({
             "file": os.path.basename(percorso), "dominio": dom, "byte": os.path.getsize(percorso),
-            "messaggi": n, "ore": sorted({m for _, m, _ in attesi}), "partenza": rif.strftime("%Y-%m-%d %H UTC"),
+            "messaggi": n, "ore": sorted({m for _, m, _ in attesi}), "partenza": rif.strftime("%Y-%m-%d %H UTC"), "ore_di_avvio_tolte": avvio,
             "nord": lats_u[0] / 1e6, "sud": lats_u[-1] / 1e6, "ovest": lons_u[0] / 1e6, "est": lons_u[-1] / 1e6,
             "passo_gradi": (lons_u[1] - lons_u[0]) / 1e6, "punti": [len(lons_u), len(lats_u)],
             "scarto_massimo": {k: round(v, 3) for k, v in scarti.items()}, "vento_10m": vento,

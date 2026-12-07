@@ -49,6 +49,9 @@ on:
       domini_grib:
         description: "Domini da scrivere in GRIB (1 = 3 km, 2 = 1 km, 3 = 333 m)"
         default: "2,3"
+      avvio_grib:
+        description: "Ore di avvio da non scrivere nel GRIB (0 = tutte; la previsione quotidiana usa 3)"
+        default: "0"
 permissions:
   contents: write
 
@@ -139,7 +142,7 @@ jobs:
           [ -n "$ANALISI" ] && { python strumenti/$ANALISI.py lavoro/uscite "lavoro/registri/$ANALISI" || true; }
           etichetta="${AREA}_${CORSA}_inv-${INVILUPPO}_${MAXDOM}dom"
           [ "${INIZIO:-0}" != "0" ] && etichetta="${AREA}_${CORSA}_h${INIZIO}_inv-${INVILUPPO}_${MAXDOM}dom"
-          python strumenti/wrf_grib.py lavoro/uscite lavoro/grib "$etichetta" "${{ inputs.domini_grib || '2,3' }}" && cp lavoro/grib/resoconto.md lavoro/registri/grib.md
+          python strumenti/wrf_grib.py lavoro/uscite lavoro/grib "$etichetta" "${{ inputs.domini_grib || '2,3' }}" "${{ inputs.avvio_grib || '0' }}" && cp lavoro/grib/resoconto.md lavoro/registri/grib.md
           gh release upload prove-grib lavoro/grib/*.grb2 --clobber || true
       - name: Uscite di WRF
         if: always() && inputs.analisi == ''

@@ -3,8 +3,8 @@ name: Previsione Eolie
 # Previsione quotidiana delle Eolie, versione 0, non verificata (F22, 7/12/2026).
 # Versione 0 = area aree/eolie, 3 km + 1 km, costa da WorldCover, senza inviluppo, come le previsioni del 7/12
 # (commit 176e4f8). Le leve nuove non cambiano aree/eolie: passano da ingressi o aree diverse.
-# Ogni giorno dalla corsa ECMWF delle 00: 48 ore dalle 12 UTC, in 4 pezzi da 12 ore più 3 di avvio, che girano
-# insieme. Ogni pezzo è una corsa "Prova WRF" con il GRIB del 3 km e del 1 km nella release prove-grib.
+# Ogni giorno dalla corsa ECMWF delle 00: 72 ore dalle 12 UTC (dal 7/12, F40: prima 48), in 6 pezzi da 12 ore
+# più 3 di avvio, che girano insieme. Le ore di avvio non entrano nei GRIB (avvio_grib 3). Ogni pezzo è una corsa "Prova WRF" con il GRIB del 3 km e del 1 km nella release prove-grib.
 #
 # Guasti (piano senza Fable, sezione 10; dal 7/12):
 # - ECMWF in ritardo: si aspetta lo 0,1° delle 00 fino a circa 3 ore (fino alle 13:15 UTC); se non c'è, si parte
@@ -53,22 +53,22 @@ jobs:
           if [ -z "$corsa" ]; then
             corsa="$(date -u +%Y%m%d)_00"
             n=0
-            until pronta "$corsa" 60; do
+            until pronta "$corsa" 84; do
               n=$((n+1))
               if [ "$PROVA" = si ] || [ $n -gt 18 ]; then break; fi
               echo "$(date -u +%H:%M) ECMWF $corsa non ancora completo: riprovo tra 10 minuti ($n di 18)"; sleep 600
             done
-            if ! pronta "$corsa" 60; then
+            if ! pronta "$corsa" 84; then
               nota="ripiego: la corsa $corsa non era completa alle $(date -u +%H:%M) UTC"
               corsa="$(date -u -d yesterday +%Y%m%d)_12"
             fi
           fi
-          # le stesse ore di validità (dalle 12 UTC del giorno per 48 ore), qualunque sia la corsa
+          # le stesse ore di validità (dalle 12 UTC del giorno per 72 ore), qualunque sia la corsa
           d="${corsa%_*}"; h="${corsa#*_}"
           primo=$(( ( $(date -u -d "$(date -u +%Y-%m-%d) 09:00" +%s) - $(date -u -d "${d:0:4}-${d:4:2}-${d:6:2} $h:00" +%s) ) / 3600 ))
           [ -n "$CORSA" ] && primo=$(( h == 0 ? 9 : 21 ))
-          inizi="$primo $((primo+12)) $((primo+24)) $((primo+36))"
-          ultimo=$((primo+36+15))
+          inizi="$primo $((primo+12)) $((primo+24)) $((primo+36)) $((primo+48)) $((primo+60))"
+          ultimo=$((primo+60+15))
           echo "corsa $corsa, pezzi da +${inizi// /, +}, ultimo passo $ultimo${nota:+ ($nota)}"
           pronta "$corsa" "$ultimo" && echo "ECMWF $corsa completa fino a +$ultimo" || echo "ECMWF $corsa NON completa fino a +$ultimo: i pezzi aspetteranno fino a 90 minuti"
           if [ "$PROVA" = si ]; then
@@ -82,8 +82,8 @@ jobs:
           for inizio in $inizi; do
             gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
               -f area=eolie -f corsa="$corsa" -f inizio=$inizio -f ore=15 -f max_dom=2 \
-              -f inviluppo=no -f costa=si -f grib=si -f domini_grib=1,2
+              -f inviluppo=no -f costa=si -f grib=si -f domini_grib=1,2 -f avvio_grib=3
             echo "lanciato pezzo da +$inizio ore della corsa $corsa"
             sleep 3
           done
-          echo "### Previsione Eolie, versione 0, corsa $corsa: 4 pezzi lanciati${nota:+. $nota}" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Previsione Eolie, versione 0, corsa $corsa: 6 pezzi lanciati (72 ore)${nota:+. $nota}" >> "$GITHUB_STEP_SUMMARY"
