@@ -54,7 +54,7 @@ a{color:var(--blu)}:root[data-theme=dark] a{color:var(--tq)}@media(prefers-color
   <div><h1>Phoenician · che cosa sta calcolando</h1>
   <div class="sub">Modello meteo WRF partito da ECMWF, deposito <a href="https://github.com/Phoenician-Meteo/shift-wrf">Phoenician-Meteo/shift-wrf</a>. Si aggiorna da solo ogni 10 minuti.</div></div>
   <div class="sub" id="stato">Lettura in corso…</div>
-  <div class="sub" style="flex-basis:100%">Versione del modello: <b>0</b>, non verificata, ferma dal 7/12/2026 · WRF 4.8.1, fisica HRRR, partenza da ECMWF 0,1°, costa da WorldCover · Eolie 3 km + 1 km, 4 pezzi da 12 ore</div>
+  <div class="sub" style="flex-basis:100%">Versione del modello: <b>0</b>, non verificata, ferma dal 7/12/2026 · WRF 4.8.1, fisica HRRR, partenza da ECMWF 0,1°, costa da WorldCover · Eolie 3 km + 1 km, 72 ore in 6 pezzi da 12 ore (dal 7/12; prima 48 in 4)</div>
 </header>
 
 <div class="grid">
@@ -67,6 +67,7 @@ a{color:var(--blu)}:root[data-theme=dark] a{color:var(--tq)}@media(prefers-color
       <h2>Previsione quotidiana delle Eolie</h2>
       <div id="quotidiana" class="meta">Lettura in corso…</div>
       <div id="radar" class="meta" style="margin-top:4px"></div>
+      <div class="meta" style="margin-top:6px">72 ore dalle 13 ora italiana, in 6 pezzi da 12 ore. <b>Cuciture</b> all'una di notte e all'una del pomeriggio (00 e 12 UTC), tutti e tre i giorni: lì cambia il pezzo e il vento può saltare di qualche nodo. Oltre le 48 ore conta l'andamento, non il dettaglio.</div>
     </section>
 
     <section class="card sez">
@@ -288,7 +289,7 @@ function quotidiana(assets){
   const giorni=Object.keys(pezzi).sort().reverse();
   if(!giorni.length){ $("quotidiana").innerHTML='Nessuna previsione quotidiana ancora pubblicata. La prima parte il 7/12 alle 11:05 ora italiana.'; return; }
   const g=giorni[0], p=pezzi[g], fermi=Math.floor((Date.now()-new Date(g+"T12:00:00Z"))/86400e3);
-  const testo=`Ultima: ${new Date(g+"T12:00:00Z").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})}, corsa ECMWF ${esc(p[0].corsa.replace("_"," "))} UTC, ${p.length} pezzi su 4${p.length<4?" (il buco è dichiarato: non si riempie con un altro modello)":""}.`;
+  const testo=`Ultima: ${new Date(g+"T12:00:00Z").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})}, corsa ECMWF ${esc(p[0].corsa.replace("_"," "))} UTC, ${p.length} pezzi su ${g>="2026-12-07"?6:4}${p.length<(g>="2026-12-07"?6:4)?" (il buco è dichiarato: non si riempie con un altro modello)":""}.`;
   $("quotidiana").innerHTML=fermi>=3?`<span class="rosso">Da ${fermi} giorni nessuna previsione nuova.</span> ${testo}`:testo;
 }
 // l'ultimo passaggio del radar letto (release radar-eolie): se è più vecchio di 10 giorni è un guasto da guardare
