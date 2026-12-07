@@ -1,0 +1,74 @@
+# Confronto con il radar
+
+| Scena | Campo | A (disegno) | C isole: medio / quadratico | C largo | E (orario) | B: scia campo/radar (fondo della scia campo/radar) |
+|---|---|---|---|---|---|---|
+| 2025-03-26 05:05 | ECMWF del prodotto | 0.34 | -0.40 / 1.63 | -0.79 / 0.95 | – | Alicudi 0.90/0.34 (fondo 0.89/0.02); Filicudi 0.96/0.50 (fondo 0.93/0.27); Salina 1.06/1.55 (fondo 1.00/1.30); Lipari-Vulcano 1.14/1.08 (fondo 0.96/0.75); Panarea 1.13/1.07 (fondo 1.12/0.84); Stromboli 1.19/0.98 (fondo 1.18/0.90) |
+| 2025-03-26 05:05 | Phoenician normale | 0.23 | -0.64 / 1.81 | -0.73 / 0.85 | +1 h, +0.03 | Alicudi 0.84/0.34 (fondo 0.78/0.02); Filicudi 0.87/0.50 (fondo 0.72/0.27); Salina 0.97/1.55 (fondo 0.56/1.30); Lipari-Vulcano 0.82/1.08 (fondo 0.63/0.75); Panarea 1.17/1.07 (fondo 1.10/0.84); Stromboli 1.12/0.98 (fondo 0.85/0.90) |
+| 2025-03-26 05:05 | Phoenician inviluppo | 0.10 | -0.63 / 1.96 | -0.73 / 0.81 | +1 h, +0.06 | Alicudi 0.83/0.34 (fondo 0.68/0.02); Filicudi 0.96/0.50 (fondo 0.66/0.27); Salina 0.85/1.55 (fondo 0.29/1.30); Lipari-Vulcano 0.64/1.08 (fondo 0.37/0.75); Panarea 1.18/1.07 (fondo 1.04/0.84); Stromboli 0.95/0.98 (fondo 0.34/0.90) |
+| 2025-03-26 05:05 | Phoenician nudging | 0.21 | -0.44 / 1.78 | -0.81 / 0.92 | +1 h, +0.01 | Alicudi 0.84/0.34 (fondo 0.80/0.02); Filicudi 0.92/0.50 (fondo 0.77/0.27); Salina 0.93/1.55 (fondo 0.49/1.30); Lipari-Vulcano 0.76/1.08 (fondo 0.58/0.75); Panarea 1.12/1.07 (fondo 1.03/0.84); Stromboli 1.10/0.98 (fondo 0.82/0.90) |
+| 2025-03-26 05:05 | ECMWF corsa | -0.03 | -0.66 / 1.85 | -0.96 / 0.98 | – | Alicudi 1.03/0.34 (fondo 1.00/0.02); Filicudi 1.07/0.50 (fondo 1.06/0.27); Salina 1.06/1.55 (fondo 1.01/1.30); Lipari-Vulcano 0.86/1.08 (fondo 0.80/0.75); Panarea 1.09/1.07 (fondo 1.07/0.84); Stromboli 1.14/0.98 (fondo 1.11/0.90) |
+| 2025-04-07 05:05 | ECMWF del prodotto | 0.88 | -0.12 / 1.24 | +0.62 / 0.87 | – | Alicudi 1.14/1.09 (fondo 1.13/1.01); Filicudi 1.13/1.06 (fondo 1.11/0.93); Salina 1.11/0.96 (fondo 1.07/0.87); Lipari-Vulcano 0.48/0.75 (fondo 0.20/0.66); Panarea 1.06/0.96 (fondo 1.05/0.90); Stromboli 1.16/0.96 (fondo 1.12/0.90) |
+| 2025-04-07 05:05 | Phoenician normale | 0.69 | +0.34 / 1.14 | +1.23 / 1.97 | -2 h, +0.13 | Alicudi 1.19/1.09 (fondo 1.15/1.01); Filicudi 1.09/1.06 (fondo 0.99/0.93); Salina 0.96/0.96 (fondo 0.75/0.87); Lipari-Vulcano 0.85/0.75 (fondo 0.77/0.66); Panarea 0.81/0.96 (fondo 0.78/0.90); Stromboli 0.88/0.96 (fondo 0.80/0.90) |
+| 2025-04-07 05:05 | Phoenician inviluppo | 0.63 | +0.50 / 1.39 | +1.27 / 2.02 | -2 h, +0.19 | Alicudi 1.23/1.09 (fondo 1.10/1.01); Filicudi 1.19/1.06 (fondo 1.04/0.93); Salina 1.04/0.96 (fondo 0.73/0.87); Lipari-Vulcano 0.86/0.75 (fondo 0.70/0.66); Panarea 0.76/0.96 (fondo 0.69/0.90); Stromboli 0.91/0.96 (fondo 0.73/0.90) |
+| 2025-04-07 05:05 | Phoenician nudging | 0.74 | +0.15 / 1.00 | +0.44 / 1.13 | -1 h, +0.11 | Alicudi 1.12/1.09 (fondo 1.09/1.01); Filicudi 1.09/1.06 (fondo 1.00/0.93); Salina 1.04/0.96 (fondo 0.89/0.87); Lipari-Vulcano 0.78/0.75 (fondo 0.72/0.66); Panarea 0.85/0.96 (fondo 0.82/0.90); Stromboli 0.94/0.96 (fondo 0.86/0.90) |
+| 2025-04-07 05:05 | ECMWF corsa | 0.86 | -0.65 / 1.43 | +0.51 / 0.62 | – | Alicudi 1.13/1.09 (fondo 1.09/1.01); Filicudi 1.07/1.06 (fondo 1.03/0.93); Salina 1.08/0.96 (fondo 0.98/0.87); Lipari-Vulcano 0.51/0.75 (fondo 0.33/0.66); Panarea 1.14/0.96 (fondo 1.10/0.90); Stromboli 1.29/0.96 (fondo 1.24/0.90) |
+| 2025-05-12 17:05 | ECMWF del prodotto | 0.85 | +0.09 / 0.30 | – | – | Alicudi 1.02/0.94 (fondo 0.98/0.89); Filicudi 1.08/1.07 (fondo 1.07/0.99) |
+| 2025-05-12 17:05 | Phoenician normale | 0.91 | -0.18 / 0.33 | – | -2 h, +0.01 | Alicudi 0.93/0.94 (fondo 0.89/0.89); Filicudi 0.99/1.07 (fondo 0.89/0.99) |
+| 2025-05-12 17:05 | Phoenician inviluppo | 0.73 | +0.03 / 0.43 | – | +0 h, +0.00 | Alicudi 0.97/0.94 (fondo 0.84/0.89); Filicudi 1.02/1.07 (fondo 0.87/0.99) |
+| 2025-05-12 17:05 | Phoenician nudging | 0.90 | -0.27 / 0.42 | – | -2 h, +0.01 | Alicudi 0.92/0.94 (fondo 0.87/0.89); Filicudi 0.98/1.07 (fondo 0.88/0.99) |
+| 2025-05-12 17:05 | ECMWF corsa | 0.91 | -0.20 / 0.34 | – | – | Alicudi 0.97/0.94 (fondo 0.93/0.89); Filicudi 1.10/1.07 (fondo 1.08/0.99) |
+| 2025-05-12 17:05 | ICON-2I (Open-Meteo) | 0.82 | -0.23 / 0.45 | – | – | Alicudi 0.85/0.94 (fondo 0.83/0.89); Filicudi 0.95/1.07 (fondo 0.93/0.99) |
+| 2025-08-04 17:05 | ECMWF del prodotto | 0.58 | +0.79 / 0.90 | – | – | Alicudi 1.02/1.02 (fondo 1.01/0.96) |
+| 2025-08-04 17:05 | Phoenician normale | -0.22 | +0.33 / 0.70 | – | +1 h, +0.15 | Alicudi 0.97/1.02 (fondo 0.95/0.96) |
+| 2025-08-04 17:05 | Phoenician inviluppo | -0.12 | +0.32 / 0.69 | – | +1 h, +0.16 | Alicudi 0.95/1.02 (fondo 0.87/0.96) |
+| 2025-08-04 17:05 | Phoenician nudging | -0.21 | +0.39 / 0.71 | – | +0 h, +0.00 | Alicudi 0.97/1.02 (fondo 0.95/0.96) |
+| 2025-08-04 17:05 | ECMWF corsa | 0.37 | +0.39 / 0.61 | – | – | Alicudi 1.01/1.02 (fondo 1.00/0.96) |
+| 2025-08-04 17:05 | ICON-2I (Open-Meteo) | -0.21 | +0.49 / 0.77 | – | – | Alicudi 0.98/1.02 (fondo 0.94/0.96) |
+| 2025-10-03 17:05 | ECMWF del prodotto | 0.44 | +2.25 / 2.35 | – | – | Alicudi 0.96/0.95 (fondo 0.91/0.87); Filicudi 0.99/0.97 (fondo 0.96/0.91) |
+| 2025-10-03 17:05 | Phoenician normale | 0.55 | +2.87 / 2.92 | – | -1 h, +0.04 | Alicudi 0.95/0.95 (fondo 0.92/0.87); Filicudi 0.99/0.97 (fondo 0.93/0.91) |
+| 2025-10-03 17:05 | Phoenician inviluppo | 0.53 | +2.84 / 2.90 | – | +0 h, +0.00 | Alicudi 0.93/0.95 (fondo 0.88/0.87); Filicudi 0.95/0.97 (fondo 0.86/0.91) |
+| 2025-10-03 17:05 | Phoenician nudging | 0.15 | +2.94 / 3.01 | – | -1 h, +0.22 | Alicudi 0.98/0.95 (fondo 0.96/0.87); Filicudi 1.01/0.97 (fondo 0.94/0.91) |
+| 2025-10-03 17:05 | ECMWF corsa | -0.55 | +2.42 / 2.56 | – | – | Alicudi 1.04/0.95 (fondo 1.04/0.87); Filicudi 1.04/0.97 (fondo 1.03/0.91) |
+| 2025-10-03 17:05 | ICON-2I (Open-Meteo) | 0.70 | +1.26 / 1.44 | – | – | Alicudi 0.92/0.95 (fondo 0.91/0.87); Filicudi 1.06/0.97 (fondo 1.02/0.91) |
+| 2025-11-21 05:05 | ECMWF del prodotto | -0.33 | -2.61 / 4.07 | +0.91 / 2.05 | – | Alicudi 1.40/0.76 (fondo 1.37/0.70); Filicudi 1.27/1.10 (fondo 1.22/0.92); Salina 1.10/1.06 (fondo 1.07/0.88); Lipari-Vulcano 0.82/1.19 (fondo 0.60/1.02); Panarea 1.02/1.10 (fondo 0.95/1.01); Stromboli 0.77/1.15 (fondo 0.72/1.07) |
+| 2025-11-21 05:05 | Phoenician normale | -0.29 | -0.92 / 3.83 | +4.51 / 4.66 | -1 h, +0.16 | Alicudi 1.36/0.76 (fondo 1.30/0.70); Filicudi 1.26/1.10 (fondo 1.15/0.92); Salina 0.82/1.06 (fondo 0.66/0.88); Lipari-Vulcano 0.66/1.19 (fondo 0.54/1.02); Panarea 0.89/1.10 (fondo 0.80/1.01); Stromboli 0.99/1.15 (fondo 0.92/1.07) |
+| 2025-11-21 05:05 | Phoenician inviluppo | -0.27 | -0.99 / 3.83 | +4.41 / 4.56 | -1 h, +0.15 | Alicudi 1.35/0.76 (fondo 1.23/0.70); Filicudi 1.25/1.10 (fondo 1.05/0.92); Salina 0.83/1.06 (fondo 0.63/0.88); Lipari-Vulcano 0.66/1.19 (fondo 0.54/1.02); Panarea 0.86/1.10 (fondo 0.75/1.01); Stromboli 1.03/1.15 (fondo 0.95/1.07) |
+| 2025-11-21 05:05 | Phoenician nudging | -0.28 | -0.42 / 3.71 | +4.94 / 5.07 | -1 h, +0.17 | Alicudi 1.38/0.76 (fondo 1.33/0.70); Filicudi 1.21/1.10 (fondo 1.15/0.92); Salina 0.85/1.06 (fondo 0.69/0.88); Lipari-Vulcano 0.71/1.19 (fondo 0.60/1.02); Panarea 0.90/1.10 (fondo 0.81/1.01); Stromboli 0.98/1.15 (fondo 0.91/1.07) |
+| 2025-11-21 05:05 | ECMWF corsa | -0.38 | -3.54 / 4.99 | +2.10 / 2.57 | – | Alicudi 1.52/0.76 (fondo 1.45/0.70); Filicudi 1.20/1.10 (fondo 1.12/0.92); Salina 0.71/1.06 (fondo 0.65/0.88); Lipari-Vulcano 0.57/1.19 (fondo 0.52/1.02); Panarea 0.58/1.10 (fondo 0.53/1.01); Stromboli 0.69/1.15 (fondo 0.64/1.07) |
+| 2025-11-21 05:05 | ICON-2I (Open-Meteo) | -0.35 | -2.56 / 5.09 | +2.38 / 3.81 | – | Alicudi 1.83/0.76 (fondo 1.59/0.70); Filicudi 1.12/1.10 (fondo 1.04/0.92); Salina 0.70/1.06 (fondo 0.56/0.88); Lipari-Vulcano 0.43/1.19 (fondo 0.29/1.02); Panarea 0.92/1.10 (fondo 0.89/1.01); Stromboli 1.15/1.15 (fondo 0.93/1.07) |
+| 2025-12-20 17:03 | ECMWF del prodotto | 0.65 | -1.90 / 2.03 | – | – | Alicudi 0.99/0.96 (fondo 0.98/0.90); Filicudi 0.99/0.94 (fondo 0.96/0.85) |
+| 2025-12-20 17:03 | Phoenician normale | -0.07 | -0.66 / 1.28 | – | +1 h, +0.42 | Alicudi 0.98/0.96 (fondo 0.94/0.90); Filicudi 0.87/0.94 (fondo 0.76/0.85) |
+| 2025-12-20 17:03 | Phoenician inviluppo | -0.01 | -0.78 / 1.39 | – | +1 h, +0.41 | Alicudi 0.98/0.96 (fondo 0.82/0.90); Filicudi 0.78/0.94 (fondo 0.68/0.85) |
+| 2025-12-20 17:03 | Phoenician nudging | -0.10 | -0.67 / 1.28 | – | +1 h, +0.40 | Alicudi 0.99/0.96 (fondo 0.94/0.90); Filicudi 0.88/0.94 (fondo 0.80/0.85) |
+| 2025-12-20 17:03 | ECMWF corsa | 0.78 | -2.58 / 2.68 | – | – | Alicudi 1.06/0.96 (fondo 1.05/0.90); Filicudi 1.03/0.94 (fondo 1.00/0.85) |
+| 2025-12-20 17:03 | ICON-2I (Open-Meteo) | -0.16 | -2.71 / 2.92 | – | – | Alicudi 0.81/0.96 (fondo 0.76/0.90); Filicudi 0.87/0.94 (fondo 0.80/0.85) |
+| 2026-01-20 16:56 | ECMWF del prodotto | 0.66 | -2.80 / 3.46 | -5.40 / 5.47 | – | Alicudi 1.14/0.98 (fondo 1.13/0.85); Filicudi 1.04/0.90 (fondo 1.02/0.82); Salina 1.01/0.89 (fondo 0.99/0.75); Lipari-Vulcano 1.04/0.88 (fondo 0.99/0.80); Panarea 1.01/0.98 (fondo 0.99/0.91); Stromboli 1.05/1.07 (fondo 1.04/0.93) |
+| 2026-01-20 16:56 | Phoenician normale | 0.50 | -2.14 / 3.15 | -5.27 / 5.32 | +1 h, +0.05 | Alicudi 1.09/0.98 (fondo 1.07/0.85); Filicudi 1.04/0.90 (fondo 1.00/0.82); Salina 1.02/0.89 (fondo 0.96/0.75); Lipari-Vulcano 1.01/0.88 (fondo 0.96/0.80); Panarea 1.00/0.98 (fondo 0.94/0.91); Stromboli 0.99/1.07 (fondo 0.96/0.93) |
+| 2026-01-20 16:56 | Phoenician inviluppo | 0.50 | -2.21 / 3.20 | -5.24 / 5.29 | +1 h, +0.06 | Alicudi 1.10/0.98 (fondo 1.08/0.85); Filicudi 0.98/0.90 (fondo 0.91/0.82); Salina 0.98/0.89 (fondo 0.86/0.75); Lipari-Vulcano 1.01/0.88 (fondo 0.96/0.80); Panarea 1.00/0.98 (fondo 0.94/0.91); Stromboli 0.98/1.07 (fondo 0.92/0.93) |
+| 2026-01-20 16:56 | Phoenician nudging | 0.60 | -2.09 / 3.00 | -4.90 / 4.95 | +1 h, +0.08 | Alicudi 1.09/0.98 (fondo 1.08/0.85); Filicudi 1.04/0.90 (fondo 1.00/0.82); Salina 1.01/0.89 (fondo 0.96/0.75); Lipari-Vulcano 1.02/0.88 (fondo 0.97/0.80); Panarea 0.94/0.98 (fondo 0.91/0.91); Stromboli 1.00/1.07 (fondo 0.97/0.93) |
+| 2026-01-20 16:56 | ECMWF corsa | 0.71 | -2.57 / 3.23 | -5.25 / 5.35 | – | Alicudi 1.13/0.98 (fondo 1.12/0.85); Filicudi 1.06/0.90 (fondo 1.04/0.82); Salina 1.03/0.89 (fondo 1.02/0.75); Lipari-Vulcano 1.01/0.88 (fondo 0.98/0.80); Panarea 1.04/0.98 (fondo 1.03/0.91); Stromboli 1.04/1.07 (fondo 1.03/0.93) |
+| 2026-01-20 16:56 | ICON-2I (Open-Meteo) | 0.77 | -2.79 / 3.32 | -5.13 / 5.16 | – | Alicudi 1.03/0.98 (fondo 0.99/0.85); Filicudi 0.97/0.90 (fondo 0.95/0.82); Salina 0.93/0.89 (fondo 0.88/0.75); Lipari-Vulcano 0.99/0.88 (fondo 0.95/0.80); Panarea 1.01/0.98 (fondo 0.97/0.91); Stromboli 1.04/1.07 (fondo 1.01/0.93) |
+| 2026-02-19 05:03 | ECMWF del prodotto | 0.63 | +0.29 / 0.79 | +0.33 / 0.39 | – | Alicudi 1.15/1.05 (fondo 1.11/0.88); Filicudi 1.14/1.05 (fondo 1.11/0.92); Salina 1.11/0.86 (fondo 1.04/0.69); Lipari-Vulcano 1.05/0.77 (fondo 1.03/0.51); Panarea 1.05/1.06 (fondo 1.03/0.95); Stromboli 1.07/0.96 (fondo 1.06/0.69) |
+| 2026-02-19 05:03 | Phoenician normale | 0.65 | -0.06 / 0.92 | +0.01 / 0.31 | +1 h, +0.05 | Alicudi 1.34/1.05 (fondo 1.22/0.88); Filicudi 1.23/1.05 (fondo 0.93/0.92); Salina 0.98/0.86 (fondo 0.41/0.69); Lipari-Vulcano 0.94/0.77 (fondo 0.59/0.51); Panarea 1.11/1.06 (fondo 1.04/0.95); Stromboli 0.99/0.96 (fondo 0.60/0.69) |
+| 2026-02-19 05:03 | Phoenician inviluppo | 0.61 | -0.12 / 1.05 | -0.11 / 0.32 | +1 h, +0.07 | Alicudi 1.52/1.05 (fondo 1.34/0.88); Filicudi 1.27/1.05 (fondo 0.65/0.92); Salina 0.97/0.86 (fondo 0.45/0.69); Lipari-Vulcano 0.90/0.77 (fondo 0.53/0.51); Panarea 1.16/1.06 (fondo 1.06/0.95); Stromboli 0.91/0.96 (fondo 0.41/0.69) |
+| 2026-02-19 05:03 | Phoenician nudging | 0.72 | +0.05 / 0.75 | +0.06 / 0.39 | +1 h, +0.03 | Alicudi 1.27/1.05 (fondo 1.13/0.88); Filicudi 1.12/1.05 (fondo 0.85/0.92); Salina 0.84/0.86 (fondo 0.42/0.69); Lipari-Vulcano 0.90/0.77 (fondo 0.47/0.51); Panarea 1.07/1.06 (fondo 1.00/0.95); Stromboli 0.97/0.96 (fondo 0.59/0.69) |
+| 2026-02-19 05:03 | ECMWF corsa | 0.56 | -0.28 / 0.76 | +0.02 / 0.24 | – | Alicudi 1.10/1.05 (fondo 1.07/0.88); Filicudi 1.15/1.05 (fondo 1.14/0.92); Salina 1.11/0.86 (fondo 1.09/0.69); Lipari-Vulcano 1.05/0.77 (fondo 1.02/0.51); Panarea 1.05/1.06 (fondo 1.03/0.95); Stromboli 1.01/0.96 (fondo 1.01/0.69) |
+| 2026-02-19 05:03 | ICON-2I (Open-Meteo) | 0.78 | +0.56 / 1.01 | +0.98 / 1.02 | – | Alicudi 1.17/1.05 (fondo 1.06/0.88); Filicudi 1.08/1.05 (fondo 1.02/0.92); Salina 0.72/0.86 (fondo 0.49/0.69); Lipari-Vulcano 0.81/0.77 (fondo 0.53/0.51); Panarea 0.98/1.06 (fondo 0.88/0.95); Stromboli 0.87/0.96 (fondo 0.83/0.69) |
+| 2026-02-24 17:05 | ECMWF del prodotto | 0.75 | +2.06 / 2.09 | – | – | Alicudi 1.01/1.01 (fondo 0.99/0.85) |
+| 2026-02-24 17:05 | Phoenician normale | 0.41 | +1.55 / 1.62 | – | +1 h, +0.31 | Alicudi 1.00/1.01 (fondo 0.93/0.85) |
+| 2026-02-24 17:05 | Phoenician inviluppo | 0.35 | +1.56 / 1.65 | – | +1 h, +0.34 | Alicudi 0.96/1.01 (fondo 0.77/0.85) |
+| 2026-02-24 17:05 | Phoenician nudging | 0.30 | +1.60 / 1.68 | – | +1 h, +0.38 | Alicudi 1.00/1.01 (fondo 0.93/0.85) |
+| 2026-02-24 17:05 | ECMWF corsa | 0.57 | +1.41 / 1.47 | – | – | Alicudi 1.04/1.01 (fondo 1.02/0.85) |
+| 2026-02-24 17:05 | ICON-2I (Open-Meteo) | -0.45 | -1.14 / 1.46 | – | – | Alicudi 1.11/1.01 (fondo 1.00/0.85) |
+| 2026-05-07 17:05 | ECMWF del prodotto | 0.83 | +2.89 / 3.24 | – | – | Alicudi 1.00/1.31 (fondo 0.99/1.19); Filicudi 1.05/1.42 (fondo 1.01/1.35) |
+| 2026-05-07 17:05 | Phoenician normale | 0.68 | +2.73 / 3.25 | – | +1 h, +0.22 | Alicudi 1.30/1.31 (fondo 1.21/1.19); Filicudi 1.28/1.42 (fondo 1.08/1.35) |
+| 2026-05-07 17:05 | Phoenician inviluppo | 0.47 | +2.65 / 3.51 | – | +1 h, +0.31 | Alicudi 1.43/1.31 (fondo 1.20/1.19); Filicudi 1.33/1.42 (fondo 0.84/1.35) |
+| 2026-05-07 17:05 | Phoenician nudging | 0.68 | +2.54 / 3.10 | – | +1 h, +0.19 | Alicudi 1.28/1.31 (fondo 1.16/1.19); Filicudi 1.22/1.42 (fondo 0.98/1.35) |
+| 2026-05-07 17:05 | ECMWF corsa | 0.93 | +2.48 / 2.67 | – | – | Alicudi 1.04/1.31 (fondo 1.03/1.19); Filicudi 1.14/1.42 (fondo 1.11/1.35) |
+| 2026-05-07 17:05 | ICON-2I (Open-Meteo) | 0.68 | -1.42 / 2.55 | – | – | Alicudi 0.50/1.31 (fondo 0.41/1.19); Filicudi 1.35/1.42 (fondo 0.88/1.35) |
+| 2026-05-13 17:03 | ECMWF del prodotto | -0.11 | -0.59 / 1.22 | – | – | Alicudi 1.03/0.95 (fondo 1.01/0.80) |
+| 2026-05-13 17:03 | Phoenician normale | -0.11 | -1.08 / 1.51 | – | -2 h, +0.46 | Alicudi 0.98/0.95 (fondo 0.95/0.80) |
+| 2026-05-13 17:03 | Phoenician inviluppo | 0.11 | -1.14 / 1.54 | – | -2 h, +0.26 | Alicudi 0.95/0.95 (fondo 0.87/0.80) |
+| 2026-05-13 17:03 | Phoenician nudging | -0.17 | -1.75 / 2.08 | – | -2 h, +0.53 | Alicudi 0.97/0.95 (fondo 0.94/0.80) |
+| 2026-05-13 17:03 | ECMWF corsa | 0.49 | -1.08 / 1.40 | – | – | Alicudi 1.02/0.95 (fondo 1.01/0.80) |
+| 2026-05-13 17:03 | ICON-2I (Open-Meteo) | 0.42 | -0.66 / 1.14 | – | – | Alicudi 0.99/0.95 (fondo 0.98/0.80) |
