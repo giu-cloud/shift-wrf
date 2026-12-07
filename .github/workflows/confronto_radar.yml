@@ -1,0 +1,64 @@
+name: Confronto col radar
+
+# Misure A, B, C, E di F25 (strumenti/confronto_radar.py) sulle scene passate: i GRIB di Phoenician di un giro
+# (release passo-a), il radar dei Sentinel-1 (release costa-sar di giu-cloud/shift-grib, pubblica), ECMWF della
+# stessa corsa (copia Google). Risultati nel ramo sonde, cartella confronto/<prefisso>/.
+
+run-name: "Confronto col radar · ${{ inputs.prefisso }} · ${{ inputs.versioni }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      prefisso:
+        description: "Prefisso dei GRIB nella release passo-a (per esempio b1_12)"
+        default: "b1_12"
+      versioni:
+        description: "Versioni, separate da virgole"
+        default: "normale,inviluppo,nudging"
+      elenco:
+        description: "Elenco delle scene nel ramo sonde"
+        default: "scene/liste_sviluppo_20261206.json"
+      parte:
+        description: "Parte dell'elenco: dodici o quaranta"
+        default: "dodici"
+
+permissions:
+  contents: write
+
+jobs:
+  confronto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q eccodes numpy scipy global-land-mask
+      - name: Dati
+        run: |
+          git fetch -q --depth 1 origin sonde
+          git show "FETCH_HEAD:${{ inputs.elenco }}" | python -c "import json,sys; d=json.load(sys.stdin); json.dump(d['${{ inputs.parte }}'], open('elenco.json','w'))"
+          mkdir -p radar grib
+          for t in s1a-sar-asc s1a-sar-desc s1c-sar-asc s1c-sar-desc; do
+            curl -sSLf -o "radar/costa_eolie_nrt_l3-$t.npz" "https://github.com/giu-cloud/shift-grib/releases/download/costa-sar/costa_eolie_nrt_l3-$t.npz"
+          done
+          gh release download passo-a -p "phoenician_${{ inputs.prefisso }}_*_1km.grb2" -D grib
+          ls grib | wc -l
+      - name: Misure
+        run: |
+          python strumenti/confronto_radar.py scene elenco.json radar grib "${{ inputs.prefisso }}" "${{ inputs.versioni }}" /tmp/confronto --ecmwf
+          cat /tmp/confronto/confronto.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Nel ramo sonde
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cartella="confronto/${{ inputs.prefisso }}_${{ inputs.parte }}"
+          for n in 1 2 3 4 5; do
+            git fetch -q --depth 1 origin sonde && git checkout -q -B sonde FETCH_HEAD
+            mkdir -p "$cartella" && cp /tmp/confronto/confronto.md /tmp/confronto/confronto.json "$cartella/"
+            git add confronto && { git commit -qm "Confronto col radar ${{ inputs.prefisso }} ${{ inputs.parte }}" || exit 0; }
+            git push -q origin sonde && exit 0
+            sleep 10
+          done
