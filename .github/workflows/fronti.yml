@@ -1,0 +1,39 @@
+name: Tempo dei fronti
+
+# F54.2 (7/12/2026): diagnosi senza corse nuove sulle scene della guardia che pesano. Strumento:
+# strumenti/fronti_diagnosi.py. Risultato nel ramo sonde, cartella fronti/.
+
+run-name: "Tempo dei fronti · 4 scene"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  diagnosi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q eccodes numpy scipy global-land-mask
+      - name: GRIB
+        run: |
+          for f in b1_12_20251120_12 b1_12_20260120_00 b1_12_20260218_12 giro1_20250112_00; do
+            gh release download passo-a -p "phoenician_${f}_normale_1km.grb2" -D grib
+          done
+      - name: Diagnosi
+        run: python strumenti/fronti_diagnosi.py grib /tmp/fronti && cat /tmp/fronti/fronti.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Nel ramo sonde
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q --depth 1 origin sonde && git checkout -q -B sonde FETCH_HEAD
+          mkdir -p fronti && cp -f /tmp/fronti/fronti.md /tmp/fronti/fronti.json fronti/
+          git add fronti && git commit -q -m "Tempo dei fronti (F54.2)" || exit 0
+          for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep 10; git pull -q --rebase origin sonde; done
