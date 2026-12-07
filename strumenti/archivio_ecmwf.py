@@ -154,7 +154,9 @@ def archivia_corsa(corsa, uscita, fonte="auto", ris="0p1", passi=None):
             pl = [v for _, v in voci if v.get("levtype") == "pl"]
             sfc = {v.get("param") for _, v in voci if v.get("levtype") == "sfc"}
             sol = [v for _, v in voci if v.get("levtype") == "sol"]
-            mancano = (NECESSARI_SFC - sfc) | (NECESSARI_SOL - {v.get("param") for v in sol})
+            # prima del 13/11/2024 il suolo stava tra i campi di superficie con i nomi vecchi (stl1-4, swvl1-4)
+            suolo_vecchio = not sol and bool({"st", "stl1", "stl2"} & sfc) and bool({"swvl1", "swvl2"} & sfc)
+            mancano = (NECESSARI_SFC - sfc) | (set() if suolo_vecchio else NECESSARI_SOL - {v.get("param") for v in sol})
             if not sfc & set(NEVE) and passo == passi[0]:
                 print(f"{corsa}: niente neve (sd o sde) in questa corsa: WRF partirà senza neve", flush=True)
             if passo == passi[0]:
@@ -168,7 +170,7 @@ def archivia_corsa(corsa, uscita, fonte="auto", ris="0p1", passi=None):
             minimo = LIVELLI_PL if ris == "0p1" else 13
             if set(livelli) != PARAMETRI_PL or len(n_liv) != 1 or min(n_liv) < minimo:
                 mancano.add(f"livelli di pressione ({ {k: len(x) for k, x in livelli.items()} })")
-            if len(sol) != 8:
+            if len(sol) != 8 and not suolo_vecchio:
                 mancano.add(f"suolo ({len(sol)} campi invece di 8)")
             if mancano:
                 raise RuntimeError(f"passo {passo}: mancano {sorted(mancano)}")
