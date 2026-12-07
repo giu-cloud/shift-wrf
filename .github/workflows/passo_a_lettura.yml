@@ -1,0 +1,38 @@
+name: Lettura del passo A
+
+# Piano senza Fable, sezione 6, e F26 (7/12/2026): guardia del mare aperto contro l'analisi di ECMWF e rapporti di
+# scia delle versioni, senza radar. Nessuna corsa di WRF. Strumento: strumenti/passo_a_lettura.py.
+
+run-name: "Lettura del passo A · ${{ inputs.prefisso }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      prefisso: {description: "Prefisso dei GRIB nella release passo-a", default: "giro1"}
+
+permissions:
+  contents: write
+
+jobs:
+  lettura:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q eccodes numpy scipy global-land-mask
+      - name: GRIB
+        run: gh release download passo-a -p "phoenician_${{ inputs.prefisso }}_*_normale_1km.grb2" -p "phoenician_${{ inputs.prefisso }}_*_inviluppo_1km.grb2" -p "phoenician_${{ inputs.prefisso }}_*_333m_333m.grb2" -D grib
+      - name: Lettura
+        run: python strumenti/passo_a_lettura.py grib "${{ inputs.prefisso }}" /tmp/pa && cat /tmp/pa/passo_a.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Nel ramo sonde
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q --depth 1 origin sonde && git checkout -q -B sonde FETCH_HEAD
+          mkdir -p "passo_a_lettura/${{ inputs.prefisso }}" && cp -f /tmp/pa/passo_a.md /tmp/pa/passo_a.json "passo_a_lettura/${{ inputs.prefisso }}/"
+          git add passo_a_lettura && git commit -q -m "Lettura del passo A ${{ inputs.prefisso }}" || exit 0
+          for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep 10; git pull -q --rebase origin sonde; done
