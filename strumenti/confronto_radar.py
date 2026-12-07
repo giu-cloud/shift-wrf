@@ -13,8 +13,8 @@ Zone (distanza dalla terra calcolata con global_land_mask su una griglia a 0,01�
 Misure:
 A  il disegno: vento diviso per la media della scena (sulle celle "isole"), lisciato a circa 3 km (finestra 3 × 3 celle,
    che tiene conto dei buchi), correlazione di Pearson tra campo e radar sulle celle "isole".
-B  la scia di ogni isola: direzione di fondo = vento ECMWF del prodotto radar al largo (o su tutto il mare, se al largo
-   ci sono meno di 200 celle); riquadro da 2 a 15 km sottovento al bordo dell'isola, largo quanto l'isola più 1 km per
+B  la scia di ogni isola: direzione di fondo = vento ECMWF del prodotto radar nell'anello tra 5 e 20 km dall'isola
+   (dal 7/12: prima era quella media al largo, che sbagliava il verso quando il vento gira sull'area); riquadro da 2 a 15 km sottovento al bordo dell'isola, largo quanto l'isola più 1 km per
    lato; rapporto = vento medio nel riquadro / vento medio della scena. Si calcola per il campo e per il radar, se il
    riquadro ha almeno il 60% delle celle valide.
 C  la forza: errore medio e quadratico (campo − radar) sulle celle "isole" e "largo". Non giudica il disegno.
@@ -147,15 +147,23 @@ def misura_a(campo, radar, zona):
 
 
 def riquadri_scia(lat, lon, isole, du, dv):
-    """Per ogni isola il riquadro di scia (maschera) con la direzione verso cui soffia il vento (du, dv)."""
+    """Per ogni isola il riquadro di scia (maschera). du, dv: il vento di fondo, verso cui soffia. Se sono campi 2D,
+    la direzione è quella media nell'anello tra 5 e 20 km dal centro di ogni isola (correzione del 7/12, prima di
+    leggere B1: con una direzione sola presa al largo, il 10/12 i riquadri andavano verso sud-est e le scie verso est)."""
     LA, LO = np.meshgrid(lat, lon, indexing="ij")
-    k = np.hypot(du, dv)
-    ex, ey = du / k, dv / k  # sottovento
     uscita = {}
     for nome, m in isole.items():
         la0, lo0 = LA[m].mean(), LO[m].mean()
         x = (LO - lo0) * 111.2 * np.cos(np.radians(la0))
         y = (LA - la0) * 111.2
+        if np.ndim(du) == 2:
+            r = np.hypot(x, y)
+            anello = (r >= 5) & (r <= 20) & np.isfinite(du) & np.isfinite(dv)
+            eu, ev = float(np.nanmean(du[anello])), float(np.nanmean(dv[anello]))
+        else:
+            eu, ev = du, dv
+        k = np.hypot(eu, ev)
+        ex, ey = eu / k, ev / k  # sottovento
         s = x * ex + y * ey         # lungo il vento
         nn = -x * ey + y * ex       # di traverso
         smax, nmin, nmax = s[m].max(), nn[m].min(), nn[m].max()
@@ -193,7 +201,7 @@ def confronta(rad, campi, spostati=None):
     fondo = zona_largo & np.isfinite(rad["mu"]) if (zona_largo & np.isfinite(rad["mu"])).sum() >= 200 else mare & np.isfinite(rad["mu"])
     du, dv = float(np.nanmean(rad["mu"][fondo])), float(np.nanmean(rad["mv"][fondo]))
     isole = isole_pixel(lat, lon, terra_radar)
-    riquadri = riquadri_scia(lat, lon, isole, du, dv)
+    riquadri = riquadri_scia(lat, lon, isole, rad["mu"], rad["mv"])
     zi = zona_isole & np.isfinite(ws)
     media_radar = float(np.nanmean(ws[zi])) if zi.sum() else float("nan")
     uscita = {"ora_radar": rad["ora"].strftime("%Y-%m-%d %H:%M:%S"), "file_radar": rad["file"],
