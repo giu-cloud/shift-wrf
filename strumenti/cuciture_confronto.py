@@ -160,8 +160,9 @@ def main():
     if riass["B3"]:
         m3 = float(np.mean(riass["B3"]))
         righe.append("")
-        righe.append(f"**Regola: con 3 ore la differenza vicino alle isole è {m3:.2f} m/s "
-                     f"→ {'3 ore NON bastano' if m3 > 1.0 else '3 ore bastano'}** (soglia 1 m/s).")
+        righe.append(f"Con 3 ore la differenza vicino alle isole è {m3:.2f} m/s. **Non è il verdetto:** la regola "
+                     "(piano senza Fable, sezione 5) usa D = differenza vicino alle isole meno quella al largo, con il "
+                     "controllo di senso D(B3) ≥ D(B6) ≥ D(A); vedi modello_meteo/cuciture_risultati.md (F38, 7/12/2026).")
     open(prefisso + ".md", "w").write("\n".join(righe) + "\n")
     print("\n".join(righe))
 
