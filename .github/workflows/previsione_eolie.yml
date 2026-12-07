@@ -5,17 +5,26 @@ name: Previsione Eolie
 # (commit 176e4f8). Le leve nuove non cambiano aree/eolie: passano da ingressi o aree diverse.
 # Ogni giorno dalla corsa ECMWF delle 00: 48 ore dalle 12 UTC, in 4 pezzi da 12 ore più 3 di avvio, che girano
 # insieme. Ogni pezzo è una corsa "Prova WRF" con il GRIB del 3 km e del 1 km nella release prove-grib.
+#
+# Guasti (piano senza Fable, sezione 10; dal 7/12):
+# - ECMWF in ritardo: si aspetta lo 0,1° delle 00 fino a circa 3 ore (fino alle 13:15 UTC); se non c'è, si parte
+#   dalla corsa delle 12 del giorno prima, sulle stesse ore (pezzi da +21, +33, +45, +57). La corsa è nel nome
+#   di ogni pezzo e nel nome del GRIB.
+# - Un pezzo che fallisce si rilancia da solo una volta: flusso "Ripeti pezzo".
 
-run-name: "Previsione Eolie · versione 0 · corsa ${{ inputs.corsa || 'del giorno, 00 UTC' }}"
+run-name: "Previsione Eolie · versione 0 · corsa ${{ inputs.corsa || 'del giorno, 00 UTC' }}${{ inputs.prova == 'si' && ' · prova senza lancio' || '' }}"
 
 on:
   schedule:
-    - cron: "5 10 * * *"   # lo 0,1° della corsa delle 00 esce verso le 09:30-10:30 UTC; Prova WRF aspetta fino a 90 minuti
+    - cron: "5 10 * * *"   # lo 0,1° della corsa delle 00 esce verso le 09:30-10:30 UTC
   workflow_dispatch:
     inputs:
       corsa:
-        description: "Corsa ECMWF (AAAAMMGG_HH); vuoto = oggi alle 00"
+        description: "Corsa ECMWF (AAAAMMGG_HH); vuoto = oggi alle 00, con l'attesa e il ripiego"
         default: ""
+      prova:
+        description: "si = guarda soltanto e scrive che cosa lancerebbe, senza aspettare e senza lanciare"
+        default: "no"
 
 permissions:
   actions: write
@@ -23,23 +32,53 @@ permissions:
 jobs:
   lancia:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 200
     env:
       GH_TOKEN: ${{ github.token }}
+      CORSA: ${{ inputs.corsa }}
+      PROVA: ${{ inputs.prova || 'no' }}
     steps:
       - name: Quattro pezzi
         run: |
-          corsa="${{ inputs.corsa }}"; [ -n "$corsa" ] || corsa="$(date -u +%Y%m%d)_00"
+          G=https://storage.googleapis.com/ecmwf-open-data
+          # una corsa è pronta se nella copia Google c'è il passo che serve all'ultimo pezzo
+          pronta() { local d=${1%_*} h=${1#*_}
+            for t in sfc pl; do curl -sfI -o /dev/null "$G/$d/${h}z/ifs/0p1/oper/${d}${h}0000-${2}h-oper-fc-$t.index" || return 1; done; }
+          corsa="$CORSA"; nota=""
+          if [ -z "$corsa" ]; then
+            corsa="$(date -u +%Y%m%d)_00"
+            n=0
+            until pronta "$corsa" 60; do
+              n=$((n+1))
+              if [ "$PROVA" = si ] || [ $n -gt 18 ]; then break; fi
+              echo "$(date -u +%H:%M) ECMWF $corsa non ancora completo: riprovo tra 10 minuti ($n di 18)"; sleep 600
+            done
+            if ! pronta "$corsa" 60; then
+              nota="ripiego: la corsa $corsa non era completa alle $(date -u +%H:%M) UTC"
+              corsa="$(date -u -d yesterday +%Y%m%d)_12"
+            fi
+          fi
+          # le stesse ore di validità (dalle 12 UTC del giorno per 48 ore), qualunque sia la corsa
+          d="${corsa%_*}"; h="${corsa#*_}"
+          primo=$(( ( $(date -u -d "$(date -u +%Y-%m-%d) 09:00" +%s) - $(date -u -d "${d:0:4}-${d:4:2}-${d:6:2} $h:00" +%s) ) / 3600 ))
+          [ -n "$CORSA" ] && primo=$(( h == 0 ? 9 : 21 ))
+          inizi="$primo $((primo+12)) $((primo+24)) $((primo+36))"
+          ultimo=$((primo+36+15))
+          echo "corsa $corsa, pezzi da +${inizi// /, +}, ultimo passo $ultimo${nota:+ ($nota)}"
+          pronta "$corsa" "$ultimo" && echo "ECMWF $corsa completa fino a +$ultimo" || echo "ECMWF $corsa NON completa fino a +$ultimo: i pezzi aspetteranno fino a 90 minuti"
+          if [ "$PROVA" = si ]; then
+            echo "### Previsione Eolie, prova senza lancio: corsa $corsa, pezzi da +${inizi// /, +}${nota:+. $nota}" >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
           # niente doppioni: se i pezzi di questa corsa sono già partiti (a mano o da un'altra corsa), si salta
           if gh run list -R "$GITHUB_REPOSITORY" --workflow prova_wrf.yml --limit 60 --json displayTitle -q '.[].displayTitle' \
-               | grep -q "eolie · corsa $corsa +9 "; then
+               | grep -q "eolie · corsa $corsa +$primo "; then
             echo "### Previsione Eolie, corsa $corsa: già lanciata, salto" >> "$GITHUB_STEP_SUMMARY"; exit 0
           fi
-          for inizio in 9 21 33 45; do
+          for inizio in $inizi; do
             gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
               -f area=eolie -f corsa="$corsa" -f inizio=$inizio -f ore=15 -f max_dom=2 \
               -f inviluppo=no -f costa=si -f grib=si -f domini_grib=1,2
             echo "lanciato pezzo da +$inizio ore della corsa $corsa"
             sleep 3
           done
-          echo "### Previsione Eolie, versione 0, corsa $corsa: 4 pezzi lanciati" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Previsione Eolie, versione 0, corsa $corsa: 4 pezzi lanciati${nota:+. $nota}" >> "$GITHUB_STEP_SUMMARY"

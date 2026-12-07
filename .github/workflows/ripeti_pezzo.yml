@@ -1,0 +1,32 @@
+name: Ripeti pezzo
+
+# Un pezzo della previsione quotidiana delle Eolie che fallisce si rilancia da solo, una volta sola
+# (piano senza Fable, sezione 10, 7/12/2026). Se fallisce ancora, la previsione esce con il buco dichiarato:
+# non si riempie con un altro modello.
+# Si riconoscono i pezzi della previsione dal nome: eolie, 15 h, 2 domini, senza inviluppo, con il GRIB.
+
+on:
+  workflow_run:
+    workflows: ["Prova WRF"]
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  ripeti:
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.run_attempt == 1 &&
+      contains(github.event.workflow_run.display_title, '· eolie · corsa ') &&
+      contains(github.event.workflow_run.display_title, '· 15 h · 2 dom · inviluppo no · grib si')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ID: ${{ github.event.workflow_run.id }}
+      TITOLO: ${{ github.event.workflow_run.display_title }}
+    steps:
+      - run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$ID/rerun-failed-jobs"
+          echo "### Rilanciato una volta: $TITOLO (corsa $ID)" >> "$GITHUB_STEP_SUMMARY"
