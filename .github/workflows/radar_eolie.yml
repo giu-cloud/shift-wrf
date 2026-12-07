@@ -1,0 +1,74 @@
+name: Radar Eolie
+
+# Copia del vento dal radar dei Sentinel-1 sulle Eolie, per la verifica della previsione quotidiana
+# (F25 e piano senza Fable, sezione 10; 7/12/2026). L'archivio costa-sar di shift-grib non si aggiorna da solo.
+# Due volte al giorno riscarica il mese in corso (e il precedente nei primi 10 giorni) e lo mette nella release
+# "radar-eolie": un .npz per mese e dataset, più l'elenco dei passaggi (passaggi_eolie.json).
+# Strumento: strumenti/radar_eolie.py. Dati: E.U. Copernicus Marine Service Information.
+
+run-name: "Radar Eolie · ${{ inputs.da || 'ultimi giorni' }}"
+
+on:
+  schedule:
+    - cron: "40 11 * * *"   # dopo il passaggio delle 05 UTC
+    - cron: "40 23 * * *"   # dopo quello delle 17 UTC
+  workflow_dispatch:
+    inputs:
+      da:
+        description: "Primo giorno (AAAA-MM-GG); vuoto = 10 giorni fa. Si scarica sempre dal primo del mese."
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar-eolie
+  cancel-in-progress: false
+
+jobs:
+  copia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CMEMS_USER: ${{ secrets.CMEMS_USER }}
+      CMEMS_PASS: ${{ secrets.CMEMS_PASS }}
+      DA: ${{ inputs.da }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Strumenti
+        run: pip install -q copernicusmarine numpy xarray netCDF4 h5netcdf
+      - name: Vento dal radar
+        run: |
+          test -n "$CMEMS_USER" || { echo "Manca il segreto CMEMS_USER"; exit 1; }
+          da="${DA:-$(date -u -d '10 days ago' +%Y-%m-%d)}"
+          python strumenti/radar_eolie.py --da "$da" --out radar
+      - name: Elenco dei passaggi e pubblicazione
+        run: |
+          tag=radar-eolie
+          gh release view "$tag" > /dev/null 2>&1 || gh release create "$tag" --latest=false \
+            --title "Vento dal radar dei Sentinel-1 sulle Eolie" \
+            --notes "Per la verifica della previsione quotidiana di Phoenician (F25). Prodotto WIND_MED_PHY_HR_L3_NRT_012_104, ritagliato sul dominio a 3 km delle Eolie; ora di ogni pixel al secondo. Formato descritto in strumenti/radar_eolie.py. Generated using E.U. Copernicus Marine Service Information."
+          mkdir -p vecchi; gh release download "$tag" -p passaggi_eolie.json -D vecchi 2>/dev/null || echo "[]" > vecchi/passaggi_eolie.json
+          python - <<'EOF'
+          import json
+          vecchi = json.load(open("vecchi/passaggi_eolie.json"))
+          nuovi = json.load(open("radar/passaggi_nuovi.json"))
+          tutti = {(p["dataset"], p["giorno"]): p for p in vecchi}
+          tutti.update({(p["dataset"], p["giorno"]): p for p in nuovi})
+          righe = sorted(tutti.values(), key=lambda p: p["ora"] or p["giorno"])
+          json.dump(righe, open("radar/passaggi_eolie.json", "w"), indent=1)
+          pieni = [p for p in righe if p["celle"] >= 1000]
+          with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(f"### Radar Eolie: {len(righe)} passaggi in archivio, {len(nuovi)} riletti oggi\n\n")
+              f.write("| Ora (UTC) | Dataset | Celle | Vento medio (m/s) |\n|---|---|---|---|\n")
+              for p in righe[-8:]:
+                  f.write(f"| {p['ora']} | {p['dataset'].split('l3-')[-1][:12]} | {p['celle']} | {p['vento_medio']} |\n")
+          EOF
+          for f in radar/*.npz radar/passaggi_eolie.json; do
+            [ -e "$f" ] || continue
+            for k in 1 2 3 4 5; do gh release upload "$tag" "$f" --clobber && break; sleep 30; done
+          done
