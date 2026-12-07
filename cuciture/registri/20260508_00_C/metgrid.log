@@ -1,0 +1,43 @@
+Processing domain 1 of 3
+ Processing 2026-05-08_03
+    ECMWF
+ Processing 2026-05-08_06
+    ECMWF
+ Processing 2026-05-08_09
+    ECMWF
+ Processing 2026-05-08_12
+    ECMWF
+ Processing 2026-05-08_15
+    ECMWF
+ Processing 2026-05-08_18
+    ECMWF
+Processing domain 2 of 3
+ Processing 2026-05-08_03
+    ECMWF
+ Processing 2026-05-08_06
+    ECMWF
+ Processing 2026-05-08_09
+    ECMWF
+ Processing 2026-05-08_12
+    ECMWF
+ Processing 2026-05-08_15
+    ECMWF
+ Processing 2026-05-08_18
+    ECMWF
+Processing domain 3 of 3
+ Processing 2026-05-08_03
+    ECMWF
+ Processing 2026-05-08_06
+    ECMWF
+ Processing 2026-05-08_09
+    ECMWF
+ Processing 2026-05-08_12
+    ECMWF
+ Processing 2026-05-08_15
+    ECMWF
+ Processing 2026-05-08_18
+    ECMWF
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!  Successful completion of metgrid.  !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
