@@ -243,7 +243,9 @@
    "normale": 0.8982112654299349,
    "normale_meno_ECMWF": 0.5883692104659373,
    "inviluppo": 0.849829742497653,
-   "inviluppo_meno_ECMWF": 0.5399876875336553
+   "inviluppo_meno_ECMWF": 0.5399876875336553,
+   "nudging": 0.8980763124878909,
+   "nudging_meno_ECMWF": 0.5882342575238932
   },
   {
    "scena": "20260224_00",
@@ -254,7 +256,53 @@
    "normale": 1.438050656584743,
    "normale_meno_ECMWF": 0.4763751695928691,
    "inviluppo": 1.4776013031080186,
-   "inviluppo_meno_ECMWF": 0.5159258161161446
+   "inviluppo_meno_ECMWF": 0.5159258161161446,
+   "nudging": 1.3537132936842362,
+   "nudging_meno_ECMWF": 0.3920378066923622
+  },
+  {
+   "scena": "20260507_00",
+   "ore": 12,
+   "punti": 1599,
+   "vento_analisi": 9.35746964211141,
+   "ECMWF": 0.6251780015380161,
+   "normale": 1.2756395366358737,
+   "normale_meno_ECMWF": 0.6504615350978576,
+   "inviluppo": 1.2524685876998527,
+   "inviluppo_meno_ECMWF": 0.6272905861618366,
+   "nudging": 1.2667648528867832,
+   "nudging_meno_ECMWF": 0.6415868513487671
+  },
+  {
+   "scena": "20260507_00",
+   "ore": 18,
+   "punti": 1599,
+   "vento_analisi": 9.750994125534593,
+   "ECMWF": 0.5303334031929324,
+   "normale": 1.225857429149276,
+   "normale_meno_ECMWF": 0.6955240259563437,
+   "inviluppo": 1.2208634006795054,
+   "inviluppo_meno_ECMWF": 0.690529997486573,
+   "nudging": 1.0672604314424978,
+   "nudging_meno_ECMWF": 0.5369270282495654
+  },
+  {
+   "scena": "20260513_00",
+   "ore": 12,
+   "punti": 1599,
+   "vento_analisi": 5.214170124763573,
+   "ECMWF": 4.365329816401004,
+   "normale": 3.908669336730818,
+   "normale_meno_ECMWF": -0.45666047967018564,
+   "inviluppo": 3.8998430984276515,
+   "inviluppo_meno_ECMWF": -0.46548671797335217,
+   "nudging": 3.838319380133199,
+   "nudging_meno_ECMWF": -0.5270104362678047
+  },
+  {
+   "scena": "20260513_00",
+   "ore": 18,
+   "nota_normale": "ECMWF non trovato: HTTP Error 404: Not Found"
   }
  ],
  "scie": {
@@ -1187,6 +1235,234 @@
     "Stromboli": {
      "rapporto": 0.5506444345158796,
      "fondo": 0.30252707373558824,
+     "ore": 7
+    }
+   },
+   "nudging": {
+    "Alicudi": {
+     "rapporto": 1.1288784176639508,
+     "fondo": 1.0543120328304858,
+     "ore": 7
+    },
+    "Filicudi": {
+     "rapporto": 1.095198486757233,
+     "fondo": 0.965900327538325,
+     "ore": 7
+    },
+    "Salina": {
+     "rapporto": 1.0912906571193282,
+     "fondo": 0.8669244870519022,
+     "ore": 7
+    },
+    "Lipari-Vulcano": {
+     "rapporto": 1.1611007690045947,
+     "fondo": 0.9404277731425777,
+     "ore": 7
+    },
+    "Panarea": {
+     "rapporto": 1.030448483895547,
+     "fondo": 0.963649439064598,
+     "ore": 7
+    },
+    "Stromboli": {
+     "rapporto": 0.6589294209790173,
+     "fondo": 0.4833478180980941,
+     "ore": 7
+    }
+   }
+  },
+  "20260507_00": {
+   "normale": {
+    "Alicudi": {
+     "rapporto": 1.2303132846223785,
+     "fondo": 1.1050696338985406,
+     "ore": 7
+    },
+    "Filicudi": {
+     "rapporto": 1.0413447875410182,
+     "fondo": 0.8376849827333788,
+     "ore": 7
+    },
+    "Salina": {
+     "rapporto": 0.8794879935288339,
+     "fondo": 0.7098112062220786,
+     "ore": 7
+    },
+    "Lipari-Vulcano": {
+     "rapporto": 0.9368622864664046,
+     "fondo": 0.6690397072662991,
+     "ore": 7
+    },
+    "Panarea": {
+     "rapporto": 0.9739311961117532,
+     "fondo": 0.9256229407426455,
+     "ore": 7
+    },
+    "Stromboli": {
+     "rapporto": 0.9895346870338849,
+     "fondo": 0.8819170525642405,
+     "ore": 7
+    }
+   },
+   "inviluppo": {
+    "Alicudi": {
+     "rapporto": 1.3730983838976278,
+     "fondo": 1.1841502309410317,
+     "ore": 7
+    },
+    "Filicudi": {
+     "rapporto": 1.0297601268291676,
+     "fondo": 0.6263722437834043,
+     "ore": 7
+    },
+    "Salina": {
+     "rapporto": 0.9241273823975877,
+     "fondo": 0.6316310551085743,
+     "ore": 7
+    },
+    "Lipari-Vulcano": {
+     "rapporto": 0.9724641164028595,
+     "fondo": 0.7090382141370247,
+     "ore": 7
+    },
+    "Panarea": {
+     "rapporto": 1.0138677272855965,
+     "fondo": 0.9304181038029918,
+     "ore": 7
+    },
+    "Stromboli": {
+     "rapporto": 1.0788383749939692,
+     "fondo": 0.8714894185404969,
+     "ore": 7
+    }
+   },
+   "nudging": {
+    "Alicudi": {
+     "rapporto": 1.1794829830958307,
+     "fondo": 1.009195512176029,
+     "ore": 7
+    },
+    "Filicudi": {
+     "rapporto": 1.0276684418210338,
+     "fondo": 0.8213023314891961,
+     "ore": 7
+    },
+    "Salina": {
+     "rapporto": 0.8688388372505986,
+     "fondo": 0.6848636691393526,
+     "ore": 7
+    },
+    "Lipari-Vulcano": {
+     "rapporto": 0.9467350454542034,
+     "fondo": 0.6596221886500554,
+     "ore": 7
+    },
+    "Panarea": {
+     "rapporto": 0.9765530435887425,
+     "fondo": 0.9134347033769858,
+     "ore": 7
+    },
+    "Stromboli": {
+     "rapporto": 1.0016110626289536,
+     "fondo": 0.8889233004656977,
+     "ore": 7
+    }
+   }
+  },
+  "20260513_00": {
+   "normale": {
+    "Alicudi": {
+     "rapporto": 1.096814684398772,
+     "fondo": 1.0536147080798237,
+     "ore": 7
+    },
+    "Filicudi": {
+     "rapporto": 1.0448216111792008,
+     "fondo": 0.9551821812080037,
+     "ore": 7
+    },
+    "Salina": {
+     "rapporto": 0.9987756638300095,
+     "fondo": 0.8313337459786966,
+     "ore": 7
+    },
+    "Lipari-Vulcano": {
+     "rapporto": 0.792564831890335,
+     "fondo": 0.6048613308899898,
+     "ore": 7
+    },
+    "Panarea": {
+     "rapporto": 0.9577615543854195,
+     "fondo": 0.8386607334678351,
+     "ore": 7
+    },
+    "Stromboli": {
+     "rapporto": 0.8918830315449424,
+     "fondo": 0.7593342493045211,
+     "ore": 7
+    }
+   },
+   "inviluppo": {
+    "Alicudi": {
+     "rapporto": 1.0441064070636528,
+     "fondo": 0.9318381709494675,
+     "ore": 7
+    },
+    "Filicudi": {
+     "rapporto": 1.006491549369773,
+     "fondo": 0.8321564979856293,
+     "ore": 7
+    },
+    "Salina": {
+     "rapporto": 1.001495807010278,
+     "fondo": 0.7600711486986681,
+     "ore": 7
+    },
+    "Lipari-Vulcano": {
+     "rapporto": 0.7818978139065597,
+     "fondo": 0.5175026120703007,
+     "ore": 7
+    },
+    "Panarea": {
+     "rapporto": 0.9592303082373991,
+     "fondo": 0.7937587863724718,
+     "ore": 7
+    },
+    "Stromboli": {
+     "rapporto": 0.9022978205751795,
+     "fondo": 0.7060899832769897,
+     "ore": 7
+    }
+   },
+   "nudging": {
+    "Alicudi": {
+     "rapporto": 1.0804863185814941,
+     "fondo": 1.0343079569385734,
+     "ore": 7
+    },
+    "Filicudi": {
+     "rapporto": 1.0384108295485783,
+     "fondo": 0.9461629145213524,
+     "ore": 7
+    },
+    "Salina": {
+     "rapporto": 1.0077474623793932,
+     "fondo": 0.8369361458495924,
+     "ore": 7
+    },
+    "Lipari-Vulcano": {
+     "rapporto": 0.8011254039287576,
+     "fondo": 0.6107050581326197,
+     "ore": 7
+    },
+    "Panarea": {
+     "rapporto": 0.9674407482186093,
+     "fondo": 0.8459810486062922,
+     "ore": 7
+    },
+    "Stromboli": {
+     "rapporto": 0.9137389008527058,
+     "fondo": 0.7782701378736905,
      "ore": 7
     }
    }
