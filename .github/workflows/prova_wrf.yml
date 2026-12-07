@@ -4,6 +4,8 @@ name: Prova WRF
 # chiesto, metgrid, real, wrf), la velocità vera e un controllo delle uscite.
 # Registri nel ramo "sonde", cartella prove/; uscite come artefatto per 14 giorni.
 
+run-name: "Prova WRF · ${{ inputs.area || 'eolie' }} · corsa ${{ inputs.corsa }} +${{ inputs.inizio || '0' }} · ${{ inputs.ore }} h · ${{ inputs.max_dom }} dom · inviluppo ${{ inputs.inviluppo || 'no' }} · grib ${{ inputs.grib || 'no' }}"
+
 on:
   workflow_dispatch:
     inputs:
@@ -44,6 +46,9 @@ on:
       grib:
         description: "GRIB2 del 1 km e del 333 m nella release prove-grib anche senza analisi (si o no)"
         default: "no"
+      domini_grib:
+        description: "Domini da scrivere in GRIB (1 = 3 km, 2 = 1 km, 3 = 333 m)"
+        default: "2,3"
 permissions:
   contents: write
 
@@ -133,7 +138,8 @@ jobs:
           ls lavoro/uscite/wrfout_d0* >/dev/null 2>&1 || { echo "nessuna uscita"; exit 0; }
           [ -n "$ANALISI" ] && { python strumenti/$ANALISI.py lavoro/uscite "lavoro/registri/$ANALISI" || true; }
           etichetta="${AREA}_${CORSA}_inv-${INVILUPPO}_${MAXDOM}dom"
-          python strumenti/wrf_grib.py lavoro/uscite lavoro/grib "$etichetta" "2,3" && cp lavoro/grib/resoconto.md lavoro/registri/grib.md
+          [ "${INIZIO:-0}" != "0" ] && etichetta="${AREA}_${CORSA}_h${INIZIO}_inv-${INVILUPPO}_${MAXDOM}dom"
+          python strumenti/wrf_grib.py lavoro/uscite lavoro/grib "$etichetta" "${{ inputs.domini_grib || '2,3' }}" && cp lavoro/grib/resoconto.md lavoro/registri/grib.md
           gh release upload prove-grib lavoro/grib/*.grb2 --clobber || true
       - name: Uscite di WRF
         if: always() && inputs.analisi == ''

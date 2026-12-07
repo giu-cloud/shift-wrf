@@ -6,6 +6,8 @@ name: Cuciture
 # Domini 9/3/1 km (aree/eolie-scene, ECMWF 0,25°), costa da WorldCover, senza 333 m.
 # GRIB nella release pubblica "cuciture"; confronto e figure nel ramo sonde, cartella cuciture/.
 
+run-name: "Cuciture · eolie-scene · 6 scene × A, B3, B6, C · paralleli ${{ inputs.paralleli }}"
+
 on:
   workflow_dispatch:
     inputs:

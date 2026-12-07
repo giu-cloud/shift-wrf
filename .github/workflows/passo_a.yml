@@ -6,6 +6,8 @@ name: Passo A
 # Ogni pezzo parte INIZIO ore dopo la corsa ECMWF e dura ORE ore. Il radar non si guarda qui.
 # Uscite: GRIB2 nella release pubblica passo-a; registri nel ramo sonde, cartella passo_a/ETICHETTA/.
 
+run-name: "Passo A · ${{ inputs.etichetta }} · eolie-scene · costa ${{ inputs.costa }} · paralleli ${{ inputs.paralleli }}"
+
 on:
   workflow_dispatch:
     inputs:
