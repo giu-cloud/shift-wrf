@@ -1,0 +1,43 @@
+name: Caso dei modelli
+
+# F53.1 (7/12/2026): che cosa dicono Phoenician, ECMWF, GFS, ICON-EU (padre di youmeteo), ICON globale e ICON-2I sul
+# mare delle Eolie a certe ore di un giorno. Nessuna corsa di WRF: GRIB a 3 km della previsione quotidiana (release
+# prove-grib) e API di Open-Meteo. Strumento: strumenti/caso_modelli.py. Risultato nel ramo sonde, cartella caso/.
+# youmeteo qui non entra (deposito pubblico).
+
+run-name: "Caso dei modelli · ${{ inputs.giorno }} · corsa Phoenician ${{ inputs.corsa }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      giorno: {description: "Giorno (AAAA-MM-GG)", default: "2026-12-08"}
+      ore: {description: "Ore UTC, separate da virgola", default: "2,3,4,5,6,15,16,17,18"}
+      corsa: {description: "Corsa ECMWF della previsione di Phoenician (AAAAMMGG_HH)", default: "20261207_00"}
+
+permissions:
+  contents: write
+
+jobs:
+  caso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q eccodes numpy scipy global-land-mask
+      - name: GRIB di Phoenician
+        run: gh release download prove-grib -p "phoenician_eolie_${{ inputs.corsa }}_h*_inv-no_2dom_3km.grb2" -D grib || mkdir -p grib
+      - name: Modelli
+        run: python strumenti/caso_modelli.py "${{ inputs.giorno }}" "${{ inputs.ore }}" grib /tmp/caso && cat /tmp/caso/caso.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Nel ramo sonde
+        run: |
+          D="caso/${{ inputs.giorno }}_letto_$(date -u +%d%H%M)"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q --depth 1 origin sonde && git checkout -q -B sonde FETCH_HEAD
+          mkdir -p "$D" && cp -f /tmp/caso/caso.md /tmp/caso/caso.json "$D"/
+          git add caso && git commit -q -m "Caso dei modelli ${{ inputs.giorno }} (F53.1)" || exit 0
+          for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep 10; git pull -q --rebase origin sonde; done
