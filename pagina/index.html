@@ -113,6 +113,13 @@ a{color:var(--blu)}:root[data-theme=dark] a{color:var(--tq)}@media(prefers-color
   <div class="scroll"><table id="grib"><thead><tr><th>File</th><th class="n">MB</th><th>Pubblicato</th></tr></thead><tbody></tbody></table></div>
 </section>
 
+<section class="card sez" id="confronti">
+  <h2>Confronti col radar</h2>
+  <p class="meta">Per ogni passaggio del radar: il radar e le versioni di Phoenician, stessa scala. I numeri sono già calcolati a parte, prima che tu guardi: il tuo giudizio è una colonna in più. Scegli quale somiglia di più al radar vicino alle isole; i segni restano in questo browser finché non li mandi.</p>
+  <div id="schede" class="meta">Ancora nessuna scheda: arrivano quando le 12 scene di B1 sono finite.</div>
+  <div style="margin-top:10px"><button id="manda">Manda i segni (si apre GitHub)</button> <span id="contasegni" class="meta"></span></div>
+</section>
+
 <details class="card sez">
   <summary>Chiave di GitHub (facoltativa)</summary>
   <p class="meta">Senza chiave GitHub permette 60 letture all'ora per rete: bastano per questa pagina. Con una chiave (fine-grained, sola lettura) il limite sale a 5.000. Resta solo in questo browser.</p>
@@ -306,6 +313,41 @@ async function radar(){
     } else $("radar").textContent=`Radar dei Sentinel-1: elenco aggiornato ${ora(a.updated_at)}.`;
   }catch(e){ $("radar").textContent="Radar: copia non ancora creata."; }
 }
+// --- Confronti: schede nel ramo sonde, segni di Giano in questo browser, mandati come issue di GitHub
+const GREZZO="https://raw.githubusercontent.com/"+REPO+"/sonde/schede/", SERIE=["b1_12_dodici","b1_28_quaranta"];
+const segni=()=>{try{return JSON.parse(localStorage.getItem("phx_segni")||"{}")}catch(e){return {}}};
+const salvaSegni=x=>{try{localStorage.setItem("phx_segni",JSON.stringify(x))}catch(e){}; $("contasegni").textContent=`${Object.keys(x).length} segni in questo browser`};
+async function schede(){
+  const blocchi=[];
+  for(const serie of SERIE){
+    let ind=null; try{ const r=await fetch(GREZZO+serie+"/indice.json",{cache:"no-store"}); if(r.ok) ind=await r.json(); }catch(e){}
+    if(!ind||!ind.schede.length) continue;
+    for(const sc of ind.schede){
+      const k=serie+"/"+sc.scena, scelte=[...sc.versioni.map(v=>v.replace("Phoenician ","")),"pari","non so"];
+      blocchi.push(`<div class="run"><b>${esc(sc.ora_radar)} UTC</b> · ${esc(serie)}<br>
+        <a href="${GREZZO+serie+"/"+esc(sc.file)}"><img src="${GREZZO+serie+"/"+esc(sc.file)}" alt="Radar e Phoenician, ${esc(sc.ora_radar)}" style="width:100%;height:auto;border-radius:8px;margin:6px 0" loading="lazy"></a>
+        <div>Somiglia di più al radar: ${scelte.map(c=>`<button class="segno" data-k="${esc(k)}" data-v="${esc(c)}">${esc(c)}</button>`).join(" ")}</div>
+        <input type="text" class="nota" data-k="${esc(k)}" placeholder="nota (facoltativa)" style="width:100%;margin-top:6px;min-height:44px;font:16px 'Red Hat Text';padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></div>`);
+    }
+  }
+  if(!blocchi.length) return;
+  $("schede").innerHTML=blocchi.join("");
+  const x=segni();
+  document.querySelectorAll(".segno").forEach(b=>{
+    if(x[b.dataset.k]?.scelta===b.dataset.v) b.style.outline="3px solid var(--amb)";
+    b.addEventListener("click",()=>{const y=segni(); y[b.dataset.k]={...(y[b.dataset.k]||{}),scelta:b.dataset.v,quando:new Date().toISOString()}; salvaSegni(y);
+      document.querySelectorAll(`.segno[data-k="${b.dataset.k}"]`).forEach(c=>c.style.outline=c===b?"3px solid var(--amb)":"")});
+  });
+  document.querySelectorAll(".nota").forEach(t=>{ t.value=x[t.dataset.k]?.nota||"";
+    t.addEventListener("change",()=>{const y=segni(); y[t.dataset.k]={...(y[t.dataset.k]||{}),nota:t.value}; salvaSegni(y)})});
+  salvaSegni(x);
+}
+$("manda").addEventListener("click",()=>{
+  const corpo="Segni di Giano sui confronti col radar (dalla pagina di stato).\n\n```json\n"+JSON.stringify(segni(),null,1)+"\n```";
+  window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent("Segni di Giano · Confronti")}&labels=segni&body=${encodeURIComponent(corpo)}`,"_blank");
+});
+schede();
+
 $("aggiorna").addEventListener("click",aggiorna);
 $("salva").addEventListener("click",()=>{try{localStorage.setItem("phx_token",$("token").value.trim())}catch(e){} aggiorna()});
 $("togli").addEventListener("click",()=>{try{localStorage.removeItem("phx_token")}catch(e){} $("token").value=""});
