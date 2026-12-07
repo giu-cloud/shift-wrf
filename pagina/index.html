@@ -35,7 +35,10 @@ label{display:block;font-size:14px;color:var(--soft);margin-top:10px}
 select,input[type=number],input[type=password]{width:100%;font:16px "Red Hat Text",sans-serif;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .esito{font-family:"Red Hat Display",sans-serif;font-size:clamp(28px,5vw,44px);font-weight:800;line-height:1.05;margin:12px 0 4px}
-.chk{display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--ink)}.chk input{width:20px;height:20px}
+.chk{display:flex;gap:10px;align-items:center;margin-top:8px;color:var(--ink);min-height:44px}.chk input{width:24px;height:24px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+@media (pointer:coarse){td a{display:inline-block;padding:12px 0}}
+.rosso{color:var(--acc);font-weight:700}.info{font-size:14px;margin-top:6px;padding:8px 10px;border-left:3px solid var(--amb);background:var(--bg);border-radius:4px}
 button{font:500 15px "Red Hat Text",sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--amb);outline-offset:1px}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-top:1px solid var(--line);text-align:left}td.n{text-align:right;white-space:nowrap}
@@ -51,6 +54,7 @@ a{color:var(--blu)}:root[data-theme=dark] a{color:var(--tq)}@media(prefers-color
   <div><h1>Phoenician · che cosa sta calcolando</h1>
   <div class="sub">Modello meteo WRF partito da ECMWF, deposito <a href="https://github.com/Phoenician-Meteo/shift-wrf">Phoenician-Meteo/shift-wrf</a>. Si aggiorna da solo ogni 10 minuti.</div></div>
   <div class="sub" id="stato">Lettura in corso…</div>
+  <div class="sub" style="flex-basis:100%">Versione del modello: <b>0</b>, non verificata, ferma dal 7/12/2026 · WRF 4.8.1, fisica HRRR, partenza da ECMWF 0,1°, costa da WorldCover · Eolie 3 km + 1 km, 4 pezzi da 12 ore</div>
 </header>
 
 <div class="grid">
@@ -60,6 +64,12 @@ a{color:var(--blu)}:root[data-theme=dark] a{color:var(--tq)}@media(prefers-color
   </div>
   <div>
     <section class="card">
+      <h2>Previsione quotidiana delle Eolie</h2>
+      <div id="quotidiana" class="meta">Lettura in corso…</div>
+      <div id="radar" class="meta" style="margin-top:4px"></div>
+    </section>
+
+    <section class="card sez">
       <h2>In corso</h2>
       <div id="posti" class="meta"></div>
       <div id="incorso"><div class="meta">Lettura in corso…</div></div>
@@ -74,16 +84,17 @@ a{color:var(--blu)}:root[data-theme=dark] a{color:var(--tq)}@media(prefers-color
         <div><label for="maglia">Maglia</label>
           <select id="maglia">
             <option value="5">5 km</option><option value="3">3 km</option>
-            <option value="1" selected>1 km</option><option value="0.333">1 km con 333 m dentro</option>
+            <option value="1" selected>1 km</option><option value="0.333">1 km con Kothon (333 m) dentro</option>
           </select></div>
         <div><label for="ore">Ore di previsione</label><input id="ore" type="number" min="6" max="120" step="6" value="48"></div>
       </div>
       <div class="row">
         <div><label for="corsa">Corsa ECMWF</label>
-          <select id="corsa"><option value="auto">la prossima pubblicata</option><option value="now">già pubblicata, si parte subito</option></select></div>
+          <select id="corsa"><option value="corrente">quella in corso</option><option value="prossima">la prossima</option></select></div>
         <div><label for="nposti">Posti di calcolo</label><input id="nposti" type="number" min="1" max="20" value="20"></div>
       </div>
-      <label class="chk"><input type="checkbox" id="plus" disabled> Plus (non ancora disponibile)</label>
+      <div class="info" id="infocorsa"></div>
+      <label class="chk"><input type="checkbox" id="plus" disabled> Kothon, il 333 m (non ancora disponibile)</label>
       <div class="esito" id="esito">–</div>
       <div class="meta" id="dettaglio"></div>
       <div class="meta" style="margin-top:8px">Stima dalle corse vere fatte finora. Il lancio da qui arriverà dopo.</div>
@@ -148,7 +159,7 @@ function disegnaAree(attive){
   }
 }
 // angoli per la stima
-const icona=L.divIcon({className:"",html:'<div style="width:18px;height:18px;border-radius:50%;background:#f2a33a;border:2px solid #fff;box-shadow:0 1px 3px #0006"></div>',iconSize:[18,18],iconAnchor:[9,9]});
+const icona=L.divIcon({className:"",html:'<div style="width:44px;height:44px;display:grid;place-items:center"><div style="width:18px;height:18px;border-radius:50%;background:#f2a33a;border:2px solid #fff;box-shadow:0 1px 3px #0006"></div></div>',iconSize:[44,44],iconAnchor:[22,22]});
 const sw=L.marker([38.0,14.1],{draggable:true,icon:icona}).addTo(mappa), ne=L.marker([39.08,15.6],{draggable:true,icon:icona}).addTo(mappa);
 const scelta=L.rectangle([sw.getLatLng(),ne.getLatLng()],{color:"#f2a33a",weight:2,fillOpacity:.08}).addTo(mappa);
 const muovi=()=>{scelta.setBounds([sw.getLatLng(),ne.getLatLng()]);stima()};
@@ -156,10 +167,30 @@ sw.on("drag",muovi);ne.on("drag",muovi);
 
 // --- stima
 function km2(){const a=sw.getLatLng(),b=ne.getLatLng();const lat=(a.lat+b.lat)/2;return Math.abs(b.lat-a.lat)*111.2*Math.abs(b.lng-a.lng)*111.2*Math.cos(lat*Math.PI/180)}
-function prossimaECMWF(){ // lo 0,1° arriva circa 10 ore dopo la corsa
-  const n=new Date(); const c=[];
-  for(let g=-1;g<=1;g++) for(const h of [0,12]){const d=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+g,h));c.push(new Date(d.getTime()+10*3600e3))}
-  return c.filter(x=>x>n).sort((a,b)=>a-b)[0];
+// ECMWF: le corse delle 00 e delle 12. Dati aperti: lo 0,25° esce circa 8 ore dopo l'ora della corsa, lo 0,1° circa 10
+// (stima dal calendario di ECMWF; dove il browser può leggere la copia Google, si controlla davvero).
+const H8=8*3600e3, H10=10*3600e3, GOOGLE="https://storage.googleapis.com/ecmwf-open-data";
+const controllate={};
+function corseECMWF(){
+  const n=Date.now(), d=new Date(); const base=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate());
+  const corrente=[base+12*3600e3,base,base-12*3600e3].find(t=>t<=n), prossima=corrente+12*3600e3;
+  return {corrente:new Date(corrente),prossima:new Date(prossima)};
+}
+function nomeCorsa(r){const p=x=>String(x).padStart(2,"0");return `${r.getUTCFullYear()}${p(r.getUTCMonth()+1)}${p(r.getUTCDate())}`+"/"+p(r.getUTCHours())}
+async function controlla(r){ // vero o falso se la copia Google risponde al browser; null se non si può sapere
+  const k=r.toISOString(); if(k in controllate) return controllate[k];
+  const [g,h]=nomeCorsa(r).split("/");
+  try{
+    const ok=await Promise.all(["0p25/oper/"+g+h+"0000-60h-oper-fc.index","0p1/oper/"+g+h+"0000-60h-oper-fc-sfc.index"].map(f=>
+      fetch(`${GOOGLE}/${g}/${h}z/ifs/${f}`,{method:"HEAD"}).then(x=>x.ok)));
+    controllate[k]={p25:ok[0],p1:ok[1]};
+  }catch(e){ controllate[k]=null; }
+  return controllate[k];
+}
+function partenza(sc){ // quando può partire il calcolo con la corsa scelta
+  const c=corseECMWF(), r=c[sc]; const vero=controllate[r.toISOString()];
+  if(vero&&vero.p1) return new Date();
+  return new Date(Math.max(Date.now(),r.getTime()+H10));
 }
 function stima(){
   const A=km2(), m=$("maglia").value, H=+$("ore").value||48, N=Math.max(1,+$("nposti").value||1);
@@ -175,16 +206,31 @@ function stima(){
     }
     return best;
   });
-  const attesaECMWF=$("corsa").value!=="now";
-  const inizio=attesaECMWF?prossimaECMWF():new Date();
+  const sc=$("corsa").value, R=corseECMWF()[sc];
+  const inizio=partenza(sc), attesaECMWF=inizio.getTime()>Date.now()+60e3;
   const fine0=new Date(inizio.getTime()+r[0].ore*3600e3), fine2=new Date(inizio.getTime()+r[2].ore*3600e3);
   const ok=r[1].pezzo<=LIMITE+PREP;
   const hm=d=>d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
   const giorno=d=>d.toLocaleDateString("it-IT",{weekday:"short",day:"numeric"});
   // forchetta scritta come ora di arrivo (F22, D5), con la causa che comanda l'attesa
   $("esito").textContent=ok?`pronta tra le ${hm(fine0)} e le ${hm(fine2)}`:"troppo grande";
+  infoCorsa(sc,R,H,fine0,fine2,ok,hm,giorno);
   const causa=attesaECMWF?`aspetta ECMWF (lo 0,1° esce verso le ${hm(inizio)} di ${giorno(inizio)}), poi calcola`:(r[1].onde>1?"aspetta un posto libero tra un'ondata e l'altra":"sta calcolando");
   $("dettaglio").innerHTML=ok?`${esc(giorno(fine2))} · ${esc(causa)}.<br>Area di ${Math.round(A).toLocaleString("it-IT")} km² · ${r[1].P} pezzi da ${(H/r[1].P).toFixed(0)} ore (+${AVVIO} di avvio), ${r[1].onde} ${r[1].onde>1?"ondate":"ondata"} con ${N} posti · circa ${Math.round(r[1].runner)} ore di runner, gratis.`:"Un pezzo non sta nelle 6 ore di un lavoro: riduci l'area o la maglia.";
+}
+function infoCorsa(sc,R,H,fine0,fine2,ok,hm,giorno){
+  const n=Date.now(), vero=controllate[R.toISOString()];
+  const nome=`ECMWF delle ${String(R.getUTCHours()).padStart(2,"0")} UTC di ${giorno(R)}`;
+  const da=h=>{const m=Math.round((n-h)/60000);return m<90?`${m} minuti`:`${(m/60).toFixed(1).replace(".",",")} ore`};
+  let stato;
+  if(vero&&vero.p1) stato=`lo 0,1° c'è (controllato nella copia Google)`;
+  else if(vero&&vero.p25) stato=`c'è lo 0,25° (controllato); lo 0,1° è atteso verso le ${hm(new Date(R.getTime()+H10))}`;
+  else if(n>=R.getTime()+H10) stato=`lo 0,1° dovrebbe essere uscito da ${da(R.getTime()+H10)} (stima dall'orario di ECMWF)`;
+  else if(n>=R.getTime()+H8) stato=`lo 0,25° dovrebbe essere uscito da ${da(R.getTime()+H8)}; lo 0,1° è atteso verso le ${hm(new Date(R.getTime()+H10))} (stima)`;
+  else stato=`ECMWF la sta calcolando: lo 0,25° è atteso verso le ${hm(new Date(R.getTime()+H8))}, lo 0,1° verso le ${hm(new Date(R.getTime()+H10))} di ${giorno(new Date(R.getTime()+H10))} (stima)`;
+  const t0=new Date(R.getTime()+12*3600e3), t1=new Date(t0.getTime()+H*3600e3);
+  $("infocorsa").innerHTML=`<b>${esc(nome)}</b> · ${esc(stato)}.<br>La previsione coprirebbe dalle ${hm(t0)} di ${esc(giorno(t0))} alle ${hm(t1)} di ${esc(giorno(t1))}`+
+    (ok?` · pronta tra le ${hm(fine0)} e le ${hm(fine2)} di ${esc(giorno(fine2))}.`:".");
 }
 ["maglia","ore","corsa","nposti"].forEach(id=>$(id).addEventListener("input",stima));
 $("nposti").addEventListener("input",()=>{postiToccati=true});
@@ -222,9 +268,42 @@ async function aggiorna(){
     disegnaAree(attive);
     $("finite").querySelector("tbody").innerHTML=fin.workflow_runs.map(r=>`<tr><td><a href="${esc(r.html_url)}">${esc(r.display_title)}</a></td><td><span class="pill ${r.conclusion==="success"?"on":"ko"}">${esc(r.conclusion||"")}</span></td><td>${esc(ora(r.updated_at))}</td></tr>`).join("");
     const rel=await gh("/releases/tags/prove-grib");
+    quotidiana(rel.assets);
+    radar();
+    const c=corseECMWF(); Promise.all([controlla(c.corrente),controlla(c.prossima)]).then(stima);
     $("grib").querySelector("tbody").innerHTML=rel.assets.sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at)).slice(0,20).map(a=>`<tr><td><a href="${esc(a.browser_download_url)}">${esc(a.name)}</a></td><td class="n">${(a.size/1e6).toFixed(1)}</td><td>${esc(ora(a.updated_at))}</td></tr>`).join("");
     $("stato").textContent=`Aggiornato ${new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})} · letture rimaste quest'ora: ${$("stato").dataset.rest??"?"}`;
   }catch(e){ $("stato").textContent="Non riesco a leggere GitHub ("+e.message+"). Riprovo tra 10 minuti."; }
+}
+// la previsione quotidiana: i GRIB dei pezzi da +9/+21/+33/+45 (corsa delle 00) o +21…+57 (ripiego sulle 12)
+function quotidiana(assets){
+  const pezzi={};
+  for(const a of assets){
+    const m=a.name.match(/^phoenician_eolie_(\d{8})_(\d\d)_h(\d+)_inv-no_2dom_1km\.grb2$/); if(!m) continue;
+    const corsa=m[1]+"_"+m[2], inizio=+m[3];
+    // la previsione comincia alle 12 UTC: 12 ore dopo la corsa delle 00, 24 dopo quella delle 12 del giorno prima
+    const giorno=new Date(Date.UTC(+m[1].slice(0,4),+m[1].slice(4,6)-1,+m[1].slice(6,8),+m[2])+(m[2]==="00"?12:24)*3600e3).toISOString().slice(0,10);
+    (pezzi[giorno]??=[]).push({corsa,inizio,quando:a.updated_at});
+  }
+  const giorni=Object.keys(pezzi).sort().reverse();
+  if(!giorni.length){ $("quotidiana").innerHTML='Nessuna previsione quotidiana ancora pubblicata. La prima parte il 7/12 alle 11:05 ora italiana.'; return; }
+  const g=giorni[0], p=pezzi[g], fermi=Math.floor((Date.now()-new Date(g+"T12:00:00Z"))/86400e3);
+  const testo=`Ultima: ${new Date(g+"T12:00:00Z").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})}, corsa ECMWF ${esc(p[0].corsa.replace("_"," "))} UTC, ${p.length} pezzi su 4${p.length<4?" (il buco è dichiarato: non si riempie con un altro modello)":""}.`;
+  $("quotidiana").innerHTML=fermi>=3?`<span class="rosso">Da ${fermi} giorni nessuna previsione nuova.</span> ${testo}`:testo;
+}
+// l'ultimo passaggio del radar letto (release radar-eolie): se è più vecchio di 10 giorni è un guasto da guardare
+async function radar(){
+  try{
+    const r=await gh("/releases/tags/radar-eolie"), a=r.assets.find(x=>x.name==="passaggi_eolie.json");
+    if(!a){ $("radar").textContent="Radar: nessun passaggio ancora copiato."; return; }
+    let ultimo=null;
+    try{ const j=await (await fetch(a.browser_download_url)).json(); ultimo=j.filter(p=>p.ora).map(p=>p.ora).sort().pop(); }catch(e){}
+    if(ultimo){
+      const giorni=Math.floor((Date.now()-new Date(ultimo.replace(" ","T")+"Z"))/86400e3);
+      const t=`Radar dei Sentinel-1: ultimo passaggio letto ${ultimo.slice(0,16)} UTC.`;
+      $("radar").innerHTML=giorni>10?`<span class="rosso">${esc(t)} Più di 10 giorni fa: da guardare.</span>`:esc(t);
+    } else $("radar").textContent=`Radar dei Sentinel-1: elenco aggiornato ${ora(a.updated_at)}.`;
+  }catch(e){ $("radar").textContent="Radar: copia non ancora creata."; }
 }
 $("aggiorna").addEventListener("click",aggiorna);
 $("salva").addEventListener("click",()=>{try{localStorage.setItem("phx_token",$("token").value.trim())}catch(e){} aggiorna()});
