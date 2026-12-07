@@ -36,7 +36,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q eccodes numpy scipy global-land-mask
+      - run: pip install -q eccodes numpy scipy global-land-mask matplotlib
       - name: Dati
         run: |
           git fetch -q --depth 1 origin sonde
@@ -51,6 +51,8 @@ jobs:
         run: |
           python strumenti/confronto_radar.py scene elenco.json radar grib "${{ inputs.prefisso }}" "${{ inputs.versioni }}" /tmp/confronto --ecmwf
           cat /tmp/confronto/confronto.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Schede per Giano (senza numeri; i numeri sono già scritti sopra)
+        run: python strumenti/schede_confronto.py elenco.json radar grib "${{ inputs.prefisso }}" "${{ inputs.versioni }}" /tmp/schede
       - name: Nel ramo sonde
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -58,7 +60,8 @@ jobs:
           for n in 1 2 3 4 5; do
             git fetch -q --depth 1 origin sonde && git checkout -q -B sonde FETCH_HEAD
             mkdir -p "$cartella" && cp /tmp/confronto/confronto.md /tmp/confronto/confronto.json "$cartella/"
-            git add confronto && { git commit -qm "Confronto col radar ${{ inputs.prefisso }} ${{ inputs.parte }}" || exit 0; }
+            schede="schede/${{ inputs.prefisso }}_${{ inputs.parte }}"; mkdir -p "$schede" && cp /tmp/schede/* "$schede/" 2>/dev/null || true
+            git add confronto schede && { git commit -qm "Confronto col radar ${{ inputs.prefisso }} ${{ inputs.parte }}" || exit 0; }
             git push -q origin sonde && exit 0
             sleep 10
           done
