@@ -40,6 +40,8 @@ wrf)
   rm -f namelist.input
   ln -sf $L/wps/met_em.d0*.nc .
   python3 $R/strumenti/namelist.py input $R/aree/$AREA $T0 $T1 $ORE $MAXDOM $LIV "${OPZ[@]}" > namelist.input || exit 1
+  # leva facoltativa: un gruppo &fdda in più (per esempio il nudging spettrale di B1), se il flusso lo ha scritto
+  [ -f $L/fdda.nml ] && { cat $L/fdda.nml >> namelist.input; echo "namelist: aggiunto $L/fdda.nml"; }
   cp namelist.input $REG/
   NP=$(nproc); echo "processori: $NP"
   ulimit -s unlimited || echo "ulimit -s non cambiato"

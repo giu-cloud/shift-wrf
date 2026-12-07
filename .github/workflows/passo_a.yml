@@ -15,7 +15,7 @@ on:
         description: "Corse ECMWF delle scene (AAAAMMGG_HH, separate da spazi)"
         default: "20250112_00 20250301_12 20250313_00 20250524_00 20251226_00 20260508_00"
       versioni:
-        description: "Versioni: normale inviluppo 333m"
+        description: "Versioni: normale inviluppo 333m nudging"
         default: "normale inviluppo 333m"
       ore:
         description: "Ore di WRF per pezzo"
@@ -123,6 +123,11 @@ jobs:
             normale)   echo "MAXDOM=3" >> "$GITHUB_ENV"; echo "INV=no" >> "$GITHUB_ENV"; echo "TARDI=" >> "$GITHUB_ENV"; echo "DOMINI_GRIB=3" >> "$GITHUB_ENV" ;;
             inviluppo) echo "MAXDOM=3" >> "$GITHUB_ENV"; echo "INV=si" >> "$GITHUB_ENV"; echo "TARDI=" >> "$GITHUB_ENV"; echo "DOMINI_GRIB=3" >> "$GITHUB_ENV" ;;
             333m)      echo "MAXDOM=4" >> "$GITHUB_ENV"; echo "INV=no" >> "$GITHUB_ENV"; echo "TARDI=4:$AVVIO" >> "$GITHUB_ENV"; echo "DOMINI_GRIB=3,4" >> "$GITHUB_ENV" ;;
+            nudging)   # F41 (7/12/2026): 1 km normale con i venti in quota del dominio a 9 km legati a ECMWF
+                       # (nudging spettrale sopra lo strato limite e sopra il livello 15, circa 950 m; onde 2 × 2,
+                       # cioè scale oltre circa 300 km; solo il vento; solo il dominio 1)
+                       echo "MAXDOM=3" >> "$GITHUB_ENV"; echo "INV=no" >> "$GITHUB_ENV"; echo "TARDI=" >> "$GITHUB_ENV"; echo "DOMINI_GRIB=3" >> "$GITHUB_ENV"
+                       mkdir -p lavoro && cp aree/fdda_spettrale.nml lavoro/fdda.nml ;;
             *) echo "versione sconosciuta: $VERSIONE"; exit 1 ;;
           esac
       - uses: actions/download-artifact@v4
