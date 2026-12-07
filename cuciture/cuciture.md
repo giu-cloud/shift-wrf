@@ -35,4 +35,4 @@ T = corsa ECMWF + 15 h. Differenza vettoriale media |V − V_C| in m/s sul mare;
 - B3: 2.03 m/s entro 25 km dalle isole (6 scene).
 - B6: 1.65 m/s entro 25 km dalle isole (6 scene).
 
-**Regola: con 3 ore la differenza vicino alle isole è 2.03 m/s → 3 ore NON bastano** (soglia 1 m/s).
+Con 3 ore la differenza vicino alle isole è 2.03 m/s. **Correzione del 7/12 (F38): questa riga diceva "3 ore NON bastano" con la soglia della prima richiesta. Il verdetto è un altro:** con la regola del piano (D = vicino meno largo, e il controllo di senso) è l'esito 2, tre ore bastano. Vedi modello_meteo/cuciture_risultati.md e cuciture_lettura_fable_07_12.md.
