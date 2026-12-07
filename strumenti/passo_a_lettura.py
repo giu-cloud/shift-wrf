@@ -88,8 +88,13 @@ def guardia(cartella, prefisso):
             lat, lon = campi["normale"][0], campi["normale"][1]
             if maschera is None:
                 maschera = dp.largo(lat, lon)
-            an = analisi(T)
-            fc = dp.vento_ecmwf(corsa, ore)
+            try:
+                an = analisi(T)
+                fc = dp.vento_ecmwf(corsa, ore)
+            except Exception as e:  # noqa: BLE001  (un file di ECMWF che manca nella copia Google: la scena esce, scritto)
+                r["nota_normale"] = f"ECMWF non trovato: {e}"
+                righe.append(r)
+                continue
             ua, va = (dp.interpola(an[0], an[1], an[k], lat, lon) for k in (2, 3))
             uf, vf = (dp.interpola(fc[0], fc[1], fc[k], lat, lon) for k in (2, 3))
             m = maschera
