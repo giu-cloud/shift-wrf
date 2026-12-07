@@ -1,0 +1,302 @@
+{
+ "20251120_12": {
+  "curva": [
+   {
+    "ore": 9,
+    "vento_phoenician": 6.838353266487902,
+    "contro_ecmwf_prev": 0.35131190240786403
+   },
+   {
+    "ore": 10,
+    "vento_phoenician": 7.2779138024291266,
+    "contro_ecmwf_prev": 1.2793796053095334
+   },
+   {
+    "ore": 11,
+    "vento_phoenician": 7.71781808812379,
+    "contro_ecmwf_prev": 0.9639458903822348
+   },
+   {
+    "ore": 12,
+    "vento_phoenician": 7.708753211669915,
+    "contro_ecmwf_prev": 2.477032114250043,
+    "contro_analisi": 1.5328756865336275,
+    "ecmwf_contro_analisi": 3.228138656009501,
+    "vento_analisi": 6.80260843074079
+   },
+   {
+    "ore": 13,
+    "vento_phoenician": 9.455421081319647,
+    "contro_ecmwf_prev": 5.0919333434735385
+   },
+   {
+    "ore": 14,
+    "vento_phoenician": 9.642981924989195,
+    "contro_ecmwf_prev": 3.3441675867045637
+   },
+   {
+    "ore": 15,
+    "vento_phoenician": 9.84592174405879,
+    "contro_ecmwf_prev": 2.729158953830043
+   },
+   {
+    "ore": 16,
+    "vento_phoenician": 10.170966176674352,
+    "contro_ecmwf_prev": 3.8075587910868407
+   },
+   {
+    "ore": 17,
+    "vento_phoenician": 10.509025934332424,
+    "contro_ecmwf_prev": 4.022749460069058
+   },
+   {
+    "ore": 18,
+    "vento_phoenician": 10.15793061619231,
+    "contro_ecmwf_prev": 6.7558825231553,
+    "contro_analisi": 7.651779867383109,
+    "ecmwf_contro_analisi": 1.7522285537143514,
+    "vento_analisi": 7.056746638467332
+   }
+  ],
+  "ph18_contro_ecmwf": {
+   "12": 7.955715009378011,
+   "15": 7.2021564234137285,
+   "18": 6.7558825231553,
+   "21": 6.084613796622869,
+   "24": 8.882352957017673
+  },
+  "ritardo_ore": 3,
+  "ph_contro_analisi18": {
+   "15": 3.9483654166144277,
+   "16": 4.45291309218781,
+   "17": 4.261398538904487,
+   "18": 7.651779867383109
+  },
+  "punti": 1599
+ },
+ "20260120_00": {
+  "curva": [
+   {
+    "ore": 9,
+    "vento_phoenician": 17.258116761941235,
+    "contro_ecmwf_prev": 0.16848929777374322
+   },
+   {
+    "ore": 10,
+    "vento_phoenician": 17.04232014934639,
+    "contro_ecmwf_prev": 0.5171729521759035
+   },
+   {
+    "ore": 11,
+    "vento_phoenician": 17.50040435299685,
+    "contro_ecmwf_prev": 0.8228747764796288
+   },
+   {
+    "ore": 12,
+    "vento_phoenician": 16.128255302485623,
+    "contro_ecmwf_prev": 1.4203533438098952,
+    "contro_analisi": 0.8127038080853741,
+    "ecmwf_contro_analisi": 1.6044379473251422,
+    "vento_analisi": 15.623625576064454
+   },
+   {
+    "ore": 13,
+    "vento_phoenician": 16.33949387897548,
+    "contro_ecmwf_prev": 1.2943569001313444
+   },
+   {
+    "ore": 14,
+    "vento_phoenician": 16.99729331854904,
+    "contro_ecmwf_prev": 1.0904680106499944
+   },
+   {
+    "ore": 15,
+    "vento_phoenician": 17.747484362338167,
+    "contro_ecmwf_prev": 0.7219576392777072
+   },
+   {
+    "ore": 16,
+    "vento_phoenician": 18.28810663156262,
+    "contro_ecmwf_prev": 0.7049508681233041
+   },
+   {
+    "ore": 17,
+    "vento_phoenician": 18.422159226534447,
+    "contro_ecmwf_prev": 1.109515542875992
+   },
+   {
+    "ore": 18,
+    "vento_phoenician": 18.613932428542856,
+    "contro_ecmwf_prev": 1.6880333333791566,
+    "contro_analisi": 2.9408803320020844,
+    "ecmwf_contro_analisi": 1.3134151637397153,
+    "vento_analisi": 16.168790422666778
+   }
+  ],
+  "ph18_contro_ecmwf": {
+   "12": 3.4080599776040765,
+   "15": 1.2438493608102177,
+   "18": 1.6880333333791566,
+   "21": 2.8131394355887576,
+   "24": 5.772757887925064
+  },
+  "ritardo_ore": -3,
+  "ph_contro_analisi18": {
+   "15": 3.354785179354334,
+   "16": 3.048639369755026,
+   "17": 2.9486741468789117,
+   "18": 2.9408803320020844
+  },
+  "punti": 1599
+ },
+ "20260218_12": {
+  "curva": [
+   {
+    "ore": 9,
+    "vento_phoenician": 6.0057689399969085,
+    "contro_ecmwf_prev": 0.07894906711609312
+   },
+   {
+    "ore": 10,
+    "vento_phoenician": 5.422007482458377,
+    "contro_ecmwf_prev": 0.6452368348512281
+   },
+   {
+    "ore": 11,
+    "vento_phoenician": 5.565571232327769,
+    "contro_ecmwf_prev": 0.6469001286315118
+   },
+   {
+    "ore": 12,
+    "vento_phoenician": 5.523479453465551,
+    "contro_ecmwf_prev": 1.4044743046456154,
+    "contro_analisi": 0.7162851757881998,
+    "ecmwf_contro_analisi": 0.8973585353312923,
+    "vento_analisi": 5.255130046990593
+   },
+   {
+    "ore": 13,
+    "vento_phoenician": 6.34349384796794,
+    "contro_ecmwf_prev": 2.3614850334163364
+   },
+   {
+    "ore": 14,
+    "vento_phoenician": 5.7074135577905585,
+    "contro_ecmwf_prev": 1.7717745283712663
+   },
+   {
+    "ore": 15,
+    "vento_phoenician": 5.3976534008700625,
+    "contro_ecmwf_prev": 1.294238991014097
+   },
+   {
+    "ore": 16,
+    "vento_phoenician": 5.826159979513992,
+    "contro_ecmwf_prev": 1.645395132799984
+   },
+   {
+    "ore": 17,
+    "vento_phoenician": 5.9615154620339945,
+    "contro_ecmwf_prev": 1.8519990687737573
+   },
+   {
+    "ore": 18,
+    "vento_phoenician": 6.450555572807198,
+    "contro_ecmwf_prev": 1.4085658851593577,
+    "contro_analisi": 1.8786813512972993,
+    "ecmwf_contro_analisi": 0.5732231718978988,
+    "vento_analisi": 7.250475921745414
+   }
+  ],
+  "ph18_contro_ecmwf": {
+   "12": 8.759219338828924,
+   "15": 3.984687227356208,
+   "18": 1.4085658851593577,
+   "21": 1.9000646479736423,
+   "24": 3.69980482973115
+  },
+  "ritardo_ore": 0,
+  "ph_contro_analisi18": {
+   "15": 5.374178054904275,
+   "16": 4.349628000647004,
+   "17": 3.6774799907530307,
+   "18": 1.8786813512972993
+  },
+  "punti": 1599
+ },
+ "20250112_00": {
+  "curva": [
+   {
+    "ore": 9,
+    "vento_phoenician": 7.917814415336597,
+    "contro_ecmwf_prev": 0.27361747255117547
+   },
+   {
+    "ore": 10,
+    "vento_phoenician": 6.305410322109079,
+    "contro_ecmwf_prev": 1.2417339206889975
+   },
+   {
+    "ore": 11,
+    "vento_phoenician": 4.498917572364247,
+    "contro_ecmwf_prev": 1.3163404954638378
+   },
+   {
+    "ore": 12,
+    "vento_phoenician": 3.865333683168104,
+    "contro_ecmwf_prev": 1.6639133007412006,
+    "contro_analisi": 6.13671305288065,
+    "ecmwf_contro_analisi": 6.645523343301781,
+    "vento_analisi": 5.310420373730199
+   },
+   {
+    "ore": 13,
+    "vento_phoenician": 4.614470989707076,
+    "contro_ecmwf_prev": 1.781290630371747
+   },
+   {
+    "ore": 14,
+    "vento_phoenician": 7.514351606521118,
+    "contro_ecmwf_prev": 2.4043962655126894
+   },
+   {
+    "ore": 15,
+    "vento_phoenician": 12.033462532036117,
+    "contro_ecmwf_prev": 4.082643866825546
+   },
+   {
+    "ore": 16,
+    "vento_phoenician": 13.702229417825983,
+    "contro_ecmwf_prev": 4.242565840651171
+   },
+   {
+    "ore": 17,
+    "vento_phoenician": 14.724556972497927,
+    "contro_ecmwf_prev": 3.8076090528134925
+   },
+   {
+    "ore": 18,
+    "vento_phoenician": 15.07854997585079,
+    "contro_ecmwf_prev": 3.704774620359945,
+    "contro_analisi": 5.559900416523114,
+    "ecmwf_contro_analisi": 3.342793422251274,
+    "vento_analisi": 13.319817180650967
+   }
+  ],
+  "ph18_contro_ecmwf": {
+   "12": 16.285615229764684,
+   "15": 4.668135873118304,
+   "18": 3.704774620359945,
+   "21": 5.280878087876201,
+   "24": 6.089085167423894
+  },
+  "ritardo_ore": 0,
+  "ph_contro_analisi18": {
+   "15": 7.069879784426565,
+   "16": 6.676723988919411,
+   "17": 5.726164321135054,
+   "18": 5.559900416523114
+  },
+  "punti": 1599
+ }
+}
