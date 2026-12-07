@@ -1,0 +1,533 @@
+{
+ "giorno": "2026-12-08",
+ "disaccordi_eolie": [
+  {
+   "ora": 15,
+   "a": "Phoenician 3 km",
+   "b": "ICON globale",
+   "quota_pc": 51
+  },
+  {
+   "ora": 16,
+   "a": "Phoenician 3 km",
+   "b": "ICON globale",
+   "quota_pc": 66
+  },
+  {
+   "ora": 16,
+   "a": "ECMWF 0,25",
+   "b": "ICON globale",
+   "quota_pc": 28
+  },
+  {
+   "ora": 17,
+   "a": "Phoenician 3 km",
+   "b": "ICON globale",
+   "quota_pc": 75
+  },
+  {
+   "ora": 17,
+   "a": "ECMWF 0,25",
+   "b": "ICON globale",
+   "quota_pc": 27
+  },
+  {
+   "ora": 18,
+   "a": "Phoenician 3 km",
+   "b": "ICON globale",
+   "quota_pc": 80
+  },
+  {
+   "ora": 18,
+   "a": "ECMWF 0,25",
+   "b": "ICON globale",
+   "quota_pc": 37
+  }
+ ],
+ "letto_alle_utc": "2026-12-07 18:04",
+ "punti": {
+  "largo (oltre 30 km da terra)": 211,
+  "Eolie (entro 40 km dalle isole)": 124
+ },
+ "note": [
+  "Phoenician: phoenician_eolie_20261207_00_h21_inv-no_2dom_3km.grb2, phoenician_eolie_20261207_00_h33_inv-no_2dom_3km.grb2, phoenician_eolie_20261207_00_h9_inv-no_2dom_3km.grb2",
+  "ECMWF HRES: non disponibile (ecmwf_ifs: HTTP Error 429: Too Many Requests)",
+  "GFS: non disponibile (gfs_global: HTTP Error 429: Too Many Requests)",
+  "ICON-EU: non disponibile (icon_eu: HTTP Error 429: Too Many Requests)",
+  "ICON-2I: non disponibile (italia_meteo_arpae_icon_2i: HTTP Error 429: Too Many Requests)"
+ ],
+ "risultati": {
+  "largo (oltre 30 km da terra)": {
+   "2": {
+    "Phoenician 3 km": {
+     "da_gradi": 41,
+     "nodi": 8.4,
+     "nordest_pc": 98,
+     "nordovest_pc": 0,
+     "sotto5_pc": 6,
+     "punti": 211
+    },
+    "ECMWF 0,25": {
+     "da_gradi": 39,
+     "nodi": 7.7,
+     "nordest_pc": 96,
+     "nordovest_pc": 0,
+     "sotto5_pc": 5,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 55,
+     "nodi": 6.9,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 21,
+     "punti": 211
+    }
+   },
+   "3": {
+    "Phoenician 3 km": {
+     "da_gradi": 36,
+     "nodi": 8.2,
+     "nordest_pc": 99,
+     "nordovest_pc": 0,
+     "sotto5_pc": 6,
+     "punti": 211
+    },
+    "ECMWF 0,25": {
+     "da_gradi": 35,
+     "nodi": 7.5,
+     "nordest_pc": 96,
+     "nordovest_pc": 0,
+     "sotto5_pc": 12,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 54,
+     "nodi": 6.8,
+     "nordest_pc": 98,
+     "nordovest_pc": 2,
+     "sotto5_pc": 23,
+     "punti": 211
+    }
+   },
+   "4": {
+    "Phoenician 3 km": {
+     "da_gradi": 30,
+     "nodi": 8.2,
+     "nordest_pc": 97,
+     "nordovest_pc": 2,
+     "sotto5_pc": 9,
+     "punti": 211
+    },
+    "ECMWF 0,25": {
+     "da_gradi": 30,
+     "nodi": 7.4,
+     "nordest_pc": 98,
+     "nordovest_pc": 1,
+     "sotto5_pc": 15,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 53,
+     "nodi": 6.7,
+     "nordest_pc": 97,
+     "nordovest_pc": 3,
+     "sotto5_pc": 23,
+     "punti": 211
+    }
+   },
+   "5": {
+    "Phoenician 3 km": {
+     "da_gradi": 26,
+     "nodi": 8.0,
+     "nordest_pc": 93,
+     "nordovest_pc": 6,
+     "sotto5_pc": 11,
+     "punti": 211
+    },
+    "ECMWF 0,25": {
+     "da_gradi": 26,
+     "nodi": 7.3,
+     "nordest_pc": 98,
+     "nordovest_pc": 1,
+     "sotto5_pc": 17,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 53,
+     "nodi": 6.6,
+     "nordest_pc": 100,
+     "nordovest_pc": 0,
+     "sotto5_pc": 23,
+     "punti": 211
+    }
+   },
+   "6": {
+    "Phoenician 3 km": {
+     "da_gradi": 22,
+     "nodi": 7.8,
+     "nordest_pc": 91,
+     "nordovest_pc": 9,
+     "sotto5_pc": 17,
+     "punti": 211
+    },
+    "ECMWF 0,25": {
+     "da_gradi": 21,
+     "nodi": 7.2,
+     "nordest_pc": 91,
+     "nordovest_pc": 9,
+     "sotto5_pc": 18,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 54,
+     "nodi": 6.3,
+     "nordest_pc": 99,
+     "nordovest_pc": 1,
+     "sotto5_pc": 23,
+     "punti": 211
+    }
+   },
+   "15": {
+    "Phoenician 3 km": {
+     "da_gradi": 342,
+     "nodi": 7.4,
+     "nordest_pc": 18,
+     "nordovest_pc": 81,
+     "sotto5_pc": 13,
+     "punti": 211
+    },
+    "ECMWF 0,25": {
+     "da_gradi": 348,
+     "nodi": 6.3,
+     "nordest_pc": 30,
+     "nordovest_pc": 69,
+     "sotto5_pc": 21,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 356,
+     "nodi": 4.6,
+     "nordest_pc": 44,
+     "nordovest_pc": 56,
+     "sotto5_pc": 58,
+     "punti": 211
+    }
+   },
+   "16": {
+    "Phoenician 3 km": {
+     "da_gradi": 339,
+     "nodi": 7.6,
+     "nordest_pc": 14,
+     "nordovest_pc": 86,
+     "sotto5_pc": 10,
+     "punti": 211
+    },
+    "ECMWF 0,25": {
+     "da_gradi": 346,
+     "nodi": 6.6,
+     "nordest_pc": 17,
+     "nordovest_pc": 82,
+     "sotto5_pc": 18,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 351,
+     "nodi": 4.8,
+     "nordest_pc": 41,
+     "nordovest_pc": 59,
+     "sotto5_pc": 47,
+     "punti": 211
+    }
+   },
+   "17": {
+    "Phoenician 3 km": {
+     "da_gradi": 338,
+     "nodi": 7.7,
+     "nordest_pc": 12,
+     "nordovest_pc": 88,
+     "sotto5_pc": 8,
+     "punti": 211
+    },
+    "ECMWF 0,25": {
+     "da_gradi": 345,
+     "nodi": 6.9,
+     "nordest_pc": 22,
+     "nordovest_pc": 78,
+     "sotto5_pc": 11,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 348,
+     "nodi": 5.1,
+     "nordest_pc": 42,
+     "nordovest_pc": 58,
+     "sotto5_pc": 39,
+     "punti": 211
+    }
+   },
+   "18": {
+    "Phoenician 3 km": {
+     "da_gradi": 338,
+     "nodi": 7.8,
+     "nordest_pc": 9,
+     "nordovest_pc": 91,
+     "sotto5_pc": 8,
+     "punti": 211
+    },
+    "ECMWF 0,25": {
+     "da_gradi": 344,
+     "nodi": 7.1,
+     "nordest_pc": 20,
+     "nordovest_pc": 80,
+     "sotto5_pc": 8,
+     "punti": 211
+    },
+    "ICON globale": {
+     "da_gradi": 343,
+     "nodi": 5.1,
+     "nordest_pc": 36,
+     "nordovest_pc": 64,
+     "sotto5_pc": 38,
+     "punti": 211
+    }
+   }
+  },
+  "Eolie (entro 40 km dalle isole)": {
+   "2": {
+    "Phoenician 3 km": {
+     "da_gradi": 62,
+     "nodi": 7.5,
+     "nordest_pc": 56,
+     "nordovest_pc": 2,
+     "sotto5_pc": 18,
+     "punti": 124
+    },
+    "ECMWF 0,25": {
+     "da_gradi": 48,
+     "nodi": 5.5,
+     "nordest_pc": 81,
+     "nordovest_pc": 1,
+     "sotto5_pc": 38,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 63,
+     "nodi": 4.4,
+     "nordest_pc": 76,
+     "nordovest_pc": 5,
+     "sotto5_pc": 58,
+     "punti": 124
+    }
+   },
+   "3": {
+    "Phoenician 3 km": {
+     "da_gradi": 56,
+     "nodi": 7.6,
+     "nordest_pc": 66,
+     "nordovest_pc": 2,
+     "sotto5_pc": 18,
+     "punti": 124
+    },
+    "ECMWF 0,25": {
+     "da_gradi": 48,
+     "nodi": 5.4,
+     "nordest_pc": 85,
+     "nordovest_pc": 1,
+     "sotto5_pc": 26,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 62,
+     "nodi": 4.4,
+     "nordest_pc": 76,
+     "nordovest_pc": 5,
+     "sotto5_pc": 56,
+     "punti": 124
+    }
+   },
+   "4": {
+    "Phoenician 3 km": {
+     "da_gradi": 53,
+     "nodi": 7.8,
+     "nordest_pc": 76,
+     "nordovest_pc": 2,
+     "sotto5_pc": 10,
+     "punti": 124
+    },
+    "ECMWF 0,25": {
+     "da_gradi": 46,
+     "nodi": 5.4,
+     "nordest_pc": 90,
+     "nordovest_pc": 1,
+     "sotto5_pc": 29,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 61,
+     "nodi": 4.4,
+     "nordest_pc": 77,
+     "nordovest_pc": 5,
+     "sotto5_pc": 55,
+     "punti": 124
+    }
+   },
+   "5": {
+    "Phoenician 3 km": {
+     "da_gradi": 51,
+     "nodi": 7.7,
+     "nordest_pc": 78,
+     "nordovest_pc": 2,
+     "sotto5_pc": 10,
+     "punti": 124
+    },
+    "ECMWF 0,25": {
+     "da_gradi": 45,
+     "nodi": 5.4,
+     "nordest_pc": 86,
+     "nordovest_pc": 1,
+     "sotto5_pc": 27,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 61,
+     "nodi": 4.5,
+     "nordest_pc": 78,
+     "nordovest_pc": 5,
+     "sotto5_pc": 52,
+     "punti": 124
+    }
+   },
+   "6": {
+    "Phoenician 3 km": {
+     "da_gradi": 48,
+     "nodi": 7.6,
+     "nordest_pc": 77,
+     "nordovest_pc": 4,
+     "sotto5_pc": 9,
+     "punti": 124
+    },
+    "ECMWF 0,25": {
+     "da_gradi": 42,
+     "nodi": 5.3,
+     "nordest_pc": 81,
+     "nordovest_pc": 6,
+     "sotto5_pc": 27,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 66,
+     "nodi": 4.5,
+     "nordest_pc": 77,
+     "nordovest_pc": 5,
+     "sotto5_pc": 58,
+     "punti": 124
+    }
+   },
+   "15": {
+    "Phoenician 3 km": {
+     "da_gradi": 335,
+     "nodi": 7.1,
+     "nordest_pc": 3,
+     "nordovest_pc": 97,
+     "sotto5_pc": 15,
+     "punti": 124
+    },
+    "ECMWF 0,25": {
+     "da_gradi": 323,
+     "nodi": 5.9,
+     "nordest_pc": 0,
+     "nordovest_pc": 90,
+     "sotto5_pc": 28,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 6,
+     "nodi": 3.1,
+     "nordest_pc": 56,
+     "nordovest_pc": 44,
+     "sotto5_pc": 99,
+     "punti": 124
+    }
+   },
+   "16": {
+    "Phoenician 3 km": {
+     "da_gradi": 332,
+     "nodi": 7.7,
+     "nordest_pc": 2,
+     "nordovest_pc": 98,
+     "sotto5_pc": 8,
+     "punti": 124
+    },
+    "ECMWF 0,25": {
+     "da_gradi": 320,
+     "nodi": 6.2,
+     "nordest_pc": 2,
+     "nordovest_pc": 84,
+     "sotto5_pc": 16,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 5,
+     "nodi": 3.2,
+     "nordest_pc": 53,
+     "nordovest_pc": 47,
+     "sotto5_pc": 98,
+     "punti": 124
+    }
+   },
+   "17": {
+    "Phoenician 3 km": {
+     "da_gradi": 331,
+     "nodi": 8.3,
+     "nordest_pc": 4,
+     "nordovest_pc": 95,
+     "sotto5_pc": 6,
+     "punti": 124
+    },
+    "ECMWF 0,25": {
+     "da_gradi": 320,
+     "nodi": 6.6,
+     "nordest_pc": 2,
+     "nordovest_pc": 89,
+     "sotto5_pc": 10,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 6,
+     "nodi": 2.9,
+     "nordest_pc": 67,
+     "nordovest_pc": 33,
+     "sotto5_pc": 98,
+     "punti": 124
+    }
+   },
+   "18": {
+    "Phoenician 3 km": {
+     "da_gradi": 331,
+     "nodi": 8.6,
+     "nordest_pc": 4,
+     "nordovest_pc": 94,
+     "sotto5_pc": 2,
+     "punti": 124
+    },
+    "ECMWF 0,25": {
+     "da_gradi": 319,
+     "nodi": 7.0,
+     "nordest_pc": 9,
+     "nordovest_pc": 82,
+     "sotto5_pc": 1,
+     "punti": 124
+    },
+    "ICON globale": {
+     "da_gradi": 2,
+     "nodi": 2.5,
+     "nordest_pc": 56,
+     "nordovest_pc": 38,
+     "sotto5_pc": 98,
+     "punti": 124
+    }
+   }
+  }
+ }
+}
