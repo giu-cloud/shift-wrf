@@ -83,9 +83,14 @@ def main():
         if not campi:
             continue
         nome = rad["ora"].strftime("%Y%m%d_%H%M")
-        titolo = f"{rad['ora']:%d/%m/%Y %H:%M} UTC · Phoenician dalla corsa ECMWF {corsa:%d/%m %H} UTC"
+        mu, mv = rad["mu"], rad["mv"]
+        fondo = float(np.hypot(np.nanmean(mu), np.nanmean(mv))) * NODI
+        verso = float(np.degrees(np.arctan2(-np.nanmean(mu), -np.nanmean(mv))) % 360)
+        titolo = (f"{rad['ora']:%d/%m/%Y %H:%M} UTC · vento di fondo (ECMWF) {fondo:.0f} nodi da {verso:.0f}° · "
+                  f"Phoenician dalla corsa ECMWF {corsa:%d/%m %H} UTC")
         scheda(rad, campi, titolo, os.path.join(uscita, nome + ".png"))
         schede.append({"scena": nome, "file": nome + ".png", "ora_radar": rad["ora"].strftime("%Y-%m-%d %H:%M"),
+                       "vento_di_fondo_nodi": round(fondo), "da_gradi": round(verso),
                        "versioni": list(campi)})
         print("scheda", nome, flush=True)
     json.dump({"prefisso": prefisso, "versioni": versioni, "schede": schede},
