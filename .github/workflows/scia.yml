@@ -46,8 +46,8 @@ jobs:
           done
       - name: Rapporto di scia
         run: |
-          python strumenti/scia_rapporto.py k12.json radar_costa grib b1_12 /tmp/scia/k12 --ecmwf
-          python strumenti/scia_rapporto.py veri.json radar_nostro grib veri /tmp/scia/veri_cinque --ecmwf
+          python strumenti/scia_rapporto.py k12.json radar_costa grib b1_12 /tmp/scia/k12 --ecmwf --bordo 10
+          python strumenti/scia_rapporto.py veri.json radar_nostro grib veri /tmp/scia/veri_cinque --ecmwf --bordo 10
           cat /tmp/scia/k12/scia.md /tmp/scia/veri_cinque/scia.md >> "$GITHUB_STEP_SUMMARY"
       - name: Nel ramo sonde
         run: |

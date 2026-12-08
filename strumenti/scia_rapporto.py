@@ -53,13 +53,19 @@ def rapporto(f, b):
     return {"rapporto": float(np.mean(x[0]) / fianchi), "fondo_scia": float(np.percentile(x[0], 10) / fianchi)}
 
 
-def isole_finte(lat, lon, rad, quante=5):
+def isole_finte(lat, lon, rad, quante=5, bordo_km=0.0):
     d_terra, _, terra, _ = cr.distanze(lat, lon)
+    from scipy import ndimage
+    dy, dx = abs(lat[1] - lat[0]) * 111.2, abs(lon[1] - lon[0]) * 111.2 * np.cos(np.radians(lat.mean()))
+    # F66.7: distanza dal bordo del radar (celle di mare senza dato, e il bordo del riquadro)
+    buco = ~np.isfinite(rad["ws"]) & (d_terra >= 1.5)
+    buco[0, :] = buco[-1, :] = buco[:, 0] = buco[:, -1] = True
+    d_bordo = ndimage.distance_transform_edt(~buco, sampling=(dy, dx))
     LA, LO = np.meshgrid(lat, lon, indexing="ij")
     cy, cx = 111.2, 111.2 * np.cos(np.radians(lat.mean()))
     mare = d_terra >= 1.5
     out, scelti = {}, []
-    cand = [(j, i) for j in range(0, len(lat), 4) for i in range(0, len(lon), 4) if d_terra[j, i] >= 15]
+    cand = [(j, i) for j in range(0, len(lat), 4) for i in range(0, len(lon), 4) if d_terra[j, i] >= 15 and d_bordo[j, i] >= bordo_km]
     cand.sort(key=lambda p: -d_terra[p])
     for j, i in cand:
         la0, lo0 = lat[j], lon[i]
@@ -81,10 +87,44 @@ def isole_finte(lat, lon, rad, quante=5):
     return out
 
 
+def stretto(f, rad, lat, lon, nome_isola):
+    """F66.9: riquadro sottovento largo quanto l'isola, girato entro ±30° verso il minimo del radar; fianchi uguali."""
+    return None
+
+
+def riquadri_stretti(lat, lon, rad):
+    d_terra, _, terra, _ = cr.distanze(lat, lon)
+    isole = cr.isole_pixel(lat, lon, terra)
+    LA, LO = np.meshgrid(lat, lon, indexing="ij")
+    cy, cx = 111.2, 111.2 * np.cos(np.radians(lat.mean()))
+    mare = d_terra >= 1.5
+    out = {}
+    for nome, m in isole.items():
+        x, y, s0, nn0, ex, ey = eo.asse(LA, LO, LA[m].mean(), LO[m].mean(), rad["mu"], rad["mv"], cx, cy)
+        a0 = np.arctan2(ey, ex)
+        migliore = None
+        for dg in range(-30, 31, 5):
+            a = a0 + np.radians(dg)
+            ux, uy = np.cos(a), np.sin(a)
+            s, nn = x * ux + y * uy, -x * uy + y * ux
+            smax, nmin, nmax = s[m].max(), nn[m].min(), nn[m].max()
+            w = nmax - nmin
+            lungo = (s >= smax + 2) & (s <= smax + 15)
+            b = {"scia": lungo & (nn >= nmin) & (nn <= nmax) & mare, "sx": lungo & (nn > nmax) & (nn <= nmax + w) & mare,
+                 "dx": lungo & (nn < nmin) & (nn >= nmin - w) & mare}
+            r = rapporto(rad["ws"], b)
+            if r and (migliore is None or r["rapporto"] < migliore[0]):
+                migliore = (r["rapporto"], dg, b)
+        if migliore:
+            out[nome] = migliore
+    return out
+
+
 def main():
     a = sys.argv
     elenco, radar_dir, grib_dir, p1, uscita = a[1:6]
     con_ecmwf = "--ecmwf" in a
+    bordo = float(a[a.index("--bordo") + 1]) if "--bordo" in a else 0.0
     pk = a[a.index("--prefissok") + 1] if "--prefissok" in a else "k12"
     os.makedirs(uscita, exist_ok=True)
     scene = []
@@ -120,8 +160,11 @@ def main():
                 campi["ECMWF della corsa"] = cr.forza_al_tempo(cr.ecmwf_istanti(corsa, [p0, p0 + 3], ris), t, lat, lon)
             except Exception as e:  # noqa: BLE001
                 print(f"ECMWF {nc}: {e}")
-        finte = isole_finte(lat, lon, rad)
-        sc_out = {"scena": t.strftime("%Y-%m-%d %H:%M"), "fondo": fondo, "rapporti": {}, "finte": {}, "box": box, "campi": campi}
+        finte = isole_finte(lat, lon, rad, bordo_km=bordo)
+        sc_out = {"scena": t.strftime("%Y-%m-%d %H:%M"), "fondo": fondo, "rapporti": {}, "finte": {}, "box": box, "campi": campi,
+                  "stretti": {}}
+        for nome, (rmin, dg, b) in riquadri_stretti(lat, lon, rad).items():
+            sc_out["stretti"][nome] = {"gradi": dg, **{k: rapporto(f, b) for k, f in campi.items()}}
         for nome, (tipo, b) in box.items():
             if tipo != "ombra":
                 continue
@@ -162,6 +205,19 @@ def main():
     for s in valide:
         s["eventi"] = {k: eo.eventi(f, s["box"]) for k, f in s["campi"].items()}
     righe_eventi = eo.conto(valide, [k for k in nomi])
+    # F66.8: la riga sulle stesse coppie per tutti (quelle dove c'è ICON-2I)
+    stesse = {}
+    for k in nomi:
+        d = [abs(r[k]["rapporto"] - r["radar"]["rapporto"]) for s in valide for r in s["rapporti"].values()
+             if r.get("radar") and r.get(k) and r.get("ICON-2I")]
+        stesse[k] = (float(np.mean(d)) if d else float("nan"), len(d))
+    # F66.9: il riquadro stretto verso il minimo del radar
+    st = {}
+    for k in ["radar"] + nomi:
+        d = [abs(r[k]["rapporto"] - (1.0 if k == "radar" else r["radar"]["rapporto"])) for s in valide
+             for r in s["stretti"].values() if r.get("radar") and r.get(k)]
+        st[k] = (float(np.mean(d)) if d else float("nan"), len(d))
+    larga = [abs(r["radar"]["rapporto"] - 1) for s in valide for r in s["rapporti"].values() if r.get("radar")]
     # 5. Kothon contro il chilometro
     kp = kv = 0
     for s in valide:
@@ -191,6 +247,15 @@ def main():
            "| campo | errore | coppie |", "|---|---|---|"]
     md += [f"| {k} | {e:.3f} | {n} |" for k, (e, n) in errori.items()]
     md += ["", f"Due campi che differiscono meno del rumore ({rumore:.3f}) sono pari.", "",
+           "**Sulle stesse coppie per tutti** (quelle dove c'è ICON-2I, F66.8):", "", "| campo | errore | coppie |", "|---|---|---|"]
+    md += [f"| {k} | {e:.3f} | {n} |" for k, (e, n) in stesse.items()]
+    md += ["", "**Il riquadro stretto verso il minimo del radar** (F66.9): largo quanto l'isola, girato entro ±30° dove il radar "
+           "ha il vento più basso; fianchi uguali.", "",
+           f"- Il radar si scosta da 1: riquadro di sempre {np.mean(larga) if larga else float('nan'):.3f} ({len(larga)} coppie); "
+           f"riquadro stretto {st['radar'][0]:.3f} ({st['radar'][1]} coppie).", "",
+           "| campo | errore contro il radar, riquadro stretto | coppie |", "|---|---|---|"]
+    md += [f"| {k} | {e:.3f} | {n} |" for k, (e, n) in st.items() if k != "radar"]
+    md += ["",
            "## Eventi con le soglie scelte (seconda riga)", "",
            "| campo | riquadri guardati | eventi radar | presi | mancati | inventati | disegnati | presi / radar | inventati / disegnati | lunghezze |",
            "|---|---|---|---|---|---|---|---|---|---|"] + righe_eventi
