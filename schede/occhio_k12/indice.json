@@ -1,0 +1,100 @@
+{
+ "serie": "k12",
+ "schede": [
+  {
+   "scena": "20260120_1656",
+   "file": "20260120_1656.png",
+   "ora_radar": "2026-01-20 16:56",
+   "vento_di_fondo_nodi": 38,
+   "da_gradi": 79,
+   "copertura": 0.81,
+   "lettere": {
+    "A": "Kothon 333 m",
+    "B": "ECMWF della corsa (0,25°)",
+    "C": "Phoenician 1 km"
+   }
+  },
+  {
+   "scena": "20251121_0505",
+   "file": "20251121_0505.png",
+   "ora_radar": "2025-11-21 05:05",
+   "vento_di_fondo_nodi": 16,
+   "da_gradi": 238,
+   "copertura": 0.8,
+   "lettere": {
+    "A": "Kothon 333 m",
+    "B": "Phoenician 1 km",
+    "C": "ECMWF della corsa (0,25°)"
+   }
+  },
+  {
+   "scena": "20250407_0505",
+   "file": "20250407_0505.png",
+   "ora_radar": "2025-04-07 05:05",
+   "vento_di_fondo_nodi": 13,
+   "da_gradi": 31,
+   "copertura": 0.83,
+   "lettere": {
+    "A": "Kothon 333 m",
+    "B": "Phoenician 1 km",
+    "C": "ECMWF della corsa (0,25°)"
+   }
+  },
+  {
+   "scena": "20250326_0505",
+   "file": "20250326_0505.png",
+   "ora_radar": "2025-03-26 05:05",
+   "vento_di_fondo_nodi": 10,
+   "da_gradi": 343,
+   "copertura": 0.83,
+   "lettere": {
+    "A": "Kothon 333 m",
+    "B": "Phoenician 1 km",
+    "C": "ECMWF della corsa (0,25°)"
+   }
+  },
+  {
+   "scena": "20260219_0503",
+   "file": "20260219_0503.png",
+   "ora_radar": "2026-02-19 05:03",
+   "vento_di_fondo_nodi": 9,
+   "da_gradi": 140,
+   "copertura": 0.81,
+   "lettere": {
+    "A": "Phoenician 1 km",
+    "B": "Kothon 333 m",
+    "C": "ECMWF della corsa (0,25°)"
+   }
+  }
+ ],
+ "non_giudicabili": [
+  {
+   "scena": "2025-05-12 17:05",
+   "motivo": "radar parziale (0% del mare)"
+  },
+  {
+   "scena": "2025-08-04 17:05",
+   "motivo": "radar parziale (0% del mare)"
+  },
+  {
+   "scena": "2025-10-03 17:05",
+   "motivo": "radar parziale (0% del mare)"
+  },
+  {
+   "scena": "2025-12-20 17:03",
+   "motivo": "radar parziale (0% del mare)"
+  },
+  {
+   "scena": "2026-02-24 17:05",
+   "motivo": "radar parziale (0% del mare), poco vento (6 nodi di fondo)"
+  },
+  {
+   "scena": "2026-05-07 17:05",
+   "motivo": "radar parziale (0% del mare)"
+  },
+  {
+   "scena": "2026-05-13 17:03",
+   "motivo": "radar parziale (0% del mare)"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "serie": "veri_cinque",
+ "schede": [
+  {
+   "scena": "20261129_0503",
+   "file": "20261129_0503.png",
+   "ora_radar": "2026-11-29 05:03",
+   "vento_di_fondo_nodi": 16,
+   "da_gradi": 356,
+   "copertura": 0.95,
+   "lettere": {
+    "A": "Phoenician 3 km",
+    "B": "ECMWF della corsa (0,1°)",
+    "C": "Phoenician 1 km"
+   }
+  },
+  {
+   "scena": "20261105_0503",
+   "file": "20261105_0503.png",
+   "ora_radar": "2026-11-05 05:03",
+   "vento_di_fondo_nodi": 11,
+   "da_gradi": 100,
+   "copertura": 0.95,
+   "lettere": {
+    "A": "ECMWF della corsa (0,1°)",
+    "B": "Phoenician 3 km",
+    "C": "Phoenician 1 km"
+   }
+  },
+  {
+   "scena": "20261205_1655",
+   "file": "20261205_1655.png",
+   "ora_radar": "2026-12-05 16:55",
+   "vento_di_fondo_nodi": 10,
+   "da_gradi": 325,
+   "copertura": 0.95,
+   "lettere": {
+    "A": "Phoenician 1 km",
+    "B": "Phoenician 3 km",
+    "C": "ECMWF della corsa (0,1°)"
+   }
+  }
+ ],
+ "non_giudicabili": [
+  {
+   "scena": "2026-11-04 17:04",
+   "motivo": "radar parziale (38% del mare)"
+  },
+  {
+   "scena": "2026-11-28 17:04",
+   "motivo": "radar parziale (38% del mare)"
+  }
+ ]
+}
