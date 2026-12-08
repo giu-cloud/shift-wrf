@@ -194,6 +194,7 @@ def main():
             campi["ECMWF del prodotto"] = np.hypot(rad["mu"], rad["mv"])
             if not giudice:
                 for nome, file in (("Phoenician 1 km", f"phoenician_{p1}_{nc}_normale_1km.grb2"),
+                                   ("Phoenician 3 km", f"phoenician_{p1}_{nc}_normale_3km.grb2"),
                                    ("Kothon 333 m", f"phoenician_{pk}_{nc}_333m_333m.grb2")):
                     p = os.path.join(grib_dir, file)
                     if os.path.exists(p):

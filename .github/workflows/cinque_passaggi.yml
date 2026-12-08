@@ -1,0 +1,58 @@
+name: Cinque passaggi veri
+
+# F59.7 (8/12/2026): i 5 passaggi radar dal 21/10 con il modello vero (versione 0: ECMWF 0,1°, 3 km + 1 km, pezzi come
+# la previsione quotidiana), letti con il conto degli eventi corretto (strumenti/eventi_ombre.py) e con le misure A-E
+# (strumenti/confronto_radar.py). Risultati nel ramo sonde: cinque_passaggi/.
+
+run-name: "Cinque passaggi veri · conto corretto"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lettura:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q eccodes numpy scipy global-land-mask matplotlib
+      - name: Dati
+        run: |
+          mkdir -p radar grib g
+          gh release download radar-eolie -p "radar_eolie_2026-1[12]_*.npz" -D radar
+          gh release download prove-grib -p "phoenician_eolie_2026110[4]_00_h*_inv-no_2dom_*km.grb2" -p "phoenician_eolie_20261128_00_h*_inv-no_2dom_*km.grb2" -p "phoenician_eolie_20261205_00_h9_inv-no_2dom_*km.grb2" -D g
+          for c in 20261104_00 20261128_00 20261205_00; do
+            for d in 1km 3km; do cat g/phoenician_eolie_${c}_h*_inv-no_2dom_${d}.grb2 > grib/phoenician_veri_${c}_normale_${d}.grb2; done
+          done
+          ls -la grib
+          cat > elenco.json <<'J'
+          [{"ora": "2026-11-04 17:04", "corsa": "2026-11-04 00z"}, {"ora": "2026-11-05 05:03", "corsa": "2026-11-04 00z"},
+           {"ora": "2026-11-28 17:04", "corsa": "2026-11-28 00z"}, {"ora": "2026-11-29 05:03", "corsa": "2026-11-28 00z"},
+           {"ora": "2026-12-05 16:55", "corsa": "2026-12-05 00z"}]
+          J
+      - name: Prova del giudice e conto degli eventi
+        run: |
+          python strumenti/eventi_ombre.py elenco.json radar grib /tmp/out/giudice --ecmwf --giudice --prefisso1km veri
+          python strumenti/eventi_ombre.py elenco.json radar grib /tmp/out/eventi --ecmwf --prefisso1km veri
+          cat /tmp/out/giudice/eventi.md /tmp/out/eventi/eventi.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Misure A-E e schede
+        run: |
+          python strumenti/confronto_radar.py scene elenco.json radar grib veri normale /tmp/out/confronto --ecmwf || true
+          python strumenti/schede_confronto.py elenco.json radar grib veri normale /tmp/out/schede || true
+      - name: Nel ramo sonde
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q --depth 1 origin sonde && git checkout -q -B sonde FETCH_HEAD
+          rm -rf cinque_passaggi && mkdir -p cinque_passaggi schede/veri_cinque && cp -r /tmp/out/giudice /tmp/out/eventi cinque_passaggi/
+          [ -d /tmp/out/confronto ] && cp -r /tmp/out/confronto cinque_passaggi/ || true
+          [ -d /tmp/out/schede ] && cp -f /tmp/out/schede/* schede/veri_cinque/ || true
+          git add cinque_passaggi schede && git commit -q -m "Cinque passaggi veri (F59.7)" || exit 0
+          for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep 10; git pull -q --rebase origin sonde; done
