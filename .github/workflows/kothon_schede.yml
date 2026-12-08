@@ -1,0 +1,48 @@
+name: Schede di Kothon
+
+# F58 (8/12/2026): sulle 12 scene di k12, il conto delle ombre e delle accelerazioni (strumenti/eventi_ombre.py) e le
+# schede per Giano (strumenti/kothon_schede.py): radar, ECMWF della corsa, Phoenician 1 km, Kothon 333 m.
+# Risultati nel ramo sonde: eventi/k12/ e schede/k12_dodici/.
+
+run-name: "Schede di Kothon · k12"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  schede:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q eccodes numpy scipy global-land-mask matplotlib
+      - name: Dati
+        run: |
+          git fetch -q --depth 1 origin sonde
+          git show "FETCH_HEAD:scene/liste_sviluppo_20261206.json" | python -c "import json,sys; json.dump(json.load(sys.stdin)['dodici'], open('elenco.json','w'))"
+          mkdir -p radar grib
+          for t in s1a-sar-asc s1a-sar-desc s1c-sar-asc s1c-sar-desc; do
+            curl -sSLf -o "radar/costa_eolie_nrt_l3-$t.npz" "https://github.com/giu-cloud/shift-grib/releases/download/costa-sar/costa_eolie_nrt_l3-$t.npz"
+          done
+          gh release download passo-a -p "phoenician_k12_*_333m_333m.grb2" -p "phoenician_b1_12_*_normale_1km.grb2" -D grib
+          ls grib | wc -l
+      - name: Conto degli eventi
+        run: python strumenti/eventi_ombre.py elenco.json radar grib /tmp/eventi --ecmwf && cat /tmp/eventi/eventi.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Schede
+        run: python strumenti/kothon_schede.py elenco.json radar grib /tmp/schede --ecmwf
+      - name: Nel ramo sonde
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -B sonde FETCH_HEAD
+          mkdir -p eventi/k12 schede/k12_dodici
+          cp -f /tmp/eventi/* eventi/k12/ && cp -f /tmp/schede/* schede/k12_dodici/
+          git add eventi schede && git commit -q -m "Schede di Kothon e conto degli eventi (F58)" || exit 0
+          for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep 10; git pull -q --rebase origin sonde; done

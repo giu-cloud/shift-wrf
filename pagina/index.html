@@ -316,7 +316,7 @@ async function radar(){
   }catch(e){ $("radar").textContent="Radar: copia non ancora creata."; }
 }
 // --- Confronti: schede nel ramo sonde, segni di Giano in questo browser, mandati come issue di GitHub
-const GREZZO="https://raw.githubusercontent.com/"+REPO+"/sonde/schede/", SERIE=["b1_12_dodici","b1_28_quaranta"];
+const GREZZO="https://raw.githubusercontent.com/"+REPO+"/sonde/schede/", SERIE=["k12_dodici","b1_12_dodici","b1_28_quaranta"];
 const segni=()=>{try{return JSON.parse(localStorage.getItem("phx_segni")||"{}")}catch(e){return {}}};
 const salvaSegni=x=>{try{localStorage.setItem("phx_segni",JSON.stringify(x))}catch(e){}; $("contasegni").textContent=`${Object.keys(x).length} segni in questo browser`};
 async function schede(){
@@ -326,7 +326,7 @@ async function schede(){
     if(!ind||!ind.schede.length) continue;
     for(const sc of ind.schede){
       const k=serie+"/"+sc.scena, scelte=[...sc.versioni.map(v=>v.replace("Phoenician ","")),"pari","non so"];
-      blocchi.push(`<div class="run"><b>${esc(sc.ora_radar)} UTC</b>${sc.vento_di_fondo_nodi!=null?` · vento di fondo ${sc.vento_di_fondo_nodi} nodi da ${sc.da_gradi}°`:""} · ${esc(serie)}<br>
+      blocchi.push(`<div class="run"><b>${esc(sc.ora_radar)} UTC</b>${sc.vento_di_fondo_nodi!=null?` · vento di fondo ${sc.vento_di_fondo_nodi} nodi da ${sc.da_gradi}°`:""}${sc.kothon_acceso_ore!=null?` · Kothon acceso da ${sc.kothon_acceso_ore} ore`:""} · ${esc(serie)}<br>
         <a href="${GREZZO+serie+"/"+esc(sc.file)}"><img src="${GREZZO+serie+"/"+esc(sc.file)}" alt="Radar e Phoenician, ${esc(sc.ora_radar)}" style="width:100%;height:auto;border-radius:8px;margin:6px 0" loading="lazy"></a>
         <div>Somiglia di più al radar: ${scelte.map(c=>`<button class="segno" data-k="${esc(k)}" data-v="${esc(c)}">${esc(c)}</button>`).join(" ")}</div>
         <input type="text" class="nota" data-k="${esc(k)}" placeholder="nota (facoltativa)" style="width:100%;margin-top:6px;min-height:44px;font:16px 'Red Hat Text';padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></div>`);
