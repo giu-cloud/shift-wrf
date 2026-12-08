@@ -15,6 +15,7 @@ Regole di F65:
 """
 import datetime as dt
 import hashlib
+import itertools
 import json
 import os
 import random
@@ -89,6 +90,7 @@ def main():
     os.makedirs(uscita, exist_ok=True)
     from global_land_mask import globe
     schede, scartate = [], []
+    n_scheda = 0
     for sc in json.load(open(elenco)):
         quando = dt.datetime.strptime(sc["ora"], "%Y-%m-%d %H:%M")
         c = sc["corsa"].split()
@@ -144,8 +146,13 @@ def main():
             scartate.append({"scena": t.strftime("%Y-%m-%d %H:%M"), "motivo": ", ".join(motivo)})
             print("non giudicabile", nome, motivo, flush=True)
             continue
-        nomi = list(campi)
-        random.Random(int(hashlib.sha256(f"{serie}/{nome}".encode()).hexdigest(), 16)).shuffle(nomi)
+        # ordine delle lettere: a caso ma bilanciato (ogni modello passa per tutte le lettere lungo la serie), così
+        # nessuna lettera diventa "il solito modello"
+        nomi = sorted(campi)
+        perm = list(itertools.permutations(range(len(nomi))))
+        inizio = int(hashlib.sha256(serie.encode()).hexdigest(), 16) % len(perm)
+        nomi = [nomi[i] for i in perm[(inizio + 5 * n_scheda) % len(perm)]]
+        n_scheda += 1
         lettere = {chr(65 + i): nm for i, nm in enumerate(nomi)}
         modelli = []
         for L, nm in lettere.items():
