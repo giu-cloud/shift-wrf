@@ -9,9 +9,9 @@
    "da_gradi": 79,
    "copertura": 0.81,
    "lettere": {
-    "A": "Kothon 333 m",
-    "B": "ECMWF della corsa (0,25°)",
-    "C": "Phoenician 1 km"
+    "A": "ECMWF della corsa (0,25°)",
+    "B": "Phoenician 1 km",
+    "C": "Kothon 333 m"
    }
   },
   {
@@ -23,8 +23,8 @@
    "copertura": 0.8,
    "lettere": {
     "A": "Kothon 333 m",
-    "B": "Phoenician 1 km",
-    "C": "ECMWF della corsa (0,25°)"
+    "B": "ECMWF della corsa (0,25°)",
+    "C": "Phoenician 1 km"
    }
   },
   {
@@ -48,9 +48,9 @@
    "da_gradi": 343,
    "copertura": 0.83,
    "lettere": {
-    "A": "Kothon 333 m",
-    "B": "Phoenician 1 km",
-    "C": "ECMWF della corsa (0,25°)"
+    "A": "Phoenician 1 km",
+    "B": "ECMWF della corsa (0,25°)",
+    "C": "Kothon 333 m"
    }
   },
   {
@@ -61,9 +61,9 @@
    "da_gradi": 140,
    "copertura": 0.81,
    "lettere": {
-    "A": "Phoenician 1 km",
+    "A": "ECMWF della corsa (0,25°)",
     "B": "Kothon 333 m",
-    "C": "ECMWF della corsa (0,25°)"
+    "C": "Phoenician 1 km"
    }
   }
  ],

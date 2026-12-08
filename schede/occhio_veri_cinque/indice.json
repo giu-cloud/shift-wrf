@@ -10,9 +10,9 @@
    "copertura": 0.95,
    "lettere": {
     "A": "ECMWF della corsa (0,1°)",
-    "B": "Phoenician 3 km",
-    "C": "ICON-2I",
-    "D": "Phoenician 1 km"
+    "B": "ICON-2I",
+    "C": "Phoenician 1 km",
+    "D": "Phoenician 3 km"
    }
   },
   {
@@ -36,10 +36,10 @@
    "da_gradi": 325,
    "copertura": 0.95,
    "lettere": {
-    "A": "Phoenician 1 km",
-    "B": "ICON-2I",
-    "C": "Phoenician 3 km",
-    "D": "ECMWF della corsa (0,1°)"
+    "A": "ECMWF della corsa (0,1°)",
+    "B": "Phoenician 3 km",
+    "C": "Phoenician 1 km",
+    "D": "ICON-2I"
    }
   }
  ],
