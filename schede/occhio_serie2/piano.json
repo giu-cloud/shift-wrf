@@ -1,0 +1,360 @@
+{
+ "conto": {
+  "schede": 16,
+  "con_lontano": 15,
+  "con_vicino": 8,
+  "con_almeno_uno": 15,
+  "candidati": {
+   "Phoenician 1 km": 507,
+   "Kothon 333 m": 156
+  }
+ },
+ "righe": [
+  {
+   "serie": "k12",
+   "scena": "20260120_1656",
+   "fine": "Kothon 333 m",
+   "fondo_radar_nodi": 38,
+   "da_radar": 79,
+   "n_lontano": 0,
+   "giorni_lontano": 0,
+   "lontano": null,
+   "n_vicino": 0,
+   "giorni_vicino": 0,
+   "vicino": null
+  },
+  {
+   "serie": "k12",
+   "scena": "20260513_1703",
+   "fine": "Phoenician 1 km",
+   "fondo_radar_nodi": 21,
+   "da_radar": 285,
+   "n_lontano": 36,
+   "giorni_lontano": 4,
+   "lontano": {
+    "file": "phoenician_b1_12_20260507_00_normale_1km.grb2",
+    "t": "2026-05-07 15:00",
+    "nodi": 18.3,
+    "da": 101,
+    "scarto_gradi": 176
+   },
+   "n_vicino": 5,
+   "giorni_vicino": 1,
+   "vicino": {
+    "file": "phoenician_quotidiana_20261207_00_1km.grb2",
+    "t": "2026-12-10 05:00",
+    "nodi": 18.4,
+    "da": 281,
+    "scarto_gradi": 4
+   }
+  },
+  {
+   "serie": "k12",
+   "scena": "20251220_1703",
+   "fine": "Phoenician 1 km",
+   "fondo_radar_nodi": 17,
+   "da_radar": 92,
+   "n_lontano": 124,
+   "giorni_lontano": 9,
+   "lontano": {
+    "file": "phoenician_veri_20261128_00_normale_1km.grb2",
+    "t": "2026-11-28 20:00",
+    "nodi": 16.1,
+    "da": 353,
+    "scarto_gradi": 99
+   },
+   "n_vicino": 25,
+   "giorni_vicino": 1,
+   "vicino": {
+    "file": "phoenician_b1_12_20260507_00_normale_1km.grb2",
+    "t": "2026-05-07 17:15",
+    "nodi": 16.1,
+    "da": 105,
+    "scarto_gradi": 13
+   }
+  },
+  {
+   "serie": "k12",
+   "scena": "20251121_0505",
+   "fine": "Kothon 333 m",
+   "fondo_radar_nodi": 16,
+   "da_radar": 238,
+   "n_lontano": 48,
+   "giorni_lontano": 5,
+   "lontano": {
+    "file": "phoenician_k12_20250406_12_333m_333m.grb2",
+    "t": "2025-04-07 03:30",
+    "nodi": 12.9,
+    "da": 34,
+    "scarto_gradi": 156
+   },
+   "n_vicino": 0,
+   "giorni_vicino": 0,
+   "vicino": null
+  },
+  {
+   "serie": "k12",
+   "scena": "20250407_0505",
+   "fine": "Kothon 333 m",
+   "fondo_radar_nodi": 13,
+   "da_radar": 31,
+   "n_lontano": 28,
+   "giorni_lontano": 5,
+   "lontano": {
+    "file": "phoenician_k12_20251120_12_333m_333m.grb2",
+    "t": "2025-11-21 06:00",
+    "nodi": 12.0,
+    "da": 227,
+    "scarto_gradi": 164
+   },
+   "n_vicino": 0,
+   "giorni_vicino": 0,
+   "vicino": null
+  },
+  {
+   "serie": "k12",
+   "scena": "20250804_1705",
+   "fine": "Phoenician 1 km",
+   "fondo_radar_nodi": 13,
+   "da_radar": 302,
+   "n_lontano": 88,
+   "giorni_lontano": 9,
+   "lontano": {
+    "file": "phoenician_b1_12_20251220_00_normale_1km.grb2",
+    "t": "2025-12-20 14:00",
+    "nodi": 14.4,
+    "da": 94,
+    "scarto_gradi": 152
+   },
+   "n_vicino": 8,
+   "giorni_vicino": 2,
+   "vicino": {
+    "file": "phoenician_veri_20261205_00_normale_1km.grb2",
+    "t": "2026-12-05 18:00",
+    "nodi": 10.4,
+    "da": 316,
+    "scarto_gradi": 14
+   }
+  },
+  {
+   "serie": "k12",
+   "scena": "20251003_1705",
+   "fine": "Phoenician 1 km",
+   "fondo_radar_nodi": 12,
+   "da_radar": 329,
+   "n_lontano": 111,
+   "giorni_lontano": 9,
+   "lontano": {
+    "file": "phoenician_quotidiana_20261207_00_1km.grb2",
+    "t": "2026-12-09 14:00",
+    "nodi": 12.9,
+    "da": 257,
+    "scarto_gradi": 72
+   },
+   "n_vicino": 14,
+   "giorni_vicino": 3,
+   "vicino": {
+    "file": "phoenician_veri_20261205_00_normale_1km.grb2",
+    "t": "2026-12-05 16:00",
+    "nodi": 10.8,
+    "da": 313,
+    "scarto_gradi": 16
+   }
+  },
+  {
+   "serie": "k12",
+   "scena": "20260507_1705",
+   "fine": "Phoenician 1 km",
+   "fondo_radar_nodi": 11,
+   "da_radar": 99,
+   "n_lontano": 144,
+   "giorni_lontano": 12,
+   "lontano": {
+    "file": "phoenician_quotidiana_20261208_00_1km.grb2",
+    "t": "2026-12-09 14:00",
+    "nodi": 11.2,
+    "da": 267,
+    "scarto_gradi": 168
+   },
+   "n_vicino": 9,
+   "giorni_vicino": 1,
+   "vicino": {
+    "file": "phoenician_veri_20261104_00_normale_1km.grb2",
+    "t": "2026-11-05 11:00",
+    "nodi": 9.8,
+    "da": 113,
+    "scarto_gradi": 14
+   }
+  },
+  {
+   "serie": "k12",
+   "scena": "20250326_0505",
+   "fine": "Kothon 333 m",
+   "fondo_radar_nodi": 10,
+   "da_radar": 343,
+   "n_lontano": 24,
+   "giorni_lontano": 3,
+   "lontano": {
+    "file": "phoenician_k12_20251120_12_333m_333m.grb2",
+    "t": "2025-11-21 04:15",
+    "nodi": 10.4,
+    "da": 201,
+    "scarto_gradi": 142
+   },
+   "n_vicino": 0,
+   "giorni_vicino": 0,
+   "vicino": null
+  },
+  {
+   "serie": "k12",
+   "scena": "20260219_0503",
+   "fine": "Kothon 333 m",
+   "fondo_radar_nodi": 9,
+   "da_radar": 140,
+   "n_lontano": 46,
+   "giorni_lontano": 4,
+   "lontano": {
+    "file": "phoenician_k12_20250325_12_333m_333m.grb2",
+    "t": "2025-03-26 04:45",
+    "nodi": 10.3,
+    "da": 339,
+    "scarto_gradi": 161
+   },
+   "n_vicino": 0,
+   "giorni_vicino": 0,
+   "vicino": null
+  },
+  {
+   "serie": "k12",
+   "scena": "20250512_1705",
+   "fine": "Phoenician 1 km",
+   "fondo_radar_nodi": 8,
+   "da_radar": 301,
+   "n_lontano": 68,
+   "giorni_lontano": 6,
+   "lontano": {
+    "file": "phoenician_quotidiana_20261207_00_1km.grb2",
+    "t": "2026-12-07 15:00",
+    "nodi": 7.5,
+    "da": 63,
+    "scarto_gradi": 122
+   },
+   "n_vicino": 47,
+   "giorni_vicino": 6,
+   "vicino": {
+    "file": "phoenician_veri_20261205_00_normale_1km.grb2",
+    "t": "2026-12-05 21:00",
+    "nodi": 9.1,
+    "da": 317,
+    "scarto_gradi": 16
+   }
+  },
+  {
+   "serie": "veri_cinque",
+   "scena": "20261129_0503",
+   "fine": "Phoenician 1 km",
+   "fondo_radar_nodi": 16,
+   "da_radar": 356,
+   "n_lontano": 111,
+   "giorni_lontano": 7,
+   "lontano": {
+    "file": "phoenician_quotidiana_20261208_00_1km.grb2",
+    "t": "2026-12-10 02:00",
+    "nodi": 16.5,
+    "da": 232,
+    "scarto_gradi": 124
+   },
+   "n_vicino": 9,
+   "giorni_vicino": 1,
+   "vicino": {
+    "file": "phoenician_b1_12_20251003_00_normale_1km.grb2",
+    "t": "2025-10-03 14:30",
+    "nodi": 18.7,
+    "da": 337,
+    "scarto_gradi": 19
+   }
+  },
+  {
+   "serie": "veri_cinque",
+   "scena": "20261128_1704",
+   "fine": "Phoenician 1 km",
+   "fondo_radar_nodi": 12,
+   "da_radar": 354,
+   "n_lontano": 89,
+   "giorni_lontano": 8,
+   "lontano": {
+    "file": "phoenician_b1_12_20251220_00_normale_1km.grb2",
+    "t": "2025-12-20 17:45",
+    "nodi": 14.2,
+    "da": 86,
+    "scarto_gradi": 92
+   },
+   "n_vicino": 0,
+   "giorni_vicino": 0,
+   "vicino": null
+  },
+  {
+   "serie": "veri_cinque",
+   "scena": "20261105_0503",
+   "fine": "Phoenician 1 km",
+   "fondo_radar_nodi": 11,
+   "da_radar": 100,
+   "n_lontano": 143,
+   "giorni_lontano": 12,
+   "lontano": {
+    "file": "phoenician_b1_12_20250406_12_normale_1km.grb2",
+    "t": "2025-04-07 01:45",
+    "nodi": 11.3,
+    "da": 34,
+    "scarto_gradi": 66
+   },
+   "n_vicino": 0,
+   "giorni_vicino": 0,
+   "vicino": null
+  },
+  {
+   "serie": "veri_cinque",
+   "scena": "20261104_1704",
+   "fine": "Phoenician 1 km",
+   "fondo_radar_nodi": 11,
+   "da_radar": 113,
+   "n_lontano": 146,
+   "giorni_lontano": 13,
+   "lontano": {
+    "file": "phoenician_quotidiana_20261208_00_1km.grb2",
+    "t": "2026-12-10 14:00",
+    "nodi": 11.6,
+    "da": 323,
+    "scarto_gradi": 150
+   },
+   "n_vicino": 0,
+   "giorni_vicino": 0,
+   "vicino": null
+  },
+  {
+   "serie": "veri_cinque",
+   "scena": "20261205_1655",
+   "fine": "Phoenician 1 km",
+   "fondo_radar_nodi": 10,
+   "da_radar": 325,
+   "n_lontano": 74,
+   "giorni_lontano": 9,
+   "lontano": {
+    "file": "phoenician_quotidiana_20261206_12_1km.grb2",
+    "t": "2026-12-07 16:00",
+    "nodi": 8.9,
+    "da": 66,
+    "scarto_gradi": 101
+   },
+   "n_vicino": 63,
+   "giorni_vicino": 5,
+   "vicino": {
+    "file": "phoenician_quotidiana_20261208_00_1km.grb2",
+    "t": "2026-12-10 17:00",
+    "nodi": 8.4,
+    "da": 315,
+    "scarto_gradi": 10
+   }
+  }
+ ]
+}

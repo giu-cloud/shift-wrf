@@ -1,0 +1,235 @@
+{
+ "serie": "serie2",
+ "coperte": true,
+ "schede": [
+  {
+   "scena": "20260120_1656",
+   "file": "20260120_1656.png",
+   "ora_radar": "2026-01-20 16:56",
+   "vento_di_fondo_nodi": 38,
+   "da_gradi": 79,
+   "copertura": 0.81,
+   "lettere": {
+    "A": "",
+    "B": "",
+    "C": ""
+   }
+  },
+  {
+   "scena": "20260513_1703",
+   "file": "20260513_1703.png",
+   "ora_radar": "2026-05-13 17:03",
+   "vento_di_fondo_nodi": 21,
+   "da_gradi": 285,
+   "copertura": 0.38,
+   "lettere": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": ""
+   }
+  },
+  {
+   "scena": "20251220_1703",
+   "file": "20251220_1703.png",
+   "ora_radar": "2025-12-20 17:03",
+   "vento_di_fondo_nodi": 17,
+   "da_gradi": 92,
+   "copertura": 0.38,
+   "lettere": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": ""
+   }
+  },
+  {
+   "scena": "20261129_0503",
+   "file": "20261129_0503.png",
+   "ora_radar": "2026-11-29 05:03",
+   "vento_di_fondo_nodi": 16,
+   "da_gradi": 356,
+   "copertura": 0.95,
+   "lettere": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": "",
+    "E": "",
+    "F": ""
+   }
+  },
+  {
+   "scena": "20251121_0505",
+   "file": "20251121_0505.png",
+   "ora_radar": "2025-11-21 05:05",
+   "vento_di_fondo_nodi": 16,
+   "da_gradi": 238,
+   "copertura": 0.8,
+   "lettere": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": ""
+   }
+  },
+  {
+   "scena": "20250407_0505",
+   "file": "20250407_0505.png",
+   "ora_radar": "2025-04-07 05:05",
+   "vento_di_fondo_nodi": 13,
+   "da_gradi": 31,
+   "copertura": 0.83,
+   "lettere": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": ""
+   }
+  },
+  {
+   "scena": "20250804_1705",
+   "file": "20250804_1705.png",
+   "ora_radar": "2025-08-04 17:05",
+   "vento_di_fondo_nodi": 13,
+   "da_gradi": 302,
+   "copertura": 0.38,
+   "lettere": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": ""
+   }
+  },
+  {
+   "scena": "20251003_1705",
+   "file": "20251003_1705.png",
+   "ora_radar": "2025-10-03 17:05",
+   "vento_di_fondo_nodi": 12,
+   "da_gradi": 329,
+   "copertura": 0.38,
+   "lettere": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": ""
+   }
+  },
+  {
+   "scena": "20261128_1704",
+   "file": "20261128_1704.png",
+   "ora_radar": "2026-11-28 17:04",
+   "vento_di_fondo_nodi": 12,
+   "da_gradi": 354,
+   "copertura": 0.38,
+   "lettere": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": "",
+    "E": ""
+   }
+  },
+  {
+   "scena": "20261105_0503",
+   "file": "20261105_0503.png",
+   "ora_radar": "2026-11-05 05:03",
+   "vento_di_fondo_nodi": 11,
+   "da_gradi": 100,
+   "copertura": 0.95,
+   "lettere": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": ""
+   }
+  },
+  {
+   "scena": "20260507_1705",
+   "file": "20260507_1705.png",
+   "ora_radar": "2026-05-07 17:05",
+   "vento_di_fondo_nodi": 11,
+   "da_gradi": 99,
+   "copertura": 0.38,
+   "lettere": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": ""
+   }
+  },
+  {
+   "scena": "20261104_1704",
+   "file": "20261104_1704.png",
+   "ora_radar": "2026-11-04 17:04",
+   "vento_di_fondo_nodi": 11,
+   "da_gradi": 113,
+   "copertura": 0.38,
+   "lettere": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": ""
+   }
+  },
+  {
+   "scena": "20261205_1655",
+   "file": "20261205_1655.png",
+   "ora_radar": "2026-12-05 16:55",
+   "vento_di_fondo_nodi": 10,
+   "da_gradi": 325,
+   "copertura": 0.95,
+   "lettere": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": "",
+    "E": "",
+    "F": ""
+   }
+  },
+  {
+   "scena": "20250326_0505",
+   "file": "20250326_0505.png",
+   "ora_radar": "2025-03-26 05:05",
+   "vento_di_fondo_nodi": 10,
+   "da_gradi": 343,
+   "copertura": 0.83,
+   "lettere": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": ""
+   }
+  },
+  {
+   "scena": "20260219_0503",
+   "file": "20260219_0503.png",
+   "ora_radar": "2026-02-19 05:03",
+   "vento_di_fondo_nodi": 9,
+   "da_gradi": 140,
+   "copertura": 0.81,
+   "lettere": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": ""
+   }
+  },
+  {
+   "scena": "20250512_1705",
+   "file": "20250512_1705.png",
+   "ora_radar": "2025-05-12 17:05",
+   "vento_di_fondo_nodi": 8,
+   "da_gradi": 301,
+   "copertura": 0.38,
+   "lettere": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": ""
+   }
+  }
+ ],
+ "non_giudicabili": []
+}
