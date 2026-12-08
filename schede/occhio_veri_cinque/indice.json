@@ -9,10 +9,24 @@
    "da_gradi": 356,
    "copertura": 0.95,
    "lettere": {
-    "A": "ICON-2I",
-    "B": "Phoenician 3 km",
-    "C": "ECMWF della corsa (0,1°)",
-    "D": "Phoenician 1 km"
+    "A": "ECMWF della corsa (0,1°)",
+    "B": "Phoenician 1 km",
+    "C": "ICON-2I",
+    "D": "Phoenician 3 km"
+   }
+  },
+  {
+   "scena": "20261128_1704",
+   "file": "20261128_1704.png",
+   "ora_radar": "2026-11-28 17:04",
+   "vento_di_fondo_nodi": 12,
+   "da_gradi": 354,
+   "copertura": 0.38,
+   "lettere": {
+    "A": "Phoenician 1 km",
+    "B": "ECMWF della corsa (0,1°)",
+    "C": "Phoenician 3 km",
+    "D": "ICON-2I"
    }
   },
   {
@@ -23,9 +37,22 @@
    "da_gradi": 100,
    "copertura": 0.95,
    "lettere": {
-    "A": "Phoenician 3 km",
+    "A": "Phoenician 1 km",
+    "B": "ECMWF della corsa (0,1°)",
+    "C": "Phoenician 3 km"
+   }
+  },
+  {
+   "scena": "20261104_1704",
+   "file": "20261104_1704.png",
+   "ora_radar": "2026-11-04 17:04",
+   "vento_di_fondo_nodi": 11,
+   "da_gradi": 113,
+   "copertura": 0.38,
+   "lettere": {
+    "A": "ECMWF della corsa (0,1°)",
     "B": "Phoenician 1 km",
-    "C": "ECMWF della corsa (0,1°)"
+    "C": "Phoenician 3 km"
    }
   },
   {
@@ -36,21 +63,12 @@
    "da_gradi": 325,
    "copertura": 0.95,
    "lettere": {
-    "A": "ICON-2I",
-    "B": "Phoenician 1 km",
-    "C": "ECMWF della corsa (0,1°)",
-    "D": "Phoenician 3 km"
+    "A": "ECMWF della corsa (0,1°)",
+    "B": "Phoenician 3 km",
+    "C": "ICON-2I",
+    "D": "Phoenician 1 km"
    }
   }
  ],
- "non_giudicabili": [
-  {
-   "scena": "2026-11-04 17:04",
-   "motivo": "radar parziale (38% del mare)"
-  },
-  {
-   "scena": "2026-11-28 17:04",
-   "motivo": "radar parziale (38% del mare)"
-  }
- ]
+ "non_giudicabili": []
 }
