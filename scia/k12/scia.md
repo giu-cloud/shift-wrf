@@ -1,8 +1,8 @@
 # Rapporto di scia, rumore del radar, soglie alla cieca (F64)
 
-Scene con fondo ≥ 4 m/s: 11 su 12. Isole finte valide: 46.
+Scene con fondo ≥ 4 m/s: 11 su 12. Isole finte valide: 29.
 
-**Rumore del radar** (deviazione standard del rapporto sulle isole finte): **0.145** (media 0.982)
+**Rumore del radar** (deviazione standard del rapporto sulle isole finte): **0.035** (media 0.990)
 
 ## Soglie alla cieca
 
@@ -10,9 +10,9 @@ Scene con fondo ≥ 4 m/s: 11 su 12. Isole finte valide: 46.
 |---|---|---|---|---|
 | 0.70 | 1.20 | 0 | 1 | sì |
 | 0.75 | 1.15 | 0 | 1 | sì |
-| 0.80 | 1.10 | 2 | 3 | no |
+| 0.80 | 1.10 | 2 | 2 | sì |
 
-**Scelte:** 0.75 e 1.15
+**Scelte:** 0.80 e 1.10
 
 ## Rapporto di scia: errore contro il radar (media dei valori assoluti, coppie isola-scena)
 
@@ -23,16 +23,36 @@ Scene con fondo ≥ 4 m/s: 11 su 12. Isole finte valide: 46.
 | Kothon 333 m | 0.067 | 1 |
 | Phoenician 1 km | 0.084 | 38 |
 
-Due campi che differiscono meno del rumore (0.145) sono pari.
+Due campi che differiscono meno del rumore (0.035) sono pari.
+
+**Sulle stesse coppie per tutti** (quelle dove c'è ICON-2I, F66.8):
+
+| campo | errore | coppie |
+|---|---|---|
+| ECMWF del prodotto | nan | 0 |
+| ECMWF della corsa | nan | 0 |
+| Kothon 333 m | nan | 0 |
+| Phoenician 1 km | nan | 0 |
+
+**Il riquadro stretto verso il minimo del radar** (F66.9): largo quanto l'isola, girato entro ±30° dove il radar ha il vento più basso; fianchi uguali.
+
+- Il radar si scosta da 1: riquadro di sempre 0.084 (38 coppie); riquadro stretto 0.102 (41 coppie).
+
+| campo | errore contro il radar, riquadro stretto | coppie |
+|---|---|---|
+| ECMWF del prodotto | 0.107 | 41 |
+| ECMWF della corsa | 0.097 | 41 |
+| Kothon 333 m | 0.067 | 2 |
+| Phoenician 1 km | 0.091 | 41 |
 
 ## Eventi con le soglie scelte (seconda riga)
 
 | campo | riquadri guardati | eventi radar | presi | mancati | inventati | disegnati | presi / radar | inventati / disegnati | lunghezze |
 |---|---|---|---|---|---|---|---|---|---|
-| ECMWF del prodotto | 60 | 10 | 0 | 10 | 0 | 0 | 0.00 | nan | +nan (0) |
-| ECMWF della corsa | 60 | 10 | 0 | 10 | 0 | 0 | 0.00 | nan | +nan (0) |
+| ECMWF del prodotto | 60 | 18 | 2 | 16 | 0 | 2 | 0.11 | 0.00 | +nan (0) |
+| ECMWF della corsa | 60 | 18 | 0 | 18 | 0 | 0 | 0.00 | nan | +nan (0) |
 | Kothon 333 m | 3 | 1 | 0 | 1 | 0 | 0 | 0.00 | nan | +nan (0) |
-| Phoenician 1 km | 60 | 10 | 5 | 5 | 3 | 8 | 0.50 | 0.38 | +nan (0) |
+| Phoenician 1 km | 60 | 18 | 6 | 12 | 4 | 10 | 0.33 | 0.40 | +nan (0) |
 
 ## Kothon contro il chilometro (sezione 4.3)
 

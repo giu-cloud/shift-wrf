@@ -2,7 +2,7 @@
 
 Scene con fondo ≥ 4 m/s: 5 su 5. Isole finte valide: 25.
 
-**Rumore del radar** (deviazione standard del rapporto sulle isole finte): **0.027** (media 0.996)
+**Rumore del radar** (deviazione standard del rapporto sulle isole finte): **0.029** (media 0.997)
 
 ## Soglie alla cieca
 
@@ -10,7 +10,7 @@ Scene con fondo ≥ 4 m/s: 5 su 5. Isole finte valide: 25.
 |---|---|---|---|---|
 | 0.70 | 1.20 | 0 | 0 | sì |
 | 0.75 | 1.15 | 0 | 0 | sì |
-| 0.80 | 1.10 | 2 | 2 | sì |
+| 0.80 | 1.10 | 2 | 1 | sì |
 
 **Scelte:** 0.80 e 1.10
 
@@ -24,7 +24,29 @@ Scene con fondo ≥ 4 m/s: 5 su 5. Isole finte valide: 25.
 | Phoenician 1 km | 0.084 | 21 |
 | Phoenician 3 km | 0.076 | 21 |
 
-Due campi che differiscono meno del rumore (0.027) sono pari.
+Due campi che differiscono meno del rumore (0.029) sono pari.
+
+**Sulle stesse coppie per tutti** (quelle dove c'è ICON-2I, F66.8):
+
+| campo | errore | coppie |
+|---|---|---|
+| ECMWF del prodotto | 0.051 | 13 |
+| ECMWF della corsa | 0.050 | 13 |
+| ICON-2I | 0.041 | 13 |
+| Phoenician 1 km | 0.042 | 13 |
+| Phoenician 3 km | 0.034 | 13 |
+
+**Il riquadro stretto verso il minimo del radar** (F66.9): largo quanto l'isola, girato entro ±30° dove il radar ha il vento più basso; fianchi uguali.
+
+- Il radar si scosta da 1: riquadro di sempre 0.066 (21 coppie); riquadro stretto 0.111 (22 coppie).
+
+| campo | errore contro il radar, riquadro stretto | coppie |
+|---|---|---|
+| ECMWF del prodotto | 0.111 | 22 |
+| ECMWF della corsa | 0.111 | 22 |
+| ICON-2I | 0.051 | 14 |
+| Phoenician 1 km | 0.089 | 22 |
+| Phoenician 3 km | 0.087 | 22 |
 
 ## Eventi con le soglie scelte (seconda riga)
 
