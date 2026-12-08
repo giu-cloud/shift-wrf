@@ -1,0 +1,1475 @@
+{
+ "rumore": 0.14487384160176867,
+ "gradini": [
+  {
+   "ombra": 0.7,
+   "accel": 1.2,
+   "eventi_ecmwf": 0,
+   "eventi_finte_radar": 1,
+   "passa": true
+  },
+  {
+   "ombra": 0.75,
+   "accel": 1.15,
+   "eventi_ecmwf": 0,
+   "eventi_finte_radar": 1,
+   "passa": true
+  },
+  {
+   "ombra": 0.8,
+   "accel": 1.1,
+   "eventi_ecmwf": 2,
+   "eventi_finte_radar": 3,
+   "passa": false
+  }
+ ],
+ "scelto": {
+  "ombra": 0.75,
+  "accel": 1.15,
+  "eventi_ecmwf": 0,
+  "eventi_finte_radar": 1,
+  "passa": true
+ },
+ "errori": {
+  "ECMWF del prodotto": [
+   0.09438009795389678,
+   38
+  ],
+  "ECMWF della corsa": [
+   0.08607089577668199,
+   38
+  ],
+  "Kothon 333 m": [
+   0.06746114597750141,
+   1
+  ],
+  "Phoenician 1 km": [
+   0.08433534287496419,
+   38
+  ]
+ },
+ "kothon": [
+  0,
+  0,
+  "in mezzo (meno di 20 coppie contate: 0)"
+ ],
+ "scene": [
+  {
+   "scena": "2025-03-26 05:05",
+   "fondo": 5.212801933288574,
+   "rapporti": {
+    "ombra Alicudi": {
+     "radar": {
+      "rapporto": 0.6055436134338379,
+      "fondo_scia": 0.033785078674554825
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9969949126243591,
+      "fondo_scia": 0.9842591285705566
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9397183668217882,
+      "fondo_scia": 0.8668008051106358
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0009754911620283,
+      "fondo_scia": 0.9786661003185452
+     }
+    },
+    "ombra Filicudi": {
+     "radar": {
+      "rapporto": 0.6968782544136047,
+      "fondo_scia": 0.3771860897541046
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0033799409866333,
+      "fondo_scia": 0.9755853414535522
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.8705630947135691,
+      "fondo_scia": 0.7254034763441991
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.9970308967236027,
+      "fondo_scia": 0.9902147138865732
+     }
+    },
+    "ombra Salina": {
+     "radar": {
+      "rapporto": 1.2651875019073486,
+      "fondo_scia": 1.057082176208496
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9752036929130554,
+      "fondo_scia": 0.922738254070282
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.8131897052861692,
+      "fondo_scia": 0.48785324079413317
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.9977438867689142,
+      "fondo_scia": 0.9559760260277232
+     }
+    },
+    "ombra Lipari-Vulcano": {
+     "radar": {
+      "rapporto": 1.0198367834091187,
+      "fondo_scia": 0.6990596055984497
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.1048624515533447,
+      "fondo_scia": 0.9360812902450562
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.747495044632702,
+      "fondo_scia": 0.5831816061114323
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.028464010368075,
+      "fondo_scia": 0.9503018400964112
+     }
+    },
+    "ombra Panarea": {
+     "radar": {
+      "rapporto": 0.9911689758300781,
+      "fondo_scia": 0.7845029234886169
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.000241756439209,
+      "fondo_scia": 0.9900203943252563
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9882108227468781,
+      "fondo_scia": 0.9303604078604253
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.999526372339988,
+      "fondo_scia": 0.9871388769596371
+     }
+    },
+    "ombra Stromboli": {
+     "radar": {
+      "rapporto": 0.9690598249435425,
+      "fondo_scia": 0.8921655416488647
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0051904916763306,
+      "fondo_scia": 0.9939134120941162
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.8824314069204997,
+      "fondo_scia": 0.6692677901241773
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.9965988481893421,
+      "fondo_scia": 0.9727273926013
+     }
+    }
+   },
+   "finte": {
+    "finta 1": {
+     "rapporto": 0.9667722582817078,
+     "fondo_scia": 0.8887801766395569
+    },
+    "finta 2": {
+     "rapporto": 0.9856052994728088,
+     "fondo_scia": 0.817691445350647
+    },
+    "finta 3": {
+     "rapporto": 1.0400669574737549,
+     "fondo_scia": 0.9413163661956787
+    },
+    "finta 4": {
+     "rapporto": 1.0671294927597046,
+     "fondo_scia": 0.82061368227005
+    },
+    "finta 5": {
+     "rapporto": 1.114253044128418,
+     "fondo_scia": 0.8589645028114319
+    }
+   }
+  },
+  {
+   "scena": "2025-04-07 05:05",
+   "fondo": 6.6322736740112305,
+   "rapporti": {
+    "ombra Alicudi": {
+     "radar": {
+      "rapporto": 0.9809589385986328,
+      "fondo_scia": 0.9049386382102966
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9881630539894104,
+      "fondo_scia": 0.9823939800262451
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9428208397630318,
+      "fondo_scia": 0.9085478869426109
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.998377726359358,
+      "fondo_scia": 0.9613885332057892
+     }
+    },
+    "ombra Filicudi": {
+     "radar": {
+      "rapporto": 0.9710811376571655,
+      "fondo_scia": 0.8599886894226074
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9891355037689209,
+      "fondo_scia": 0.9754259586334229
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9110253296371118,
+      "fondo_scia": 0.8241090918410205
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.9911672757938687,
+      "fondo_scia": 0.9502999878720177
+     }
+    },
+    "ombra Salina": {
+     "radar": {
+      "rapporto": 0.9691609740257263,
+      "fondo_scia": 0.8839698433876038
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.01211416721344,
+      "fondo_scia": 0.9791210889816284
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9131548030182535,
+      "fondo_scia": 0.7134698402826005
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.059102156130512,
+      "fondo_scia": 0.9617599043356049
+     }
+    },
+    "ombra Lipari-Vulcano": {
+     "radar": {
+      "rapporto": 0.8931751251220703,
+      "fondo_scia": 0.7798912525177002
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.7070604562759399,
+      "fondo_scia": 0.2888001799583435
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9495960661560149,
+      "fondo_scia": 0.8559110974442254
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.9138448664900414,
+      "fondo_scia": 0.5933315170661241
+     }
+    },
+    "ombra Panarea": {
+     "radar": {
+      "rapporto": 0.9860551357269287,
+      "fondo_scia": 0.9222701191902161
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9955000877380371,
+      "fondo_scia": 0.9891940355300903
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9236617608228895,
+      "fondo_scia": 0.8840568816918025
+     },
+     "Kothon 333 m": {
+      "rapporto": 0.9185939897494273,
+      "fondo_scia": 0.8877558268355531
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.0079903825829732,
+      "fondo_scia": 0.9753660564153865
+     }
+    },
+    "ombra Stromboli": {
+     "radar": {
+      "rapporto": 0.9958375692367554,
+      "fondo_scia": 0.9424330592155457
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9891365170478821,
+      "fondo_scia": 0.9552517533302307
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9930599522053039,
+      "fondo_scia": 0.8967201291016966
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0068364472312272,
+      "fondo_scia": 0.964111596902493
+     }
+    }
+   },
+   "finte": {
+    "finta 1": {
+     "rapporto": 1.0170611143112183,
+     "fondo_scia": 0.9658050537109375
+    },
+    "finta 2": {
+     "rapporto": 0.9650783538818359,
+     "fondo_scia": 0.930042564868927
+    },
+    "finta 3": {
+     "rapporto": 0.989380955696106,
+     "fondo_scia": 0.8662596940994263
+    },
+    "finta 4": {
+     "rapporto": 1.0495483875274658,
+     "fondo_scia": 1.0140974521636963
+    },
+    "finta 5": {
+     "rapporto": 0.9852692484855652,
+     "fondo_scia": 0.8512388467788696
+    }
+   }
+  },
+  {
+   "scena": "2025-05-12 17:05",
+   "fondo": 4.043241024017334,
+   "rapporti": {
+    "ombra Alicudi": {
+     "radar": {
+      "rapporto": 0.9768709540367126,
+      "fondo_scia": 0.9236931800842285
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0175315141677856,
+      "fondo_scia": 0.9778231978416443
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9727400633718366,
+      "fondo_scia": 0.9227737030094038
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.005337900945526,
+      "fondo_scia": 0.9603948042317146
+     }
+    },
+    "ombra Filicudi": {
+     "radar": null,
+     "ECMWF del prodotto": {
+      "rapporto": 1.001314640045166,
+      "fondo_scia": 0.9893471002578735
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9499289519174208,
+      "fondo_scia": 0.8708022097221707
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0092365415199698,
+      "fondo_scia": 0.9724994756298093
+     }
+    },
+    "ombra Salina": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": {
+      "rapporto": 0.8979426440489995,
+      "fondo_scia": 0.7474168594804438
+     },
+     "Kothon 333 m": {
+      "rapporto": 0.967856146133325,
+      "fondo_scia": 0.7783137522086334
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.0287377998535763,
+      "fondo_scia": 1.018092036399422
+     }
+    },
+    "ombra Lipari-Vulcano": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": {
+      "rapporto": 0.9344404771427807,
+      "fondo_scia": 0.8680133604883427
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.998045070299126,
+      "fondo_scia": 0.9894944852976386
+     }
+    },
+    "ombra Panarea": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": null,
+     "Kothon 333 m": null,
+     "ECMWF della corsa": null
+    },
+    "ombra Stromboli": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": null,
+     "Kothon 333 m": null,
+     "ECMWF della corsa": null
+    }
+   },
+   "finte": {
+    "finta 1": {
+     "rapporto": 0.9839739203453064,
+     "fondo_scia": 0.9583050012588501
+    },
+    "finta 2": {
+     "rapporto": 0.9919053316116333,
+     "fondo_scia": 0.902288556098938
+    },
+    "finta 3": {
+     "rapporto": 0.9884591102600098,
+     "fondo_scia": 0.8889782428741455
+    }
+   }
+  },
+  {
+   "scena": "2025-08-04 17:05",
+   "fondo": 6.765786647796631,
+   "rapporti": {
+    "ombra Alicudi": {
+     "radar": {
+      "rapporto": 1.016269564628601,
+      "fondo_scia": 0.9543179273605347
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0071420669555664,
+      "fondo_scia": 1.0027985572814941
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9798917987811953,
+      "fondo_scia": 0.9572997010539445
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0028088038182366,
+      "fondo_scia": 0.9958238414496463
+     }
+    },
+    "ombra Filicudi": {
+     "radar": null,
+     "ECMWF del prodotto": {
+      "rapporto": 0.9987338185310364,
+      "fondo_scia": 0.986305832862854
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9531365629047996,
+      "fondo_scia": 0.8989212354338648
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.003120872936266,
+      "fondo_scia": 0.9984274908207584
+     }
+    },
+    "ombra Salina": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": {
+      "rapporto": 0.9276940189516975,
+      "fondo_scia": 0.8010496874136331
+     },
+     "Kothon 333 m": {
+      "rapporto": 0.9609993217770029,
+      "fondo_scia": 0.8921279540407417
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.0119982358870703,
+      "fondo_scia": 0.9873574665675849
+     }
+    },
+    "ombra Lipari-Vulcano": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": {
+      "rapporto": 0.9720476653910978,
+      "fondo_scia": 0.9234506861461784
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0172938506169458,
+      "fondo_scia": 0.9927939569300288
+     }
+    },
+    "ombra Panarea": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": null,
+     "Kothon 333 m": null,
+     "ECMWF della corsa": null
+    },
+    "ombra Stromboli": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": null,
+     "Kothon 333 m": null,
+     "ECMWF della corsa": null
+    }
+   },
+   "finte": {
+    "finta 1": {
+     "rapporto": 1.0140262842178345,
+     "fondo_scia": 0.9038792252540588
+    },
+    "finta 2": {
+     "rapporto": 1.0118588209152222,
+     "fondo_scia": 0.9546611309051514
+    },
+    "finta 3": {
+     "rapporto": 0.9941318035125732,
+     "fondo_scia": 0.9404401183128357
+    }
+   }
+  },
+  {
+   "scena": "2025-10-03 17:05",
+   "fondo": 6.375007629394531,
+   "rapporti": {
+    "ombra Alicudi": {
+     "radar": {
+      "rapporto": 1.0149166584014893,
+      "fondo_scia": 0.9355133175849915
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9906286001205444,
+      "fondo_scia": 0.9361763596534729
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9884965815609357,
+      "fondo_scia": 0.9604760073152425
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0003419826947924,
+      "fondo_scia": 0.9988527402776294
+     }
+    },
+    "ombra Filicudi": {
+     "radar": null,
+     "ECMWF del prodotto": {
+      "rapporto": 0.9992910027503967,
+      "fondo_scia": 0.9613392353057861
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.951935979824423,
+      "fondo_scia": 0.8827736835376718
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.9990359267014473,
+      "fondo_scia": 0.988949738456463
+     }
+    },
+    "ombra Salina": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": {
+      "rapporto": 0.8996984299785082,
+      "fondo_scia": 0.6634055271651847
+     },
+     "Kothon 333 m": {
+      "rapporto": 1.0232514652404552,
+      "fondo_scia": 0.8176206755459312
+     },
+     "ECMWF della corsa": {
+      "rapporto": 0.9921018011116373,
+      "fondo_scia": 0.978741901912187
+     }
+    },
+    "ombra Lipari-Vulcano": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": {
+      "rapporto": 0.9396941121403211,
+      "fondo_scia": 0.7685327532136901
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0252164301391609,
+      "fondo_scia": 1.0058520666643371
+     }
+    },
+    "ombra Panarea": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": null,
+     "Kothon 333 m": null,
+     "ECMWF della corsa": null
+    },
+    "ombra Stromboli": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": null,
+     "Kothon 333 m": null,
+     "ECMWF della corsa": null
+    }
+   },
+   "finte": {
+    "finta 1": {
+     "rapporto": 0.9992440342903137,
+     "fondo_scia": 0.9582438468933105
+    },
+    "finta 2": {
+     "rapporto": 0.9825552105903625,
+     "fondo_scia": 0.9158022999763489
+    },
+    "finta 3": {
+     "rapporto": 0.9968849420547485,
+     "fondo_scia": 0.9364052414894104
+    },
+    "finta 4": {
+     "rapporto": 0.9702337980270386,
+     "fondo_scia": 0.8985071778297424
+    }
+   }
+  },
+  {
+   "scena": "2025-11-21 05:05",
+   "fondo": 8.25213623046875,
+   "rapporti": {
+    "ombra Alicudi": {
+     "radar": {
+      "rapporto": 0.9665734171867371,
+      "fondo_scia": 0.8995287418365479
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.023496389389038,
+      "fondo_scia": 1.002217411994934
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9756052302133416,
+      "fondo_scia": 0.9351366102787094
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0011189666773739,
+      "fondo_scia": 0.9529182033258697
+     }
+    },
+    "ombra Filicudi": {
+     "radar": {
+      "rapporto": 1.0552514791488647,
+      "fondo_scia": 0.8879634141921997
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0093575716018677,
+      "fondo_scia": 0.9697825908660889
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9841147749216221,
+      "fondo_scia": 0.8988006454326193
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.9972692706088138,
+      "fondo_scia": 0.929141695740478
+     }
+    },
+    "ombra Salina": {
+     "radar": {
+      "rapporto": 0.9077966213226318,
+      "fondo_scia": 0.7514585852622986
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0325862169265747,
+      "fondo_scia": 1.0114071369171143
+     },
+     "Phoenician 1 km": {
+      "rapporto": 1.0128250068130036,
+      "fondo_scia": 0.808330238717205
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.9650208264614812,
+      "fondo_scia": 0.8831040034595867
+     }
+    },
+    "ombra Lipari-Vulcano": {
+     "radar": {
+      "rapporto": 0.9931780099868774,
+      "fondo_scia": 0.8555306196212769
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0533779859542847,
+      "fondo_scia": 0.7724775075912476
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9186729092698841,
+      "fondo_scia": 0.7506312519478624
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.8750292985367102,
+      "fondo_scia": 0.8085323870373946
+     }
+    },
+    "ombra Panarea": {
+     "radar": {
+      "rapporto": 0.9172866940498352,
+      "fondo_scia": 0.8403928875923157
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0006085634231567,
+      "fondo_scia": 0.9236385226249695
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9786336344349527,
+      "fondo_scia": 0.8739145466616149
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.966519459702809,
+      "fondo_scia": 0.8713400570245334
+     }
+    },
+    "ombra Stromboli": {
+     "radar": {
+      "rapporto": 0.9904533624649048,
+      "fondo_scia": 0.9221572875976562
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9325181245803833,
+      "fondo_scia": 0.8702864646911621
+     },
+     "Phoenician 1 km": {
+      "rapporto": 1.0894594283638581,
+      "fondo_scia": 1.0129043113987468
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.9953546921367386,
+      "fondo_scia": 0.9275167367497721
+     }
+    }
+   },
+   "finte": {
+    "finta 1": {
+     "rapporto": 0.9461067914962769,
+     "fondo_scia": 0.8840152621269226
+    },
+    "finta 2": {
+     "rapporto": 1.003675937652588,
+     "fondo_scia": 0.9027180671691895
+    },
+    "finta 3": {
+     "rapporto": 1.0092787742614746,
+     "fondo_scia": 0.9861102104187012
+    },
+    "finta 4": {
+     "rapporto": 1.0359395742416382,
+     "fondo_scia": 0.8119107484817505
+    },
+    "finta 5": {
+     "rapporto": 0.9239168763160706,
+     "fondo_scia": 0.8516339659690857
+    }
+   }
+  },
+  {
+   "scena": "2025-12-20 17:03",
+   "fondo": 8.839822769165039,
+   "rapporti": {
+    "ombra Alicudi": {
+     "radar": {
+      "rapporto": 1.0319989919662476,
+      "fondo_scia": 0.9607995748519897
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0014433860778809,
+      "fondo_scia": 0.9881998300552368
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9630987326840644,
+      "fondo_scia": 0.93016376504805
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.006690501430769,
+      "fondo_scia": 0.9901544944756776
+     }
+    },
+    "ombra Filicudi": {
+     "radar": {
+      "rapporto": 0.9340091943740845,
+      "fondo_scia": 0.848653256893158
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0029906034469604,
+      "fondo_scia": 0.9714739918708801
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.8980650232654848,
+      "fondo_scia": 0.7866908864246582
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.000775545677898,
+      "fondo_scia": 0.9722804386689903
+     }
+    },
+    "ombra Salina": {
+     "radar": null,
+     "ECMWF del prodotto": {
+      "rapporto": 0.9803144335746765,
+      "fondo_scia": 0.9306381344795227
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.7855282885260831,
+      "fondo_scia": 0.6602969700719094
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.9955250563954109,
+      "fondo_scia": 0.9737667353270516
+     }
+    },
+    "ombra Lipari-Vulcano": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": {
+      "rapporto": 0.7883881151243213,
+      "fondo_scia": 0.7000579953669489
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.9270109619196029,
+      "fondo_scia": 0.8974286110859491
+     }
+    },
+    "ombra Panarea": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": null,
+     "Kothon 333 m": null,
+     "ECMWF della corsa": null
+    },
+    "ombra Stromboli": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": null,
+     "Kothon 333 m": null,
+     "ECMWF della corsa": null
+    }
+   },
+   "finte": {
+    "finta 1": {
+     "rapporto": 0.9572985768318176,
+     "fondo_scia": 0.9327877759933472
+    },
+    "finta 2": {
+     "rapporto": 1.0423598289489746,
+     "fondo_scia": 1.0128010511398315
+    },
+    "finta 3": {
+     "rapporto": 0.9578865766525269,
+     "fondo_scia": 0.9063406586647034
+    },
+    "finta 4": {
+     "rapporto": 0.9273855090141296,
+     "fondo_scia": 0.8977808952331543
+    }
+   }
+  },
+  {
+   "scena": "2026-01-20 16:56",
+   "fondo": 19.494897842407227,
+   "rapporti": {
+    "ombra Alicudi": {
+     "radar": {
+      "rapporto": 0.9241558313369751,
+      "fondo_scia": 0.8027703166007996
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0175701379776,
+      "fondo_scia": 1.0110232830047607
+     },
+     "Phoenician 1 km": {
+      "rapporto": 1.0136289663680476,
+      "fondo_scia": 0.9968035135138942
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0054953755932052,
+      "fondo_scia": 0.995233326826318
+     }
+    },
+    "ombra Filicudi": {
+     "radar": {
+      "rapporto": 0.8727463483810425,
+      "fondo_scia": 0.7939942479133606
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.000255823135376,
+      "fondo_scia": 0.9740844368934631
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.977396882643728,
+      "fondo_scia": 0.9397549855431957
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.9978724516403621,
+      "fondo_scia": 0.979729453530604
+     }
+    },
+    "ombra Salina": {
+     "radar": {
+      "rapporto": 0.9848482012748718,
+      "fondo_scia": 0.821869432926178
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9918820261955261,
+      "fondo_scia": 0.9780812859535217
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9949732330129042,
+      "fondo_scia": 0.933367475069204
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0008114074591137,
+      "fondo_scia": 0.9982274384800316
+     }
+    },
+    "ombra Lipari-Vulcano": {
+     "radar": {
+      "rapporto": 0.9808913469314575,
+      "fondo_scia": 0.8875492811203003
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0385266542434692,
+      "fondo_scia": 0.9878259301185608
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9966987705857132,
+      "fondo_scia": 0.945925559898117
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0330913125210404,
+      "fondo_scia": 1.008247061519642
+     }
+    },
+    "ombra Panarea": {
+     "radar": {
+      "rapporto": 0.9490001201629639,
+      "fondo_scia": 0.884574830532074
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9994191527366638,
+      "fondo_scia": 0.9845148324966431
+     },
+     "Phoenician 1 km": {
+      "rapporto": 1.008849391513533,
+      "fondo_scia": 0.9435675417654323
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.9999970527376213,
+      "fondo_scia": 0.9957306619996548
+     }
+    },
+    "ombra Stromboli": {
+     "radar": {
+      "rapporto": 0.9323592185974121,
+      "fondo_scia": 0.8043228387832642
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9953176975250244,
+      "fondo_scia": 0.9800367951393127
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9762862384688948,
+      "fondo_scia": 0.953532159994774
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0022273865613651,
+      "fondo_scia": 0.9953290488451033
+     }
+    }
+   },
+   "finte": {
+    "finta 1": {
+     "rapporto": 0.9941530823707581,
+     "fondo_scia": 0.9741278886795044
+    },
+    "finta 2": {
+     "rapporto": 1.0218180418014526,
+     "fondo_scia": 0.9921869039535522
+    },
+    "finta 3": {
+     "rapporto": 1.002995252609253,
+     "fondo_scia": 0.9559768438339233
+    },
+    "finta 4": {
+     "rapporto": 1.0274046659469604,
+     "fondo_scia": 0.9895482659339905
+    },
+    "finta 5": {
+     "rapporto": 0.9893754720687866,
+     "fondo_scia": 0.9367064237594604
+    }
+   }
+  },
+  {
+   "scena": "2026-02-19 05:03",
+   "fondo": 4.878565788269043,
+   "rapporti": {
+    "ombra Alicudi": {
+     "radar": {
+      "rapporto": 0.8823131322860718,
+      "fondo_scia": 0.7420015335083008
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0155426263809204,
+      "fondo_scia": 0.9831188321113586
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9970539102939029,
+      "fondo_scia": 0.9125906105492796
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.002854836143811,
+      "fondo_scia": 0.9816509013868709
+     }
+    },
+    "ombra Filicudi": {
+     "radar": {
+      "rapporto": 0.903364360332489,
+      "fondo_scia": 0.7973293662071228
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9925447702407837,
+      "fondo_scia": 0.9715662002563477
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9957467027133917,
+      "fondo_scia": 0.7750858676607658
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0047209539780146,
+      "fondo_scia": 0.9983110430410449
+     }
+    },
+    "ombra Salina": {
+     "radar": {
+      "rapporto": 0.8155839443206787,
+      "fondo_scia": 0.6476050019264221
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0104881525039673,
+      "fondo_scia": 0.9517266750335693
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.977859411591063,
+      "fondo_scia": 0.4039665873015577
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0005425572285416,
+      "fondo_scia": 0.9808705994060826
+     }
+    },
+    "ombra Lipari-Vulcano": {
+     "radar": {
+      "rapporto": 0.7155314087867737,
+      "fondo_scia": 0.47142884135246277
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9878284931182861,
+      "fondo_scia": 0.9717819690704346
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.8957567821034308,
+      "fondo_scia": 0.44611601582288124
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0253857250994365,
+      "fondo_scia": 0.9970235427830269
+     }
+    },
+    "ombra Panarea": {
+     "radar": {
+      "rapporto": 0.9964900612831116,
+      "fondo_scia": 0.8915230631828308
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9969470500946045,
+      "fondo_scia": 0.9793908596038818
+     },
+     "Phoenician 1 km": {
+      "rapporto": 1.016591199925772,
+      "fondo_scia": 0.9543860994950712
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0010512032158265,
+      "fondo_scia": 0.9845576455815342
+     }
+    },
+    "ombra Stromboli": {
+     "radar": {
+      "rapporto": 0.836980938911438,
+      "fondo_scia": 0.6043119430541992
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.997565507888794,
+      "fondo_scia": 0.9812807440757751
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.828251727618933,
+      "fondo_scia": 0.4881441474641664
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.9994901602192166,
+      "fondo_scia": 0.994677947787233
+     }
+    }
+   },
+   "finte": {
+    "finta 1": {
+     "rapporto": 0.9404197335243225,
+     "fondo_scia": 0.9101603627204895
+    },
+    "finta 2": {
+     "rapporto": 0.9981061816215515,
+     "fondo_scia": 0.9726855158805847
+    },
+    "finta 3": {
+     "rapporto": 0.9808493852615356,
+     "fondo_scia": 0.9492091536521912
+    },
+    "finta 4": {
+     "rapporto": 0.9918265342712402,
+     "fondo_scia": 0.9667110443115234
+    },
+    "finta 5": {
+     "rapporto": 1.0005439519882202,
+     "fondo_scia": 0.9649294018745422
+    }
+   }
+  },
+  {
+   "scena": "2026-02-24 17:05",
+   "fondo": 3.2874433994293213,
+   "rapporti": {
+    "ombra Alicudi": {
+     "radar": {
+      "rapporto": 0.9566821455955505,
+      "fondo_scia": 0.7986204624176025
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0125782489776611,
+      "fondo_scia": 0.9941588640213013
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9668227427674682,
+      "fondo_scia": 0.9024992096002687
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0116439145892557,
+      "fondo_scia": 0.9945686834210788
+     }
+    },
+    "ombra Filicudi": {
+     "radar": null,
+     "ECMWF del prodotto": {
+      "rapporto": 1.0014727115631104,
+      "fondo_scia": 0.9709262251853943
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9275949659976679,
+      "fondo_scia": 0.8028446369364379
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0150374536332893,
+      "fondo_scia": 0.9763117224902725
+     }
+    },
+    "ombra Salina": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": {
+      "rapporto": 0.8395439454830635,
+      "fondo_scia": 0.6007014403224646
+     },
+     "Kothon 333 m": {
+      "rapporto": 0.8963068835567222,
+      "fondo_scia": 0.6411308702916287
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.019183700242828,
+      "fondo_scia": 0.9782937077797289
+     }
+    },
+    "ombra Lipari-Vulcano": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": {
+      "rapporto": 0.8217267903321689,
+      "fondo_scia": 0.7034601552809813
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.071012943071723,
+      "fondo_scia": 1.039389565678608
+     }
+    },
+    "ombra Panarea": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": null,
+     "Kothon 333 m": null,
+     "ECMWF della corsa": null
+    },
+    "ombra Stromboli": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": null,
+     "Kothon 333 m": null,
+     "ECMWF della corsa": null
+    }
+   },
+   "finte": {
+    "finta 1": {
+     "rapporto": 0.9715713858604431,
+     "fondo_scia": 0.8369324803352356
+    },
+    "finta 2": {
+     "rapporto": 1.0264322757720947,
+     "fondo_scia": 0.7729405760765076
+    },
+    "finta 3": {
+     "rapporto": 0.9933536052703857,
+     "fondo_scia": 0.7454168796539307
+    }
+   }
+  },
+  {
+   "scena": "2026-05-07 17:05",
+   "fondo": 5.810309886932373,
+   "rapporti": {
+    "ombra Alicudi": {
+     "radar": {
+      "rapporto": 1.250973105430603,
+      "fondo_scia": 1.1380785703659058
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0142652988433838,
+      "fondo_scia": 1.0033705234527588
+     },
+     "Phoenician 1 km": {
+      "rapporto": 1.2146984057894887,
+      "fondo_scia": 1.1300233974180596
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0105857950996049,
+      "fondo_scia": 0.9952207529952917
+     }
+    },
+    "ombra Filicudi": {
+     "radar": {
+      "rapporto": 1.0671803951263428,
+      "fondo_scia": 1.01515793800354
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.988473653793335,
+      "fondo_scia": 0.9526366591453552
+     },
+     "Phoenician 1 km": {
+      "rapporto": 1.1268689944562795,
+      "fondo_scia": 0.9454614189613207
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.9980540612824867,
+      "fondo_scia": 0.968726952974836
+     }
+    },
+    "ombra Salina": {
+     "radar": null,
+     "ECMWF del prodotto": {
+      "rapporto": 0.985025942325592,
+      "fondo_scia": 0.9574927687644958
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.8135975627867301,
+      "fondo_scia": 0.6928334545087586
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 0.9994157916835791,
+      "fondo_scia": 0.9953754259377134
+     }
+    },
+    "ombra Lipari-Vulcano": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": {
+      "rapporto": 1.027750554199402,
+      "fondo_scia": 0.6421189340347717
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.124654050027981,
+      "fondo_scia": 0.9960414978463696
+     }
+    },
+    "ombra Panarea": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": null,
+     "Kothon 333 m": null,
+     "ECMWF della corsa": null
+    },
+    "ombra Stromboli": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": null,
+     "Kothon 333 m": null,
+     "ECMWF della corsa": null
+    }
+   },
+   "finte": {
+    "finta 1": {
+     "rapporto": 0.06221618875861168,
+     "fondo_scia": 0.0
+    },
+    "finta 2": {
+     "rapporto": 0.9662348031997681,
+     "fondo_scia": 0.9410476684570312
+    },
+    "finta 3": {
+     "rapporto": 0.9780197143554688,
+     "fondo_scia": 0.7771224975585938
+    },
+    "finta 4": {
+     "rapporto": 1.204744577407837,
+     "fondo_scia": 0.772158145904541
+    }
+   }
+  },
+  {
+   "scena": "2026-05-13 17:03",
+   "fondo": 10.840643882751465,
+   "rapporti": {
+    "ombra Alicudi": {
+     "radar": {
+      "rapporto": 0.9788036346435547,
+      "fondo_scia": 0.8185926079750061
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.008894681930542,
+      "fondo_scia": 0.9979007840156555
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9958907535888867,
+      "fondo_scia": 0.9683819920759171
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0014947688686775,
+      "fondo_scia": 0.9883683132447074
+     }
+    },
+    "ombra Filicudi": {
+     "radar": null,
+     "ECMWF del prodotto": {
+      "rapporto": 0.9994798898696899,
+      "fondo_scia": 0.987007200717926
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9710856485684184,
+      "fondo_scia": 0.9118421003980388
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0001265339155518,
+      "fondo_scia": 0.9943395125761724
+     }
+    },
+    "ombra Salina": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": {
+      "rapporto": 1.0061602463900328,
+      "fondo_scia": 0.9414949814757813
+     },
+     "Kothon 333 m": {
+      "rapporto": 1.0552144398811834,
+      "fondo_scia": 0.924602725456647
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.0078590687598932,
+      "fondo_scia": 0.9968343974398496
+     }
+    },
+    "ombra Lipari-Vulcano": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": {
+      "rapporto": 0.9043202392237571,
+      "fondo_scia": 0.7378057361051907
+     },
+     "Kothon 333 m": null,
+     "ECMWF della corsa": {
+      "rapporto": 1.0331916562818881,
+      "fondo_scia": 1.005568425738778
+     }
+    },
+    "ombra Panarea": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": null,
+     "Kothon 333 m": null,
+     "ECMWF della corsa": null
+    },
+    "ombra Stromboli": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": null,
+     "Kothon 333 m": null,
+     "ECMWF della corsa": null
+    }
+   },
+   "finte": {
+    "finta 1": {
+     "rapporto": 1.0145734548568726,
+     "fondo_scia": 0.9855918884277344
+    },
+    "finta 2": {
+     "rapporto": 1.0141406059265137,
+     "fondo_scia": 0.9160760045051575
+    },
+    "finta 3": {
+     "rapporto": 1.0644925832748413,
+     "fondo_scia": 0.9359403848648071
+    }
+   }
+  }
+ ]
+}

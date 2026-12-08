@@ -1,0 +1,844 @@
+{
+ "rumore": 0.02661416728889672,
+ "gradini": [
+  {
+   "ombra": 0.7,
+   "accel": 1.2,
+   "eventi_ecmwf": 0,
+   "eventi_finte_radar": 0,
+   "passa": true
+  },
+  {
+   "ombra": 0.75,
+   "accel": 1.15,
+   "eventi_ecmwf": 0,
+   "eventi_finte_radar": 0,
+   "passa": true
+  },
+  {
+   "ombra": 0.8,
+   "accel": 1.1,
+   "eventi_ecmwf": 2,
+   "eventi_finte_radar": 2,
+   "passa": true
+  }
+ ],
+ "scelto": {
+  "ombra": 0.8,
+  "accel": 1.1,
+  "eventi_ecmwf": 2,
+  "eventi_finte_radar": 2,
+  "passa": true
+ },
+ "errori": {
+  "ECMWF del prodotto": [
+   0.07725709960574195,
+   21
+  ],
+  "ECMWF della corsa": [
+   0.07485287275532078,
+   21
+  ],
+  "ICON-2I": [
+   0.04081025257651732,
+   13
+  ],
+  "Phoenician 1 km": [
+   0.08367668553736111,
+   21
+  ],
+  "Phoenician 3 km": [
+   0.07633735076294397,
+   21
+  ]
+ },
+ "kothon": [
+  0,
+  0,
+  "in mezzo (meno di 20 coppie contate: 0)"
+ ],
+ "scene": [
+  {
+   "scena": "2026-11-04 17:04",
+   "fondo": 5.711020469665527,
+   "rapporti": {
+    "ombra Alicudi": {
+     "radar": {
+      "rapporto": 0.8887339234352112,
+      "fondo_scia": 0.7614094018936157
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0072598457336426,
+      "fondo_scia": 0.9895198941230774
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9785688849809925,
+      "fondo_scia": 0.910054716728911
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.986875303208134,
+      "fondo_scia": 0.9396740326133945
+     },
+     "ECMWF della corsa": {
+      "rapporto": 0.9997648492908096,
+      "fondo_scia": 0.9957867481733305
+     }
+    },
+    "ombra Filicudi": {
+     "radar": {
+      "rapporto": 0.9773765206336975,
+      "fondo_scia": 0.8558701872825623
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9955522418022156,
+      "fondo_scia": 0.9428530931472778
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9363129088306357,
+      "fondo_scia": 0.8599295614158775
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.9789663817986669,
+      "fondo_scia": 0.9193916405823034
+     },
+     "ECMWF della corsa": {
+      "rapporto": 0.9958226621931879,
+      "fondo_scia": 0.9534652050220032
+     }
+    },
+    "ombra Salina": {
+     "radar": null,
+     "ECMWF del prodotto": {
+      "rapporto": 1.01043701171875,
+      "fondo_scia": 0.9710018634796143
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.7474336299397983,
+      "fondo_scia": 0.38737416993650886
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.8188393516320103,
+      "fondo_scia": 0.6852628353860216
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.0079210554328912,
+      "fondo_scia": 0.9896279155187359
+     }
+    },
+    "ombra Lipari-Vulcano": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": {
+      "rapporto": 1.036170386469812,
+      "fondo_scia": 0.8116543544378877
+     },
+     "Phoenician 3 km": {
+      "rapporto": 1.00783132742122,
+      "fondo_scia": 0.9103560330075223
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.0142095882562754,
+      "fondo_scia": 0.9605438619419342
+     }
+    },
+    "ombra Panarea": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": null,
+     "Phoenician 3 km": null,
+     "ECMWF della corsa": null
+    },
+    "ombra Stromboli": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": null,
+     "Phoenician 3 km": null,
+     "ECMWF della corsa": null
+    }
+   },
+   "finte": {
+    "finta 1": {
+     "rapporto": 1.03545081615448,
+     "fondo_scia": 1.0104061365127563
+    },
+    "finta 2": {
+     "rapporto": 1.0210105180740356,
+     "fondo_scia": 0.9795019030570984
+    },
+    "finta 3": {
+     "rapporto": 0.9528490900993347,
+     "fondo_scia": 0.8860370516777039
+    },
+    "finta 4": {
+     "rapporto": 0.9749820232391357,
+     "fondo_scia": 0.9051028490066528
+    },
+    "finta 5": {
+     "rapporto": 1.0059367418289185,
+     "fondo_scia": 0.9880132079124451
+    }
+   }
+  },
+  {
+   "scena": "2026-11-05 05:03",
+   "fondo": 5.576744079589844,
+   "rapporti": {
+    "ombra Alicudi": {
+     "radar": {
+      "rapporto": 0.7933639883995056,
+      "fondo_scia": 0.6180830597877502
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0107004642486572,
+      "fondo_scia": 0.9977905750274658
+     },
+     "Phoenician 1 km": {
+      "rapporto": 1.1253268342124518,
+      "fondo_scia": 1.0016034743951334
+     },
+     "Phoenician 3 km": {
+      "rapporto": 1.1227851657335446,
+      "fondo_scia": 0.9955305280182883
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.0044690935018188,
+      "fondo_scia": 0.9651217975150905
+     }
+    },
+    "ombra Filicudi": {
+     "radar": {
+      "rapporto": 1.0776551961898804,
+      "fondo_scia": 0.857901930809021
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9717318415641785,
+      "fondo_scia": 0.9604737162590027
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9887088489334992,
+      "fondo_scia": 0.8682517273093373
+     },
+     "Phoenician 3 km": {
+      "rapporto": 1.003092831584319,
+      "fondo_scia": 0.8770266098356589
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.0020605248464747,
+      "fondo_scia": 0.9718909458361008
+     }
+    },
+    "ombra Salina": {
+     "radar": {
+      "rapporto": 1.1998831033706665,
+      "fondo_scia": 1.1377817392349243
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9777269959449768,
+      "fondo_scia": 0.9476032257080078
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.8722273241516595,
+      "fondo_scia": 0.7459159177315187
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.9113923053510754,
+      "fondo_scia": 0.7988670925911102
+     },
+     "ECMWF della corsa": {
+      "rapporto": 0.9931812723853412,
+      "fondo_scia": 0.9692634597729602
+     }
+    },
+    "ombra Lipari-Vulcano": {
+     "radar": {
+      "rapporto": 0.9019103050231934,
+      "fondo_scia": 0.5787327289581299
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0648205280303955,
+      "fondo_scia": 1.0087323188781738
+     },
+     "Phoenician 1 km": {
+      "rapporto": 1.2282319540383493,
+      "fondo_scia": 0.7630617318050802
+     },
+     "Phoenician 3 km": {
+      "rapporto": 1.2142980641068177,
+      "fondo_scia": 0.8736897049122244
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.0874626486412393,
+      "fondo_scia": 1.0280705792732565
+     }
+    },
+    "ombra Panarea": {
+     "radar": {
+      "rapporto": 0.9853319525718689,
+      "fondo_scia": 0.8627951145172119
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0013402700424194,
+      "fondo_scia": 0.957854688167572
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9834584186859459,
+      "fondo_scia": 0.9670192685404321
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.9793934739580911,
+      "fondo_scia": 0.9623041311173381
+     },
+     "ECMWF della corsa": {
+      "rapporto": 0.9983861987274809,
+      "fondo_scia": 0.9738350931590296
+     }
+    },
+    "ombra Stromboli": {
+     "radar": {
+      "rapporto": 0.8957661390304565,
+      "fondo_scia": 0.7063136696815491
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9987595081329346,
+      "fondo_scia": 0.9688317179679871
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9030636048589027,
+      "fondo_scia": 0.7991576007593441
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.9398560223475079,
+      "fondo_scia": 0.9004609303743522
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.0026068611389243,
+      "fondo_scia": 0.9832521353701875
+     }
+    }
+   },
+   "finte": {
+    "finta 1": {
+     "rapporto": 1.002184271812439,
+     "fondo_scia": 0.9805713891983032
+    },
+    "finta 2": {
+     "rapporto": 0.9652334451675415,
+     "fondo_scia": 0.9371152520179749
+    },
+    "finta 3": {
+     "rapporto": 1.0026410818099976,
+     "fondo_scia": 0.9682987332344055
+    },
+    "finta 4": {
+     "rapporto": 1.0209437608718872,
+     "fondo_scia": 0.9789491295814514
+    },
+    "finta 5": {
+     "rapporto": 1.023752212524414,
+     "fondo_scia": 0.9738490581512451
+    }
+   }
+  },
+  {
+   "scena": "2026-11-28 17:04",
+   "fondo": 6.36038875579834,
+   "rapporti": {
+    "ombra Alicudi": {
+     "radar": {
+      "rapporto": 0.9839449524879456,
+      "fondo_scia": 0.9087070822715759
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.016516089439392,
+      "fondo_scia": 0.9223999977111816
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9902518869715174,
+      "fondo_scia": 0.9533484692557999
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.9893811961077422,
+      "fondo_scia": 0.955480235659804
+     },
+     "ICON-2I": {
+      "rapporto": 0.9422857812236095,
+      "fondo_scia": 0.8974391841687487
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.0059259589680287,
+      "fondo_scia": 0.8345115402580774
+     }
+    },
+    "ombra Filicudi": {
+     "radar": null,
+     "ECMWF del prodotto": {
+      "rapporto": 0.9956358075141907,
+      "fondo_scia": 0.9462532997131348
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9867988804501817,
+      "fondo_scia": 0.8914457850663824
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.9852517546387723,
+      "fondo_scia": 0.9328563752450548
+     },
+     "ICON-2I": {
+      "rapporto": 0.9594356713727915,
+      "fondo_scia": 0.9128447107041492
+     },
+     "ECMWF della corsa": {
+      "rapporto": 0.9989515944865702,
+      "fondo_scia": 0.8426636948901973
+     }
+    },
+    "ombra Salina": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": {
+      "rapporto": 0.9253452312804403,
+      "fondo_scia": 0.789545054938599
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.9078008529821828,
+      "fondo_scia": 0.8538601945576824
+     },
+     "ICON-2I": {
+      "rapporto": 0.787403632731248,
+      "fondo_scia": 0.587627802356648
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.0185954171085272,
+      "fondo_scia": 0.9783706854713318
+     }
+    },
+    "ombra Lipari-Vulcano": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": {
+      "rapporto": 1.1942087568303836,
+      "fondo_scia": 1.1202163651910464
+     },
+     "Phoenician 3 km": {
+      "rapporto": 1.2126014710956963,
+      "fondo_scia": 1.1432449952620076
+     },
+     "ICON-2I": {
+      "rapporto": 1.0438859765903028,
+      "fondo_scia": 0.8295999918524577
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.0917239268172028,
+      "fondo_scia": 0.9969240085215071
+     }
+    },
+    "ombra Panarea": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": null,
+     "Phoenician 3 km": null,
+     "ICON-2I": null,
+     "ECMWF della corsa": null
+    },
+    "ombra Stromboli": {
+     "radar": null,
+     "ECMWF del prodotto": null,
+     "Phoenician 1 km": null,
+     "Phoenician 3 km": null,
+     "ICON-2I": null,
+     "ECMWF della corsa": null
+    }
+   },
+   "finte": {
+    "finta 1": {
+     "rapporto": 1.034085750579834,
+     "fondo_scia": 0.9639726877212524
+    },
+    "finta 2": {
+     "rapporto": 1.0189217329025269,
+     "fondo_scia": 0.7815272212028503
+    },
+    "finta 3": {
+     "rapporto": 0.956480085849762,
+     "fondo_scia": 0.8880661129951477
+    },
+    "finta 4": {
+     "rapporto": 0.940100908279419,
+     "fondo_scia": 0.7948858737945557
+    },
+    "finta 5": {
+     "rapporto": 0.9699493646621704,
+     "fondo_scia": 0.9129493236541748
+    }
+   }
+  },
+  {
+   "scena": "2026-11-29 05:03",
+   "fondo": 8.387765884399414,
+   "rapporti": {
+    "ombra Alicudi": {
+     "radar": {
+      "rapporto": 1.0608524084091187,
+      "fondo_scia": 0.974096953868866
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9969009757041931,
+      "fondo_scia": 0.9556061625480652
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9804415396466428,
+      "fondo_scia": 0.9482783711194751
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.9848503924149694,
+      "fondo_scia": 0.9639139455229623
+     },
+     "ICON-2I": {
+      "rapporto": 0.9921627883185549,
+      "fondo_scia": 0.9793177088513159
+     },
+     "ECMWF della corsa": {
+      "rapporto": 0.9970994027610574,
+      "fondo_scia": 0.9688024188651146
+     }
+    },
+    "ombra Filicudi": {
+     "radar": {
+      "rapporto": 0.9890995621681213,
+      "fondo_scia": 0.8982740044593811
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9931005835533142,
+      "fondo_scia": 0.9807308316230774
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9422902564110943,
+      "fondo_scia": 0.8731878088792733
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.9568665130213759,
+      "fondo_scia": 0.9267923875830963
+     },
+     "ICON-2I": {
+      "rapporto": 0.9644690947647091,
+      "fondo_scia": 0.9489471863898041
+     },
+     "ECMWF della corsa": {
+      "rapporto": 0.9915805302878548,
+      "fondo_scia": 0.9791934697029607
+     }
+    },
+    "ombra Salina": {
+     "radar": {
+      "rapporto": 0.9600459933280945,
+      "fondo_scia": 0.8489149212837219
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9733226895332336,
+      "fondo_scia": 0.9607146382331848
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.8890622294850807,
+      "fondo_scia": 0.6965290456770211
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.9027304746148183,
+      "fondo_scia": 0.7585884719087831
+     },
+     "ICON-2I": {
+      "rapporto": 0.9177175921099907,
+      "fondo_scia": 0.793068286962357
+     },
+     "ECMWF della corsa": {
+      "rapporto": 0.975325183289968,
+      "fondo_scia": 0.9582183454139678
+     }
+    },
+    "ombra Lipari-Vulcano": {
+     "radar": {
+      "rapporto": 0.9559996724128723,
+      "fondo_scia": 0.884332537651062
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0403618812561035,
+      "fondo_scia": 0.9134211540222168
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9383268839783809,
+      "fondo_scia": 0.7900378331291217
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.9459225120493105,
+      "fondo_scia": 0.8439831323962179
+     },
+     "ICON-2I": {
+      "rapporto": 0.9494944094568231,
+      "fondo_scia": 0.8557254040101343
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.0221165866639799,
+      "fondo_scia": 0.8794708621537547
+     }
+    },
+    "ombra Panarea": {
+     "radar": {
+      "rapporto": 0.9978805780410767,
+      "fondo_scia": 0.9383708834648132
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0093079805374146,
+      "fondo_scia": 0.9630402326583862
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9940270528095418,
+      "fondo_scia": 0.9597793984380046
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.9991467932693355,
+      "fondo_scia": 0.9702288595049703
+     },
+     "ICON-2I": {
+      "rapporto": 1.0042936247412084,
+      "fondo_scia": 0.9655523188156991
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.0090674225278238,
+      "fondo_scia": 0.9962708760250477
+     }
+    },
+    "ombra Stromboli": {
+     "radar": {
+      "rapporto": 0.9111372828483582,
+      "fondo_scia": 0.8366898894309998
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9708319902420044,
+      "fondo_scia": 0.9626802206039429
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9570426415698199,
+      "fondo_scia": 0.8605783518250386
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.9572482047966117,
+      "fondo_scia": 0.8919983386459225
+     },
+     "ICON-2I": {
+      "rapporto": 0.9806570115723408,
+      "fondo_scia": 0.927521016003231
+     },
+     "ECMWF della corsa": {
+      "rapporto": 0.9881795523734959,
+      "fondo_scia": 0.9522904942606822
+     }
+    }
+   },
+   "finte": {
+    "finta 1": {
+     "rapporto": 0.9548019170761108,
+     "fondo_scia": 0.9131260514259338
+    },
+    "finta 2": {
+     "rapporto": 1.0144493579864502,
+     "fondo_scia": 0.958143949508667
+    },
+    "finta 3": {
+     "rapporto": 0.9888442158699036,
+     "fondo_scia": 0.9404891729354858
+    },
+    "finta 4": {
+     "rapporto": 1.0086711645126343,
+     "fondo_scia": 0.9521467685699463
+    },
+    "finta 5": {
+     "rapporto": 1.013975977897644,
+     "fondo_scia": 0.9671193957328796
+    }
+   }
+  },
+  {
+   "scena": "2026-12-05 16:55",
+   "fondo": 5.294186115264893,
+   "rapporti": {
+    "ombra Alicudi": {
+     "radar": {
+      "rapporto": 1.0009896755218506,
+      "fondo_scia": 0.8880458474159241
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0052154064178467,
+      "fondo_scia": 0.9748385548591614
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9754653390230242,
+      "fondo_scia": 0.9162553385236547
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.9901569495171401,
+      "fondo_scia": 0.9492527703566108
+     },
+     "ICON-2I": {
+      "rapporto": 0.9839410763727634,
+      "fondo_scia": 0.8824625561256622
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.007020988552909,
+      "fondo_scia": 0.9971080238772584
+     }
+    },
+    "ombra Filicudi": {
+     "radar": {
+      "rapporto": 0.930427074432373,
+      "fondo_scia": 0.8659115433692932
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9968051910400391,
+      "fondo_scia": 0.9879486560821533
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9543495805584913,
+      "fondo_scia": 0.8759809469762808
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.9697562956917473,
+      "fondo_scia": 0.9249341342709461
+     },
+     "ICON-2I": {
+      "rapporto": 0.991823351649064,
+      "fondo_scia": 0.8535819255155697
+     },
+     "ECMWF della corsa": {
+      "rapporto": 0.9964104566996698,
+      "fondo_scia": 0.9904051996571571
+     }
+    },
+    "ombra Salina": {
+     "radar": {
+      "rapporto": 0.8835508227348328,
+      "fondo_scia": 0.7153545618057251
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 0.9869237542152405,
+      "fondo_scia": 0.9603708982467651
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.806476784518666,
+      "fondo_scia": 0.6717301708499274
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.823884326120626,
+      "fondo_scia": 0.7361216613712062
+     },
+     "ICON-2I": {
+      "rapporto": 0.8906791057262905,
+      "fondo_scia": 0.630782729365619
+     },
+     "ECMWF della corsa": {
+      "rapporto": 0.9930445993116082,
+      "fondo_scia": 0.9695826361749765
+     }
+    },
+    "ombra Lipari-Vulcano": {
+     "radar": {
+      "rapporto": 0.9406617283821106,
+      "fondo_scia": 0.8709297776222229
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.1157373189926147,
+      "fondo_scia": 1.0780357122421265
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9117090741614235,
+      "fondo_scia": 0.8620726364187323
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.9227332577341045,
+      "fondo_scia": 0.8759282325156983
+     },
+     "ICON-2I": {
+      "rapporto": 0.9041884728815115,
+      "fondo_scia": 0.7895491437890503
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.10094561974267,
+      "fondo_scia": 1.0683521137135576
+     }
+    },
+    "ombra Panarea": {
+     "radar": {
+      "rapporto": 1.0368151664733887,
+      "fondo_scia": 0.9967824816703796
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.011330008506775,
+      "fondo_scia": 1.0018125772476196
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9705817558399014,
+      "fondo_scia": 0.9341950323840365
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.9805572080320721,
+      "fondo_scia": 0.9524065614664089
+     },
+     "ICON-2I": {
+      "rapporto": 0.9499915294339777,
+      "fondo_scia": 0.8115684967725784
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.0116269294469313,
+      "fondo_scia": 0.9967317176965469
+     }
+    },
+    "ombra Stromboli": {
+     "radar": {
+      "rapporto": 0.987729549407959,
+      "fondo_scia": 0.9220882654190063
+     },
+     "ECMWF del prodotto": {
+      "rapporto": 1.0022770166397095,
+      "fondo_scia": 0.9752813577651978
+     },
+     "Phoenician 1 km": {
+      "rapporto": 0.9391248384189402,
+      "fondo_scia": 0.8127442038040482
+     },
+     "Phoenician 3 km": {
+      "rapporto": 0.9517228832793282,
+      "fondo_scia": 0.8806684523903022
+     },
+     "ICON-2I": {
+      "rapporto": 0.9258120161670592,
+      "fondo_scia": 0.8298009193477189
+     },
+     "ECMWF della corsa": {
+      "rapporto": 1.006493091806546,
+      "fondo_scia": 0.9720655080874402
+     }
+    }
+   },
+   "finte": {
+    "finta 1": {
+     "rapporto": 0.9972639679908752,
+     "fondo_scia": 0.957373321056366
+    },
+    "finta 2": {
+     "rapporto": 0.9850260019302368,
+     "fondo_scia": 0.9393312335014343
+    },
+    "finta 3": {
+     "rapporto": 0.9843597412109375,
+     "fondo_scia": 0.9262173175811768
+    },
+    "finta 4": {
+     "rapporto": 0.9998215436935425,
+     "fondo_scia": 0.942609965801239
+    },
+    "finta 5": {
+     "rapporto": 1.0188024044036865,
+     "fondo_scia": 0.9706329107284546
+    }
+   }
+  }
+ ]
+}
