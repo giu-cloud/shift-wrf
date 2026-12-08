@@ -15,7 +15,7 @@ on:
         description: "Corse ECMWF delle scene (AAAAMMGG_HH, separate da spazi)"
         default: "20250112_00 20250301_12 20250313_00 20250524_00 20251226_00 20260508_00"
       versioni:
-        description: "Versioni: normale inviluppo 333m nudging"
+        description: "Versioni: normale inviluppo 333m nudging 333m-ovest 333m-centro 333m-est"
         default: "normale inviluppo 333m"
       ore:
         description: "Ore di WRF per pezzo"
@@ -129,6 +129,11 @@ jobs:
             normale)   echo "MAXDOM=3" >> "$GITHUB_ENV"; echo "INV=no" >> "$GITHUB_ENV"; echo "TARDI=" >> "$GITHUB_ENV"; echo "DOMINI_GRIB=3" >> "$GITHUB_ENV" ;;
             inviluppo) echo "MAXDOM=3" >> "$GITHUB_ENV"; echo "INV=si" >> "$GITHUB_ENV"; echo "TARDI=" >> "$GITHUB_ENV"; echo "DOMINI_GRIB=3" >> "$GITHUB_ENV" ;;
             333m)      echo "MAXDOM=4" >> "$GITHUB_ENV"; echo "INV=no" >> "$GITHUB_ENV"; echo "TARDI=4:$AVVIO" >> "$GITHUB_ENV"; echo "DOMINI_GRIB=3,4" >> "$GITHUB_ENV" ;;
+            333m-ovest|333m-centro|333m-est)
+                       # F59.4 (8/12/2026): Kothon a tessere su tutte le Eolie (modello_meteo/kothon_eolie_fable_08_12.md).
+                       # Ogni canale tra due isole sta tutto dentro una tessera, ad almeno 5 km dal bordo.
+                       echo "MAXDOM=4" >> "$GITHUB_ENV"; echo "INV=no" >> "$GITHUB_ENV"; echo "TARDI=4:$AVVIO" >> "$GITHUB_ENV"; echo "DOMINI_GRIB=3,4" >> "$GITHUB_ENV"
+                       echo "AREA_TESSERA=eolie-scene-${VERSIONE#333m-}" >> "$GITHUB_ENV" ;;
             nudging)   # F41 (7/12/2026): 1 km normale con i venti in quota del dominio a 9 km legati a ECMWF
                        # (nudging spettrale sopra lo strato limite e sopra il livello 15, circa 950 m; onde 2 × 2,
                        # cioè scale oltre circa 300 km; solo il vento; solo il dominio 1)
@@ -160,7 +165,7 @@ jobs:
           echo "scena $SCENA, versione $VERSIONE: WRF da $T0 per $ORE ore, $MAXDOM domini, inviluppo $INV, partenza ritardata ${TARDI:-nessuna}"
           mkdir -p lavoro/registri
           fase() { docker run --rm --ulimit stack=1073741824:1073741824 -v "$PWD/lavoro:/lavoro" -v "$PWD:/lavoro/repo:ro" $IMMAGINE \
-                     bash /lavoro/repo/strumenti/catena.sh "$1" "$AREA" "$T0" "$T1" "$ORE" "$MAXDOM" "$RIS" "$TARDI"; }
+                     bash /lavoro/repo/strumenti/catena.sh "$1" "${AREA_TESSERA:-$AREA}" "$T0" "$T1" "$ORE" "$MAXDOM" "$RIS" "$TARDI"; }
           inizio=$(date +%s)
           {
             fase geogrid || exit 1
