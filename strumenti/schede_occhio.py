@@ -149,9 +149,9 @@ def main():
         # ordine delle lettere: a caso ma bilanciato (ogni modello passa per tutte le lettere lungo la serie), così
         # nessuna lettera diventa "il solito modello"
         nomi = sorted(campi)
-        perm = list(itertools.permutations(range(len(nomi))))
-        inizio = int(hashlib.sha256(serie.encode()).hexdigest(), 16) % len(perm)
-        nomi = [nomi[i] for i in perm[(inizio + 5 * n_scheda) % len(perm)]]
+        random.Random(int(hashlib.sha256(f"{serie}/{nome}".encode()).hexdigest(), 16)).shuffle(nomi)
+        r = n_scheda % len(nomi)  # rotazione: lungo la serie ogni modello cambia lettera a ogni scheda
+        nomi = nomi[r:] + nomi[:r]
         n_scheda += 1
         lettere = {chr(65 + i): nm for i, nm in enumerate(nomi)}
         modelli = []
