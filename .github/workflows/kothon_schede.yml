@@ -8,6 +8,8 @@ run-name: "Schede di Kothon · k12"
 
 on:
   workflow_dispatch:
+    inputs:
+      schede: {description: "Rifare anche le schede (si/no)", default: "no"}
 
 permissions:
   contents: write
@@ -34,15 +36,27 @@ jobs:
           done
           gh release download passo-a -p "phoenician_k12_*_333m_333m.grb2" -p "phoenician_b1_12_*_normale_1km.grb2" -D grib
           ls grib | wc -l
-      - name: Conto degli eventi
-        run: python strumenti/eventi_ombre.py elenco.json radar grib /tmp/eventi --ecmwf && cat /tmp/eventi/eventi.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Prova del giudice (F59.2)
+        run: |
+          python strumenti/eventi_ombre.py elenco.json radar grib /tmp/giudice --ecmwf --giudice
+          cat /tmp/giudice/eventi.md >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p /tmp/eventi && cp /tmp/giudice/eventi.md /tmp/eventi/giudice.md
+      - name: Conto degli eventi (solo se il giudice passa)
+        run: |
+          if grep -q "passa (al massimo 2)" /tmp/giudice/eventi.md; then
+            python strumenti/eventi_ombre.py elenco.json radar grib /tmp/eventi --ecmwf && cat /tmp/eventi/eventi.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Il giudice non passa: niente conto dei modelli (F59.2)." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Schede
+        if: ${{ inputs.schede == 'si' }}
         run: python strumenti/kothon_schede.py elenco.json radar grib /tmp/schede --ecmwf
       - name: Nel ramo sonde
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q -B sonde FETCH_HEAD
-          mkdir -p eventi/k12 schede/k12_dodici
-          cp -f /tmp/eventi/* eventi/k12/ && cp -f /tmp/schede/* schede/k12_dodici/
+          mkdir -p eventi/k12_corretto schede/k12_dodici
+          cp -f /tmp/eventi/* eventi/k12_corretto/
+          [ -d /tmp/schede ] && cp -f /tmp/schede/* schede/k12_dodici/ || true
           git add eventi schede && git commit -q -m "Schede di Kothon e conto degli eventi (F58)" || exit 0
           for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep 10; git pull -q --rebase origin sonde; done
