@@ -1,0 +1,82 @@
+name: Schede per l'occhio, seconda serie
+
+# F69 (8/12/2026): le stesse scene della prima serie, con due pannelli in più dello stesso modello fine presi da un
+# altro giorno (strumenti/falsi_fini.py). I nomi stanno in chiave.json, che la pagina non legge. Ramo sonde: schede/occhio_serie2.
+
+run-name: "Schede per l'occhio · seconda serie"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  schede:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q eccodes numpy scipy global-land-mask matplotlib
+      - name: Dati
+        run: |
+          git fetch -q --depth 1 origin sonde
+          git show "FETCH_HEAD:scene/liste_sviluppo_20261206.json" | python -c "import json,sys; json.dump(json.load(sys.stdin)['dodici'], open('k12.json','w'))"
+          git show "FETCH_HEAD:schede/occhio_k12/indice.json" > indice_k12.json
+          git show "FETCH_HEAD:schede/occhio_veri_cinque/indice.json" > indice_veri.json
+          cat > veri.json <<'J'
+          [{"ora": "2026-11-04 17:04", "corsa": "2026-11-04 00z"}, {"ora": "2026-11-05 05:03", "corsa": "2026-11-04 00z"},
+           {"ora": "2026-11-28 17:04", "corsa": "2026-11-28 00z"}, {"ora": "2026-11-29 05:03", "corsa": "2026-11-28 00z"},
+           {"ora": "2026-12-05 16:55", "corsa": "2026-12-05 00z"}]
+          J
+          mkdir -p radar_costa radar_nostro grib g
+          for t in s1a-sar-asc s1a-sar-desc s1c-sar-asc s1c-sar-desc; do
+            curl -sSLf -o "radar_costa/costa_eolie_nrt_l3-$t.npz" "https://github.com/giu-cloud/shift-grib/releases/download/costa-sar/costa_eolie_nrt_l3-$t.npz"
+          done
+          gh release download radar-eolie -p "radar_eolie_2026-1[12]_*.npz" -D radar_nostro
+          gh release download passo-a -p "phoenician_k12_*_333m_333m.grb2" -p "phoenician_b1_12_*_normale_1km.grb2" -D grib
+          gh release download prove-grib -p "phoenician_eolie_*_1km.grb2" -p "phoenician_eolie_20261104_00_h*_3km.grb2" -p "phoenician_eolie_20261128_00_h*_3km.grb2" -p "phoenician_eolie_20261205_00_h9_*_3km.grb2" -D g
+          for c in 2026112800 2026120500; do curl -sSLf -o grib/icon-2i_$c.grb2 "https://github.com/giu-cloud/shift-grib/releases/download/archivio-${c:0:4}-${c:4:2}/icon-2i_$c.grb2" || true; done
+          for c in 20261104_00 20261128_00 20261205_00; do
+            for d in 1km 3km; do cat g/phoenician_eolie_${c}_h*_inv-no_2dom_${d}.grb2 > grib/phoenician_veri_${c}_normale_${d}.grb2; done
+          done
+          # le previsioni quotidiane, solo come serbatoio dei pannelli in più
+          for c in $(ls g | grep -oE "eolie_2026120[6-9]_[0-9]{2}" | sort -u | sed 's/eolie_//'); do
+            cat g/phoenician_eolie_${c}_*1km.grb2 > grib/phoenician_quotidiana_${c}_1km.grb2
+          done
+          ls -la grib
+      - name: Piano
+        run: python strumenti/falsi_fini.py indice_k12.json indice_veri.json grib piano.json
+      - name: Schede
+        run: |
+          EXTRA=piano.json NOME_SERIE=serie2 python strumenti/schede_occhio.py k12 k12.json radar_costa grib /tmp/s2_k12
+          EXTRA=piano.json NOME_SERIE=serie2 python strumenti/schede_occhio.py veri_cinque veri.json radar_nostro grib /tmp/s2_veri
+          python - <<'P'
+          import json, os, shutil
+          os.makedirs("/tmp/occhio_serie2", exist_ok=True)
+          schede, scartate, chiave = [], [], {}
+          for d in ("/tmp/s2_k12", "/tmp/s2_veri"):
+              i = json.load(open(f"{d}/indice.json"))
+              schede += i["schede"]; scartate += i["non_giudicabili"]; chiave.update(json.load(open(f"{d}/chiave.json")))
+              for s in i["schede"]:
+                  shutil.copy(f"{d}/{s['file']}", "/tmp/occhio_serie2/")
+          schede.sort(key=lambda x: (-x["vento_di_fondo_nodi"], -x["copertura"]))
+          json.dump({"serie": "serie2", "coperte": True, "schede": schede, "non_giudicabili": scartate},
+                    open("/tmp/occhio_serie2/indice.json", "w"), indent=1, ensure_ascii=False)
+          json.dump(chiave, open("/tmp/occhio_serie2/chiave.json", "w"), indent=1, ensure_ascii=False)
+          shutil.copy("piano.json", "/tmp/occhio_serie2/piano.json")
+          print(len(schede), "schede")
+          P
+      - name: Nel ramo sonde
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -B sonde FETCH_HEAD
+          rm -rf schede/occhio_serie2 && mkdir -p schede
+          cp -r /tmp/occhio_serie2 schede/
+          git add schede && git commit -q -m "Schede per l'occhio, seconda serie (F69)" || exit 0
+          for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep 10; git pull -q --rebase origin sonde; done

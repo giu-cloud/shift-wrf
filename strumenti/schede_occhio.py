@@ -99,6 +99,15 @@ def disegna(radar, modelli, riq, titolo, percorso, vmax):
 def main():
     serie, elenco, radar_dir, grib_dir, uscita = sys.argv[1:6]
     os.makedirs(uscita, exist_ok=True)
+    # F69: EXTRA = piano di falsi_fini.py (pannelli in più dello stesso modello fine, presi da un altro giorno);
+    # NOME_SERIE = il nome della serie per le lettere a sorte; i nomi dei modelli vanno in chiave.json, non in indice.json
+    extra = {}
+    if os.environ.get("EXTRA"):
+        for r in json.load(open(os.environ["EXTRA"]))["righe"]:
+            if r["serie"] == serie:
+                extra[r["scena"]] = r
+    nome_serie = os.environ.get("NOME_SERIE", serie)
+    chiave = {}
     from global_land_mask import globe
     schede, scartate = [], []
     n_scheda = 0
@@ -152,6 +161,14 @@ def main():
         mu, mv = np.nanmean(rad["mu"]), np.nanmean(rad["mv"])
         da = float(np.degrees(np.arctan2(-mu, -mv)) % 360)
         nome = t.strftime("%Y%m%d_%H%M")
+        if extra:
+            if nome not in extra:
+                continue
+            r = extra[nome]
+            for tipo in ("lontano", "vicino"):
+                if r.get(tipo):
+                    fx, tx = os.path.join(grib_dir, r[tipo]["file"]), dt.datetime.strptime(r[tipo]["t"], "%Y-%m-%d %H:%M")
+                    campi[f"{r['fine']} · falso {tipo} ({tx:%d/%m/%Y %H:%M})"] = (lambda fx=fx, tx=tx: nativo(cr.istanti_grib(fx), tx, riq))
         if cop < SOGLIA or fondo < 4.0:
             motivo = []
             if cop < SOGLIA:
@@ -164,7 +181,7 @@ def main():
         # ordine delle lettere: a caso ma bilanciato (ogni modello passa per tutte le lettere lungo la serie), così
         # nessuna lettera diventa "il solito modello"
         nomi = sorted(campi)
-        random.Random(int(hashlib.sha256(f"{serie}/{nome}".encode()).hexdigest(), 16)).shuffle(nomi)
+        random.Random(int(hashlib.sha256(f"{nome_serie}/{nome}".encode()).hexdigest(), 16)).shuffle(nomi)
         r = n_scheda % len(nomi)  # rotazione: lungo la serie ogni modello cambia lettera a ogni scheda
         nomi = nomi[r:] + nomi[:r]
         n_scheda += 1
@@ -188,13 +205,18 @@ def main():
                 if x is not None:
                     pan[f"{nm}|la"], pan[f"{nm}|lo"], pan[f"{nm}|f"] = x
             np.savez_compressed(os.path.join(uscita, nome + "_pannelli.npz"), **pan)
+        if extra:
+            chiave[nome] = lettere
+            lettere = {L: "" for L in lettere}
         schede.append({"scena": nome, "file": nome + ".png", "ora_radar": t.strftime("%Y-%m-%d %H:%M"),
                        "vento_di_fondo_nodi": round(fondo * NODI), "da_gradi": round(da), "copertura": round(cop, 2),
                        "lettere": lettere})
         print("scheda", nome, f"{cop:.0%}", round(fondo * NODI), flush=True)
     schede.sort(key=lambda x: (-x["vento_di_fondo_nodi"], -x["copertura"]))
-    json.dump({"serie": serie, "schede": schede, "non_giudicabili": scartate},
+    json.dump({"serie": nome_serie, "schede": schede, "non_giudicabili": scartate, **({"coperte": True} if extra else {})},
               open(os.path.join(uscita, "indice.json"), "w"), indent=1, ensure_ascii=False)
+    if extra:
+        json.dump(chiave, open(os.path.join(uscita, "chiave.json"), "w"), indent=1, ensure_ascii=False)
     print(f"{serie}: {len(schede)} schede giudicabili, {len(scartate)} no")
 
 
