@@ -3,19 +3,6 @@
  "coperte": true,
  "schede": [
   {
-   "scena": "20260120_1656",
-   "file": "20260120_1656.png",
-   "ora_radar": "2026-01-20 16:56",
-   "vento_di_fondo_nodi": 38,
-   "da_gradi": 79,
-   "copertura": 0.81,
-   "lettere": {
-    "A": "",
-    "B": "",
-    "C": ""
-   }
-  },
-  {
    "scena": "20260513_1703",
    "file": "20260513_1703.png",
    "ora_radar": "2026-05-13 17:03",

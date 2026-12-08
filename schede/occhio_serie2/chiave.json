@@ -41,28 +41,23 @@
   "C": "Phoenician 1 km · falso vicino (07/05/2026 17:15)",
   "D": "Phoenician 1 km · falso lontano (28/11/2026 20:00)"
  },
- "20260120_1656": {
-  "A": "ECMWF della corsa (0,25°)",
-  "B": "Kothon 333 m",
-  "C": "Phoenician 1 km"
- },
  "20260219_0503": {
-  "A": "Kothon 333 m · falso lontano (26/03/2025 04:45)",
-  "B": "ECMWF della corsa (0,25°)",
-  "C": "Phoenician 1 km",
-  "D": "Kothon 333 m"
+  "A": "Kothon 333 m",
+  "B": "Kothon 333 m · falso lontano (26/03/2025 04:45)",
+  "C": "ECMWF della corsa (0,25°)",
+  "D": "Phoenician 1 km"
  },
  "20260507_1705": {
-  "A": "Phoenician 1 km",
-  "B": "Phoenician 1 km · falso vicino (05/11/2026 11:00)",
-  "C": "Phoenician 1 km · falso lontano (09/12/2026 14:00)",
-  "D": "ECMWF della corsa (0,25°)"
+  "A": "ECMWF della corsa (0,25°)",
+  "B": "Phoenician 1 km",
+  "C": "Phoenician 1 km · falso vicino (05/11/2026 11:00)",
+  "D": "Phoenician 1 km · falso lontano (09/12/2026 14:00)"
  },
  "20260513_1703": {
-  "A": "Phoenician 1 km · falso lontano (07/05/2026 15:00)",
-  "B": "ECMWF della corsa (0,25°)",
-  "C": "Phoenician 1 km",
-  "D": "Phoenician 1 km · falso vicino (10/12/2026 05:00)"
+  "A": "Phoenician 1 km · falso vicino (10/12/2026 05:00)",
+  "B": "Phoenician 1 km · falso lontano (07/05/2026 15:00)",
+  "C": "ECMWF della corsa (0,25°)",
+  "D": "Phoenician 1 km"
  },
  "20261104_1704": {
   "A": "Phoenician 1 km",
