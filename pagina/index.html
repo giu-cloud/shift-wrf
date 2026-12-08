@@ -324,12 +324,14 @@ const GREZZO="https://raw.githubusercontent.com/"+REPO+"/sonde/schede/", GREZZO_
 const voti=()=>{try{return JSON.parse(localStorage.getItem("phx_voti")||"{}")}catch(e){return {}}};
 const vecchi=()=>{try{return JSON.parse(localStorage.getItem("phx_segni")||"{}")}catch(e){return {}}};
 const salvaVoti=x=>{try{localStorage.setItem("phx_voti",JSON.stringify(x))}catch(e){}; $("contasegni").textContent=`${Object.keys(x).length} risposte in questo browser`};
+const SCHEDE_K={};
 function htmlScheda(serie,sc){
   const k=serie+"/"+sc.scena, v=voti()[k], fatto=!!v, LETT=Object.keys(sc.lettere);
   const nomi=!fatto?"":sc.coperte?" · <b>risposta registrata</b>":" · "+LETT.map(l=>`<b>${l}</b> = ${esc(sc.lettere[l])}`).join(", ");
   const caselle=LETT.map(l=>`<label style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:14px"><input type="checkbox" class="voto" data-k="${esc(k)}" value="${l}" ${v&&v.scelte&&v.scelte.includes(l)?"checked":""} style="width:24px;height:24px"> ${l} somiglia al radar</label>`).join("");
   const altri=["nessuno","non valutabile"].map(c=>`<label style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:14px"><input type="checkbox" class="voto" data-k="${esc(k)}" value="${c}" ${v&&v.scelte&&v.scelte.includes(c)?"checked":""} style="width:24px;height:24px"> ${c}</label>`).join("");
-  return `<div class="run"><b>${esc(sc.ora_radar)} UTC</b> · vento di fondo ${sc.vento_di_fondo_nodi} nodi da ${sc.da_gradi}° · radar sul ${Math.round(sc.copertura*100)}% del mare${nomi}<br>
+  SCHEDE_K[k]={serie,sc};
+  return `<div class="run" data-scheda="${esc(k)}"><b>${esc(sc.ora_radar)} UTC</b> · vento di fondo ${sc.vento_di_fondo_nodi} nodi da ${sc.da_gradi}° · radar sul ${Math.round(sc.copertura*100)}% del mare${nomi}<br>
     <a href="${(sc.base||GREZZO)+serie+"/"+esc(sc.file)}"><img src="${(sc.base||GREZZO)+serie+"/"+esc(sc.file)}" alt="Radar e modelli, ${esc(sc.ora_radar)}" style="width:100%;height:auto;border-radius:8px;margin:6px 0" loading="lazy"></a>
     <div>${caselle}${altri}</div>
     <div><button class="conferma" data-k="${esc(k)}">${fatto?"Risposta data: cambiala":"Conferma la risposta"}</button></div></div>`;
@@ -358,13 +360,17 @@ async function schede(){
     if(tutte.length>MAX_SCHEDE){ $("altreschede").style.display="block"; $("schede2").innerHTML=tutte.slice(MAX_SCHEDE).map(x=>htmlScheda(x.serie,x.sc)).join(""); }
   }
   if(scartate.length){ $("nongiud").style.display="block"; $("nongiudlista").innerHTML=scartate.join("<br>"); }
-  document.querySelectorAll(".conferma").forEach(b=>b.addEventListener("click",()=>{
-    const k=b.dataset.k, scelte=[...document.querySelectorAll(`.voto[data-k="${k}"]`)].filter(c=>c.checked).map(c=>c.value);
-    if(!scelte.length){ b.textContent="Spunta almeno una casella"; return; }
-    const y=voti(); y[k]={scelte,quando:new Date().toISOString(),nomi_visibili:false}; salvaVoti(y); schede();
-  }));
   salvaVoti(voti());
 }
+// Conferma: si ridisegna solo la sua scheda (prima si ridisegnava tutto e le spunte non confermate delle altre schede si perdevano)
+$("confronti").addEventListener("click",ev=>{
+  const b=ev.target.closest(".conferma"); if(!b) return;
+  const k=b.dataset.k, scelte=[...document.querySelectorAll(`.voto[data-k="${CSS.escape(k)}"]`)].filter(c=>c.checked).map(c=>c.value);
+  if(!scelte.length){ b.textContent="Spunta almeno una casella"; return; }
+  const y=voti(); y[k]={scelte,quando:new Date().toISOString(),nomi_visibili:false}; salvaVoti(y);
+  const el=document.querySelector(`.run[data-scheda="${CSS.escape(k)}"]`), s=SCHEDE_K[k];
+  if(el&&s) el.outerHTML=htmlScheda(s.serie,s.sc);
+});
 $("manda").addEventListener("click",()=>{
   const corpo="Risposte di Giano sulle schede per l'occhio (F65).\n\n```json\n"+JSON.stringify({voti:voti(),vecchi_segni_nomi_visibili:vecchi()},null,1)+"\n```";
   window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent("Risposte di Giano · Confronti")}&labels=segni&body=${encodeURIComponent(corpo)}`,"_blank");
