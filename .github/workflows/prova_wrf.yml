@@ -100,11 +100,13 @@ jobs:
           echo "T1=$(date -u -d "${d} ${CORSA#*_}:00 +${ultimo} hours" +%Y-%m-%d_%H)" >> "$GITHUB_ENV"
       - name: Dati fissi
         run: |
-          gh release download dati-fissi -p wps_geog_tirreno.tar.gz -p "copdem_${AREA}.tar.gz" -p "copdem_${AREA}.npz" -D lavoro
-          gh release download dati-fissi -p "worldcover_${AREA}.npz" -D lavoro || echo "WorldCover per ${AREA} non c'è: costa di WPS"
+          # F59.5 (8/12/2026): le tessere di Kothon (aree/eolie-tessera-*) usano i dati fissi dell'area eolie
+          AREA_DATI="${AREA%%-tessera-*}"; echo "AREA_DATI=$AREA_DATI" >> "$GITHUB_ENV"
+          gh release download dati-fissi -p wps_geog_tirreno.tar.gz -p "copdem_${AREA_DATI}.tar.gz" -p "copdem_${AREA_DATI}.npz" -D lavoro
+          gh release download dati-fissi -p "worldcover_${AREA_DATI}.npz" -D lavoro || echo "WorldCover per ${AREA_DATI} non c'è: costa di WPS"
           mkdir -p lavoro/geog && tar xzf lavoro/wps_geog_tirreno.tar.gz -C lavoro/geog && rm lavoro/wps_geog_tirreno.tar.gz
           g=$(dirname "$(find lavoro/geog -maxdepth 3 -type d -name topo_gmted2010_30s | head -1)")
-          tar xzf "lavoro/copdem_${AREA}.tar.gz" -C "$g" && rm "lavoro/copdem_${AREA}.tar.gz"
+          tar xzf "lavoro/copdem_${AREA_DATI}.tar.gz" -C "$g" && rm "lavoro/copdem_${AREA_DATI}.tar.gz"
           ls "$g" | tr '\n' ' '; echo; du -sh lavoro/geog
       - name: Catena
         run: |
@@ -115,14 +117,14 @@ jobs:
           {
             fase geogrid || exit 1
             if [ "$COSTA" = "si" ]; then
-              [ -f "lavoro/worldcover_${AREA}.npz" ] || { echo "Costa chiesta ma worldcover_${AREA}.npz non c'è: fermo (niente costa di WPS in silenzio)"; exit 1; }
+              [ -f "lavoro/worldcover_${AREA_DATI}.npz" ] || { echo "Costa chiesta ma worldcover_${AREA_DATI}.npz non c'è: fermo (niente costa di WPS in silenzio)"; exit 1; }
               sudo chown -R "$(id -u):$(id -g)" lavoro
-              python strumenti/costa.py "lavoro/worldcover_${AREA}.npz" lavoro/wps/geo_em.d0*.nc > lavoro/registri/costa.md || { cat lavoro/registri/costa.md; exit 1; }
+              python strumenti/costa.py "lavoro/worldcover_${AREA_DATI}.npz" lavoro/wps/geo_em.d0*.nc > lavoro/registri/costa.md || { cat lavoro/registri/costa.md; exit 1; }
               cat lavoro/registri/costa.md
             fi
             if [ "$INVILUPPO" = "si" ] || [ "$INVILUPPO" = "sì" ]; then
               sudo chown -R "$(id -u):$(id -g)" lavoro
-              python strumenti/inviluppo.py lavoro/wps/geo_em.d02.nc "lavoro/copdem_${AREA}.npz" $RIQ_INV || exit 1
+              python strumenti/inviluppo.py lavoro/wps/geo_em.d02.nc "lavoro/copdem_${AREA_DATI}.npz" $RIQ_INV || exit 1
             fi
             fase metgrid || exit 1
             fase wrf || exit 1
