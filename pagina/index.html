@@ -119,6 +119,7 @@ a{color:var(--blu)}:root[data-theme=dark] a{color:var(--tq)}@media(prefers-color
   <h2>Confronti col radar</h2>
   <p><b>Che cosa guardare:</b> dove sono le ombre dietro le isole e le accelerazioni tra le isole, e quanto sono lunghe. Non il nodo in più o in meno.</p>
   <p class="meta">In alto il radar, sotto i modelli con una lettera: i nomi si scoprono dopo che hai risposto. Puoi spuntare più di un modello se si somigliano. Si vedono solo i passaggi in cui il radar copre il riquadro e c'è vento; i numeri sono già calcolati a parte, prima che tu guardi. Le risposte restano in questo browser finché non le mandi.</p>
+  <p class="meta">Perché sono poche: si vedono solo i passaggi del radar con il mare coperto almeno per il 30 % e con vento. I passaggi delle 18 (ora italiana) coprono solo la parte ovest delle Eolie. Altre schede arriveranno dalle tessere di Kothon su tutte le Eolie e dai prossimi passaggi delle 6 del mattino.</p>
   <div id="schede" class="meta">Le schede arrivano tra poco.</div>
   <details id="altreschede" style="margin-top:8px;display:none"><summary>Altre schede</summary><div id="schede2"></div></details>
   <details id="nongiud" style="margin-top:8px;display:none"><summary>Non giudicabili a occhio</summary><div id="nongiudlista" class="meta"></div></details>
@@ -319,7 +320,7 @@ async function radar(){
   }catch(e){ $("radar").textContent="Radar: copia non ancora creata."; }
 }
 // --- Confronti (F65, 8/12/2026): schede per l'occhio nel ramo sonde; risposte di Giano in questo browser, mandate come issue
-const GREZZO="https://raw.githubusercontent.com/"+REPO+"/sonde/schede/", SERIE=["occhio_k12","occhio_veri_cinque"], MAX_SCHEDE=12;
+const GREZZO="https://raw.githubusercontent.com/"+REPO+"/sonde/schede/", GREZZO_TEMPO="https://raw.githubusercontent.com/"+REPO+"/occhio-a-tempo/schede/", SERIE=["occhio_k12","occhio_veri_cinque"], MAX_SCHEDE=12;
 const voti=()=>{try{return JSON.parse(localStorage.getItem("phx_voti")||"{}")}catch(e){return {}}};
 const vecchi=()=>{try{return JSON.parse(localStorage.getItem("phx_segni")||"{}")}catch(e){return {}}};
 const salvaVoti=x=>{try{localStorage.setItem("phx_voti",JSON.stringify(x))}catch(e){}; $("contasegni").textContent=`${Object.keys(x).length} risposte in questo browser`};
@@ -329,15 +330,18 @@ function htmlScheda(serie,sc){
   const caselle=LETT.map(l=>`<label style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:14px"><input type="checkbox" class="voto" data-k="${esc(k)}" value="${l}" ${v&&v.scelte&&v.scelte.includes(l)?"checked":""} style="width:24px;height:24px"> ${l} somiglia al radar</label>`).join("");
   const altri=["nessuno","non valutabile"].map(c=>`<label style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:14px"><input type="checkbox" class="voto" data-k="${esc(k)}" value="${c}" ${v&&v.scelte&&v.scelte.includes(c)?"checked":""} style="width:24px;height:24px"> ${c}</label>`).join("");
   return `<div class="run"><b>${esc(sc.ora_radar)} UTC</b> · vento di fondo ${sc.vento_di_fondo_nodi} nodi da ${sc.da_gradi}° · radar sul ${Math.round(sc.copertura*100)}% del mare${nomi}<br>
-    <a href="${GREZZO+serie+"/"+esc(sc.file)}"><img src="${GREZZO+serie+"/"+esc(sc.file)}" alt="Radar e modelli, ${esc(sc.ora_radar)}" style="width:100%;height:auto;border-radius:8px;margin:6px 0" loading="lazy"></a>
+    <a href="${(sc.base||GREZZO)+serie+"/"+esc(sc.file)}"><img src="${(sc.base||GREZZO)+serie+"/"+esc(sc.file)}" alt="Radar e modelli, ${esc(sc.ora_radar)}" style="width:100%;height:auto;border-radius:8px;margin:6px 0" loading="lazy"></a>
     <div>${caselle}${altri}</div>
     <div><button class="conferma" data-k="${esc(k)}">${fatto?"Risposta data: cambiala":"Conferma la risposta"}</button></div></div>`;
 }
 async function schede(){
   const tutte=[], scartate=[];
   for(const serie of SERIE){
-    let ind=null; try{ const r=await fetch(GREZZO+serie+"/indice.json",{cache:"no-store"}); if(r.ok) ind=await r.json(); }catch(e){}
+    // F66.3: una serie può stare per un po' in un ramo a parte (occhio-a-tempo), con un pannello in più che poi si toglie
+    let ind=null, base=GREZZO;
+    for(const g of [GREZZO_TEMPO, GREZZO]){ try{ const r=await fetch(g+serie+"/indice.json",{cache:"no-store"}); if(r.ok){ ind=await r.json(); base=g; break; } }catch(e){} }
     if(!ind) continue;
+    ind.schede.forEach(sc=>sc.base=base);
     ind.schede.forEach(sc=>tutte.push({serie,sc}));
     (ind.non_giudicabili||[]).forEach(x=>scartate.push(`${esc(x.scena)} UTC (${esc(serie.replace("occhio_",""))}): ${esc(x.motivo)}`));
   }

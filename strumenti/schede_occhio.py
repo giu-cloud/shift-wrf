@@ -28,6 +28,7 @@ import confronto_radar as cr  # noqa: E402
 
 NODI = 1.943844
 EOLIE = (38.30, 38.86, 14.25, 15.30)
+SOGLIA = 0.30  # F66.1 (Giano, 8/12 16:47): radar su almeno il 30 % del mare del riquadro; le non valutabili le segna lui
 
 
 def ritaglio(la, lo, f, riq):
@@ -46,6 +47,15 @@ def nativo(istanti, t, riq):
         return None
     f = cr.forza_al_tempo(istanti, t, la, lo)
     return None if f is None else (la, lo, f)  # non ritagliato: ECMWF a 0,25° ha poche celle nel riquadro; i limiti li fa il disegno
+
+
+def copertura(rad, riq):
+    from global_land_mask import globe
+    rl, ro, rw = ritaglio(rad["lat"], rad["lon"], rad["ws"], riq)
+    s, n, w, e = riq
+    LA, LO = np.meshgrid(rl, ro, indexing="ij")
+    mare = (LA >= s) & (LA <= n) & (LO >= w) & (LO <= e) & ~globe.is_land(LA, LO)
+    return float(np.isfinite(rw[mare]).mean()) if mare.any() else 0.0
 
 
 def disegna(radar, modelli, riq, titolo, percorso, vmax):
@@ -113,8 +123,12 @@ def main():
             ik = cr.istanti_grib(pk)
             kl, ko = ik[min(ik)][0], ik[min(ik)][1]
             riq = (kl.min(), kl.max(), ko.min(), ko.max())
-            campi = {"Kothon 333 m": lambda: nativo(ik, t, riq),
-                     "Phoenician 1 km": lambda: nativo(cr.istanti_grib(os.path.join(grib_dir, f"phoenician_b1_12_{nc}_normale_1km.grb2")), t, riq)}
+            if copertura(rad, riq) < SOGLIA:  # F66.2: senza radar nel riquadro di Kothon, scheda sul chilometro
+                riq = EOLIE
+                campi = {"Phoenician 1 km": lambda: nativo(cr.istanti_grib(os.path.join(grib_dir, f"phoenician_b1_12_{nc}_normale_1km.grb2")), t, riq)}
+            else:
+              campi = {"Kothon 333 m": lambda: nativo(ik, t, riq),
+                       "Phoenician 1 km": lambda: nativo(cr.istanti_grib(os.path.join(grib_dir, f"phoenician_b1_12_{nc}_normale_1km.grb2")), t, riq)}
         else:
             riq = EOLIE
             campi = {d: (lambda d=d: nativo(cr.istanti_grib(os.path.join(grib_dir, f"phoenician_veri_{nc}_normale_{d[-4:].replace(' ', '')}.grb2")), t, riq))
@@ -137,9 +151,9 @@ def main():
         mu, mv = np.nanmean(rad["mu"]), np.nanmean(rad["mv"])
         da = float(np.degrees(np.arctan2(-mu, -mv)) % 360)
         nome = t.strftime("%Y%m%d_%H%M")
-        if cop < 0.6 or fondo < 4.0:
+        if cop < SOGLIA or fondo < 4.0:
             motivo = []
-            if cop < 0.6:
+            if cop < SOGLIA:
                 motivo.append(f"radar parziale ({cop:.0%} del mare)")
             if fondo < 4.0:
                 motivo.append(f"poco vento ({fondo * NODI:.0f} nodi di fondo)")
@@ -164,7 +178,15 @@ def main():
         vmax = max(10.0, float(np.nanpercentile(rw[mare] * NODI, 98)) * 1.15)
         titolo = (f"{t:%d/%m/%Y %H:%M} UTC ({(t + dt.timedelta(hours=1)):%H:%M} ora italiana) · vento di fondo "
                   f"{fondo * NODI:.0f} nodi da {da:.0f}°")
-        disegna(ritaglio(rad["lat"], rad["lon"], rad["ws"], riq), modelli, riq, titolo, os.path.join(uscita, nome + ".png"), vmax)
+        radar_r = ritaglio(rad["lat"], rad["lon"], rad["ws"], riq)
+        disegna(radar_r, modelli, riq, titolo, os.path.join(uscita, nome + ".png"), vmax)
+        if os.environ.get("PANNELLI"):  # i campi dei pannelli (solo dati aperti), per rifare la scheda con un pannello in più
+            pan = {"riq": np.array(riq), "vmax": vmax, "titolo": titolo, "r_la": radar_r[0], "r_lo": radar_r[1], "r_f": radar_r[2]}
+            for L, nm in lettere.items():
+                x = dict(modelli)[f"Modello {L}"]
+                if x is not None:
+                    pan[f"{nm}|la"], pan[f"{nm}|lo"], pan[f"{nm}|f"] = x
+            np.savez_compressed(os.path.join(uscita, nome + "_pannelli.npz"), **pan)
         schede.append({"scena": nome, "file": nome + ".png", "ora_radar": t.strftime("%Y-%m-%d %H:%M"),
                        "vento_di_fondo_nodi": round(fondo * NODI), "da_gradi": round(da), "copertura": round(cop, 2),
                        "lettere": lettere})

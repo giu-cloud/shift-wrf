@@ -47,7 +47,7 @@ jobs:
       - name: Schede
         run: |
           python strumenti/schede_occhio.py k12 k12.json radar_costa grib /tmp/occhio_k12
-          python strumenti/schede_occhio.py veri_cinque veri.json radar_nostro grib /tmp/occhio_veri_cinque
+          PANNELLI=1 python strumenti/schede_occhio.py veri_cinque veri.json radar_nostro grib /tmp/occhio_veri_cinque
       - name: Nel ramo sonde
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
