@@ -1,0 +1,290 @@
+[
+ {
+  "scena": "2025-03-26 05:05",
+  "corsa": "20250325_12",
+  "tessera": "ovest",
+  "copertura": 0.94,
+  "fondo_ms": 5.2,
+  "va": true
+ },
+ {
+  "scena": "2025-04-07 05:05",
+  "corsa": "20250406_12",
+  "tessera": "ovest",
+  "copertura": 0.94,
+  "fondo_ms": 6.6,
+  "va": true
+ },
+ {
+  "scena": "2026-01-20 16:55",
+  "corsa": "20260120_00",
+  "tessera": "ovest",
+  "copertura": 0.94,
+  "fondo_ms": 19.5,
+  "va": true
+ },
+ {
+  "scena": "2026-02-19 05:03",
+  "corsa": "20260218_12",
+  "tessera": "ovest",
+  "copertura": 0.94,
+  "fondo_ms": 4.9,
+  "va": true
+ },
+ {
+  "scena": "2025-11-21 05:04",
+  "corsa": "20251120_12",
+  "tessera": "ovest",
+  "copertura": 0.93,
+  "fondo_ms": 8.3,
+  "va": true
+ },
+ {
+  "scena": "2025-03-26 05:05",
+  "corsa": "20250325_12",
+  "tessera": "est",
+  "copertura": 0.92,
+  "fondo_ms": 5.2,
+  "va": true
+ },
+ {
+  "scena": "2025-04-07 05:05",
+  "corsa": "20250406_12",
+  "tessera": "est",
+  "copertura": 0.92,
+  "fondo_ms": 6.6,
+  "va": true
+ },
+ {
+  "scena": "2025-11-21 05:04",
+  "corsa": "20251120_12",
+  "tessera": "est",
+  "copertura": 0.92,
+  "fondo_ms": 8.3,
+  "va": true
+ },
+ {
+  "scena": "2026-01-20 16:55",
+  "corsa": "20260120_00",
+  "tessera": "est",
+  "copertura": 0.92,
+  "fondo_ms": 19.5,
+  "va": true
+ },
+ {
+  "scena": "2026-02-19 05:03",
+  "corsa": "20260218_12",
+  "tessera": "est",
+  "copertura": 0.91,
+  "fondo_ms": 4.9,
+  "va": true
+ },
+ {
+  "scena": "2025-03-26 05:05",
+  "corsa": "20250325_12",
+  "tessera": "nord",
+  "copertura": 0.86,
+  "fondo_ms": 5.2,
+  "va": true
+ },
+ {
+  "scena": "2025-04-07 05:05",
+  "corsa": "20250406_12",
+  "tessera": "nord",
+  "copertura": 0.86,
+  "fondo_ms": 6.6,
+  "va": true
+ },
+ {
+  "scena": "2026-01-20 16:55",
+  "corsa": "20260120_00",
+  "tessera": "nord",
+  "copertura": 0.84,
+  "fondo_ms": 19.5,
+  "va": true
+ },
+ {
+  "scena": "2026-02-19 05:03",
+  "corsa": "20260218_12",
+  "tessera": "nord",
+  "copertura": 0.84,
+  "fondo_ms": 4.9,
+  "va": true
+ },
+ {
+  "scena": "2025-11-21 05:04",
+  "corsa": "20251120_12",
+  "tessera": "nord",
+  "copertura": 0.83,
+  "fondo_ms": 8.3,
+  "va": true
+ },
+ {
+  "scena": "2025-12-20 17:04",
+  "corsa": "20251220_00",
+  "tessera": "ovest",
+  "copertura": 0.62,
+  "fondo_ms": 8.8,
+  "va": true
+ },
+ {
+  "scena": "2026-05-07 17:04",
+  "corsa": "20260507_00",
+  "tessera": "ovest",
+  "copertura": 0.61,
+  "fondo_ms": 5.8,
+  "va": true
+ },
+ {
+  "scena": "2026-05-13 17:04",
+  "corsa": "20260513_00",
+  "tessera": "ovest",
+  "copertura": 0.61,
+  "fondo_ms": 10.8,
+  "va": true
+ },
+ {
+  "scena": "2025-05-12 17:05",
+  "corsa": "20250512_00",
+  "tessera": "ovest",
+  "copertura": 0.6,
+  "fondo_ms": 4.0,
+  "va": true
+ },
+ {
+  "scena": "2025-08-04 17:05",
+  "corsa": "20250804_00",
+  "tessera": "ovest",
+  "copertura": 0.6,
+  "fondo_ms": 6.8,
+  "va": true
+ },
+ {
+  "scena": "2025-10-03 17:05",
+  "corsa": "20251003_00",
+  "tessera": "ovest",
+  "copertura": 0.6,
+  "fondo_ms": 6.4,
+  "va": true
+ },
+ {
+  "scena": "2026-02-24 17:04",
+  "corsa": "20260224_00",
+  "tessera": "ovest",
+  "copertura": 0.61,
+  "fondo_ms": 3.3,
+  "va": false
+ },
+ {
+  "scena": "2025-05-12 17:05",
+  "corsa": "20250512_00",
+  "tessera": "est",
+  "copertura": 0.0,
+  "fondo_ms": 4.0,
+  "va": false
+ },
+ {
+  "scena": "2025-05-12 17:05",
+  "corsa": "20250512_00",
+  "tessera": "nord",
+  "copertura": 0.0,
+  "fondo_ms": 4.0,
+  "va": false
+ },
+ {
+  "scena": "2025-08-04 17:05",
+  "corsa": "20250804_00",
+  "tessera": "est",
+  "copertura": 0.0,
+  "fondo_ms": 6.8,
+  "va": false
+ },
+ {
+  "scena": "2025-08-04 17:05",
+  "corsa": "20250804_00",
+  "tessera": "nord",
+  "copertura": 0.0,
+  "fondo_ms": 6.8,
+  "va": false
+ },
+ {
+  "scena": "2025-10-03 17:05",
+  "corsa": "20251003_00",
+  "tessera": "est",
+  "copertura": 0.0,
+  "fondo_ms": 6.4,
+  "va": false
+ },
+ {
+  "scena": "2025-10-03 17:05",
+  "corsa": "20251003_00",
+  "tessera": "nord",
+  "copertura": 0.0,
+  "fondo_ms": 6.4,
+  "va": false
+ },
+ {
+  "scena": "2025-12-20 17:04",
+  "corsa": "20251220_00",
+  "tessera": "est",
+  "copertura": 0.0,
+  "fondo_ms": 8.8,
+  "va": false
+ },
+ {
+  "scena": "2025-12-20 17:04",
+  "corsa": "20251220_00",
+  "tessera": "nord",
+  "copertura": 0.0,
+  "fondo_ms": 8.8,
+  "va": false
+ },
+ {
+  "scena": "2026-02-24 17:04",
+  "corsa": "20260224_00",
+  "tessera": "est",
+  "copertura": 0.0,
+  "fondo_ms": 3.3,
+  "va": false
+ },
+ {
+  "scena": "2026-02-24 17:04",
+  "corsa": "20260224_00",
+  "tessera": "nord",
+  "copertura": 0.0,
+  "fondo_ms": 3.3,
+  "va": false
+ },
+ {
+  "scena": "2026-05-07 17:04",
+  "corsa": "20260507_00",
+  "tessera": "est",
+  "copertura": 0.0,
+  "fondo_ms": 5.8,
+  "va": false
+ },
+ {
+  "scena": "2026-05-07 17:04",
+  "corsa": "20260507_00",
+  "tessera": "nord",
+  "copertura": 0.0,
+  "fondo_ms": 5.8,
+  "va": false
+ },
+ {
+  "scena": "2026-05-13 17:04",
+  "corsa": "20260513_00",
+  "tessera": "est",
+  "copertura": 0.0,
+  "fondo_ms": 10.8,
+  "va": false
+ },
+ {
+  "scena": "2026-05-13 17:04",
+  "corsa": "20260513_00",
+  "tessera": "nord",
+  "copertura": 0.0,
+  "fondo_ms": 10.8,
+  "va": false
+ }
+]
