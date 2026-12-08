@@ -1,0 +1,58 @@
+{
+ "prefisso": "veri",
+ "versioni": [
+  "normale"
+ ],
+ "schede": [
+  {
+   "scena": "20261104_1704",
+   "file": "20261104_1704.png",
+   "ora_radar": "2026-11-04 17:04",
+   "vento_di_fondo_nodi": 6,
+   "da_gradi": 113,
+   "versioni": [
+    "Phoenician normale"
+   ]
+  },
+  {
+   "scena": "20261105_0503",
+   "file": "20261105_0503.png",
+   "ora_radar": "2026-11-05 05:03",
+   "vento_di_fondo_nodi": 7,
+   "da_gradi": 100,
+   "versioni": [
+    "Phoenician normale"
+   ]
+  },
+  {
+   "scena": "20261128_1704",
+   "file": "20261128_1704.png",
+   "ora_radar": "2026-11-28 17:04",
+   "vento_di_fondo_nodi": 10,
+   "da_gradi": 354,
+   "versioni": [
+    "Phoenician normale"
+   ]
+  },
+  {
+   "scena": "20261129_0503",
+   "file": "20261129_0503.png",
+   "ora_radar": "2026-11-29 05:03",
+   "vento_di_fondo_nodi": 12,
+   "da_gradi": 356,
+   "versioni": [
+    "Phoenician normale"
+   ]
+  },
+  {
+   "scena": "20261205_1655",
+   "file": "20261205_1655.png",
+   "ora_radar": "2026-12-05 16:55",
+   "vento_di_fondo_nodi": 5,
+   "da_gradi": 325,
+   "versioni": [
+    "Phoenician normale"
+   ]
+  }
+ ]
+}
