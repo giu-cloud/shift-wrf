@@ -1,0 +1,44 @@
+name: Filtro delle tessere
+
+# F75.1 (8/12/2026): le coppie scena-tessera di k12 da lanciare (radar sul 30 % del mare della tessera, fondo 4 m/s).
+# strumenti/filtro_tessere.py. Ramo sonde: tessere/filtro_k12.json.
+
+run-name: "Filtro delle tessere · k12"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  filtro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q eccodes numpy scipy global-land-mask
+      - name: Dati
+        run: |
+          git fetch -q --depth 1 origin sonde
+          git show "FETCH_HEAD:scene/liste_sviluppo_20261206.json" | python -c "import json,sys; json.dump(json.load(sys.stdin)['dodici'], open('k12.json','w'))"
+          mkdir -p radar_costa grib
+          for t in s1a-sar-asc s1a-sar-desc s1c-sar-asc s1c-sar-desc; do
+            curl -sSLf -o "radar_costa/costa_eolie_nrt_l3-$t.npz" "https://github.com/giu-cloud/shift-grib/releases/download/costa-sar/costa_eolie_nrt_l3-$t.npz"
+          done
+          gh release download passo-a -p "phoenician_tessere_prova_20260218_12_333m-*_333m.grb2" -D grib
+          ls grib
+      - name: Filtro
+        run: python strumenti/filtro_tessere.py k12.json radar_costa grib /tmp/filtro_k12.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Nel ramo sonde
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -B sonde FETCH_HEAD
+          mkdir -p tessere && cp /tmp/filtro_k12.json tessere/
+          git add tessere && git commit -q -m "Filtro delle tessere k12 (F75.1)" || exit 0
+          for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep 10; git pull -q --rebase origin sonde; done
