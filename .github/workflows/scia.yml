@@ -40,6 +40,7 @@ jobs:
           gh release download radar-eolie -p "radar_eolie_2026-1[12]_*.npz" -D radar_nostro
           gh release download passo-a -p "phoenician_k12_*_333m_333m.grb2" -p "phoenician_b1_12_*_normale_1km.grb2" -D grib
           gh release download prove-grib -p "phoenician_eolie_20261104_00_h*_inv-no_2dom_*km.grb2" -p "phoenician_eolie_20261128_00_h*_inv-no_2dom_*km.grb2" -p "phoenician_eolie_20261205_00_h9_inv-no_2dom_*km.grb2" -D g
+          for c in 2026112800 2026120500; do curl -sSLf -o grib/icon-2i_$c.grb2 "https://github.com/giu-cloud/shift-grib/releases/download/archivio-${c:0:4}-${c:4:2}/icon-2i_$c.grb2" || true; done
           for c in 20261104_00 20261128_00 20261205_00; do
             for d in 1km 3km; do cat g/phoenician_eolie_${c}_h*_inv-no_2dom_${d}.grb2 > grib/phoenician_veri_${c}_normale_${d}.grb2; done
           done

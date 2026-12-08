@@ -105,7 +105,8 @@ def main():
         campi = {"radar": rad["ws"], "ECMWF del prodotto": np.hypot(rad["mu"], rad["mv"])}
         for nome, file in (("Phoenician 1 km", f"phoenician_{p1}_{nc}_normale_1km.grb2"),
                            ("Phoenician 3 km", f"phoenician_{p1}_{nc}_normale_3km.grb2"),
-                           ("Kothon 333 m", f"phoenician_{pk}_{nc}_333m_333m.grb2")):
+                           ("Kothon 333 m", f"phoenician_{pk}_{nc}_333m_333m.grb2"),
+                           ("ICON-2I", f"icon-2i_{corsa:%Y%m%d%H}.grb2")):
             p = os.path.join(grib_dir, file)
             if os.path.exists(p):
                 g = cr.forza_al_tempo(cr.istanti_grib(p), t, lat, lon)

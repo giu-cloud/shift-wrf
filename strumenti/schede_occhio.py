@@ -6,7 +6,7 @@ SERIE = k12 (riquadro di Kothon: ECMWF della corsa, Phoenician 1 km, Kothon 333 
 Eolie: ECMWF della corsa 0,1°, Phoenician 3 km, Phoenician 1 km, la versione 0 vera).
 
 Regole di F65:
-1. si mostra solo se il radar ha un dato valido in almeno l'80 % del mare dentro il riquadro e il fondo (media del
+1. si mostra solo se il radar ha un dato valido in almeno il 60 % (soglia di Giano, 8/12 16:13) del mare dentro il riquadro e il fondo (media del
    radar tra 1,5 e 25 km dalle Eolie, come nel conto degli eventi) è di almeno 4 m/s; le altre vanno nell'elenco "non giudicabili a occhio" col motivo;
 2. stesso riquadro, stessa scala di colori, stessa legenda per tutti i pannelli; ogni campo alla sua maglia vera;
 3. il radar è il primo pannello, più grande, con data, ora e direzione del vento di fondo;
@@ -118,6 +118,9 @@ def main():
             campi = {d: (lambda d=d: nativo(cr.istanti_grib(os.path.join(grib_dir, f"phoenician_veri_{nc}_normale_{d[-4:].replace(' ', '')}.grb2")), t, riq))
                      for d in ("Phoenician 1 km", "Phoenician 3 km")}
         campi[f"ECMWF della corsa ({ris.replace('0p', '0,')}°)"] = lambda: nativo(cr.ecmwf_istanti(corsa, [p0, p0 + 3], ris), t, riq)
+        pi = os.path.join(grib_dir, f"icon-2i_{corsa:%Y%m%d%H}.grb2")
+        if os.path.exists(pi):  # F65.9: ICON-2I dove l'archivio di shift-grib ha la stessa corsa
+            campi["ICON-2I"] = lambda: nativo(cr.istanti_grib(pi), t, riq)
         # copertura e fondo del radar nel riquadro
         rl, ro, rw = ritaglio(rad["lat"], rad["lon"], rad["ws"], riq)
         s, n, w, e = riq
@@ -132,9 +135,9 @@ def main():
         mu, mv = np.nanmean(rad["mu"]), np.nanmean(rad["mv"])
         da = float(np.degrees(np.arctan2(-mu, -mv)) % 360)
         nome = t.strftime("%Y%m%d_%H%M")
-        if cop < 0.8 or fondo < 4.0:
+        if cop < 0.6 or fondo < 4.0:
             motivo = []
-            if cop < 0.8:
+            if cop < 0.6:
                 motivo.append(f"radar parziale ({cop:.0%} del mare)")
             if fondo < 4.0:
                 motivo.append(f"poco vento ({fondo * NODI:.0f} nodi di fondo)")
