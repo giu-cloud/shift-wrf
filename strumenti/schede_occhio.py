@@ -165,6 +165,8 @@ def main():
             if nome not in extra:
                 continue
             r = extra[nome]
+            if not (r.get("lontano") or r.get("vicino")):  # F69.1: senza nessun pannello in più la scheda resta fuori
+                continue
             for tipo in ("lontano", "vicino"):
                 if r.get(tipo):
                     fx, tx = os.path.join(grib_dir, r[tipo]["file"]), dt.datetime.strptime(r[tipo]["t"], "%Y-%m-%d %H:%M")
