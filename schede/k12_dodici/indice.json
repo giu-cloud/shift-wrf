@@ -1,0 +1,178 @@
+{
+ "prefisso": "k12",
+ "versioni": [
+  "ECMWF",
+  "Phoenician 1 km",
+  "Kothon 333 m"
+ ],
+ "schede": [
+  {
+   "scena": "20260120_1656",
+   "file": "20260120_1656.png",
+   "ora_radar": "2026-01-20 16:56",
+   "vento_di_fondo_nodi": 33,
+   "da_gradi": 80,
+   "quadrante": "E",
+   "kothon_acceso_ore": 4.9,
+   "versioni": [
+    "ECMWF",
+    "Phoenician 1 km",
+    "Kothon 333 m"
+   ]
+  },
+  {
+   "scena": "20260513_1703",
+   "file": "20260513_1703.png",
+   "ora_radar": "2026-05-13 17:03",
+   "vento_di_fondo_nodi": 20,
+   "da_gradi": 287,
+   "quadrante": "O",
+   "kothon_acceso_ore": 5.1,
+   "versioni": [
+    "ECMWF",
+    "Phoenician 1 km",
+    "Kothon 333 m"
+   ]
+  },
+  {
+   "scena": "20260507_1705",
+   "file": "20260507_1705.png",
+   "ora_radar": "2026-05-07 17:05",
+   "vento_di_fondo_nodi": 18,
+   "da_gradi": 97,
+   "quadrante": "E",
+   "kothon_acceso_ore": 5.1,
+   "versioni": [
+    "ECMWF",
+    "Phoenician 1 km",
+    "Kothon 333 m"
+   ]
+  },
+  {
+   "scena": "20251003_1705",
+   "file": "20251003_1705.png",
+   "ora_radar": "2025-10-03 17:05",
+   "vento_di_fondo_nodi": 17,
+   "da_gradi": 334,
+   "quadrante": "NO",
+   "kothon_acceso_ore": 5.1,
+   "versioni": [
+    "ECMWF",
+    "Phoenician 1 km",
+    "Kothon 333 m"
+   ]
+  },
+  {
+   "scena": "20250804_1705",
+   "file": "20250804_1705.png",
+   "ora_radar": "2025-08-04 17:05",
+   "vento_di_fondo_nodi": 15,
+   "da_gradi": 309,
+   "quadrante": "NO",
+   "kothon_acceso_ore": 5.1,
+   "versioni": [
+    "ECMWF",
+    "Phoenician 1 km",
+    "Kothon 333 m"
+   ]
+  },
+  {
+   "scena": "20250407_0505",
+   "file": "20250407_0505.png",
+   "ora_radar": "2025-04-07 05:05",
+   "vento_di_fondo_nodi": 14,
+   "da_gradi": 33,
+   "quadrante": "NE",
+   "kothon_acceso_ore": 5.1,
+   "versioni": [
+    "ECMWF",
+    "Phoenician 1 km",
+    "Kothon 333 m"
+   ]
+  },
+  {
+   "scena": "20251220_1703",
+   "file": "20251220_1703.png",
+   "ora_radar": "2025-12-20 17:03",
+   "vento_di_fondo_nodi": 14,
+   "da_gradi": 89,
+   "quadrante": "E",
+   "kothon_acceso_ore": 5.1,
+   "versioni": [
+    "ECMWF",
+    "Phoenician 1 km",
+    "Kothon 333 m"
+   ]
+  },
+  {
+   "scena": "20251121_0505",
+   "file": "20251121_0505.png",
+   "ora_radar": "2025-11-21 05:05",
+   "vento_di_fondo_nodi": 11,
+   "da_gradi": 251,
+   "quadrante": "O",
+   "kothon_acceso_ore": 5.1,
+   "versioni": [
+    "ECMWF",
+    "Phoenician 1 km",
+    "Kothon 333 m"
+   ]
+  },
+  {
+   "scena": "20260219_0503",
+   "file": "20260219_0503.png",
+   "ora_radar": "2026-02-19 05:03",
+   "vento_di_fondo_nodi": 10,
+   "da_gradi": 135,
+   "quadrante": "SE",
+   "kothon_acceso_ore": 5.1,
+   "versioni": [
+    "ECMWF",
+    "Phoenician 1 km",
+    "Kothon 333 m"
+   ]
+  },
+  {
+   "scena": "20260224_1705",
+   "file": "20260224_1705.png",
+   "ora_radar": "2026-02-24 17:05",
+   "vento_di_fondo_nodi": 10,
+   "da_gradi": 302,
+   "quadrante": "NO",
+   "kothon_acceso_ore": 5.1,
+   "versioni": [
+    "ECMWF",
+    "Phoenician 1 km",
+    "Kothon 333 m"
+   ]
+  },
+  {
+   "scena": "20250326_0505",
+   "file": "20250326_0505.png",
+   "ora_radar": "2025-03-26 05:05",
+   "vento_di_fondo_nodi": 9,
+   "da_gradi": 342,
+   "quadrante": "N",
+   "kothon_acceso_ore": 5.1,
+   "versioni": [
+    "ECMWF",
+    "Phoenician 1 km",
+    "Kothon 333 m"
+   ]
+  },
+  {
+   "scena": "20250512_1705",
+   "file": "20250512_1705.png",
+   "ora_radar": "2025-05-12 17:05",
+   "vento_di_fondo_nodi": 8,
+   "da_gradi": 312,
+   "quadrante": "NO",
+   "kothon_acceso_ore": 5.1,
+   "versioni": [
+    "ECMWF",
+    "Phoenician 1 km",
+    "Kothon 333 m"
+   ]
+  }
+ ]
+}

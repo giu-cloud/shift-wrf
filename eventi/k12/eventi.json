@@ -1,0 +1,8119 @@
+[
+ {
+  "scena": "2025-03-26 05:05",
+  "corsa": "20250325_12",
+  "fondo_radar": 5.212801933288574,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.212801933288574,
+     "celle": 47,
+     "valore": 0.01918354071676731,
+     "evento": true,
+     "lunghezza_km": 2.0
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.212801933288574,
+     "celle": 8,
+     "valore": 1.1951346397399902,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.212801933288574,
+     "celle": 9,
+     "valore": 1.0742782354354858,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.212801933288574,
+     "celle": 50,
+     "valore": 0.26856955885887146,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.8,
+     "fondo": 5.212801933288574,
+     "celle": 10,
+     "valore": 1.0963393449783325,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.875,
+     "fondo": 5.212801933288574,
+     "celle": 8,
+     "valore": 0.7558315396308899,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.212801933288574,
+     "celle": 68,
+     "valore": 1.2987257242202759,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.8,
+     "fondo": 5.212801933288574,
+     "celle": 15,
+     "valore": 1.2987257242202759,
+     "evento": true
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.212801933288574,
+     "celle": 14,
+     "valore": 1.4589083194732666,
+     "evento": true
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.212801933288574,
+     "celle": 98,
+     "valore": 0.7481580972671509,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.9166666666666666,
+     "fondo": 5.212801933288574,
+     "celle": 36,
+     "valore": 1.4176636934280396,
+     "evento": true
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.9354838709677419,
+     "fondo": 5.212801933288574,
+     "celle": 31,
+     "valore": 1.7725591659545898,
+     "evento": true
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 0.9714285714285714,
+     "fondo": 5.212801933288574,
+     "celle": 35,
+     "valore": 0.8440757989883423,
+     "evento": false
+    },
+    "lato destro Panarea": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.212801933288574,
+     "celle": 6,
+     "valore": 1.1558083295822144,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 0.9833333333333333,
+     "fondo": 5.212801933288574,
+     "celle": 60,
+     "valore": 0.9016264081001282,
+     "evento": false
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.8571428571428571,
+     "fondo": 5.212801933288574,
+     "celle": 7,
+     "valore": 0.9735646843910217,
+     "evento": false
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.212801933288574,
+     "celle": 8,
+     "valore": 0.836402416229248,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.7692307692307693,
+     "fondo": 5.212801933288574,
+     "celle": 13,
+     "valore": 1.6593763828277588,
+     "evento": true
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.9571428571428572,
+     "fondo": 5.212801933288574,
+     "celle": 140,
+     "valore": 1.3016033172607422,
+     "evento": true
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.8907563025210085,
+     "fondo": 5.212801933288574,
+     "celle": 119,
+     "valore": 1.1893794536590576,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.9550561797752809,
+     "fondo": 5.212801933288574,
+     "celle": 267,
+     "valore": 1.457949161529541,
+     "evento": true
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 47,
+     "valore": 0.8896071314811707,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 8,
+     "valore": 0.9362367987632751,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 9,
+     "valore": 0.9208002090454102,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 50,
+     "valore": 0.9309221506118774,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 10,
+     "valore": 0.943139910697937,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 8,
+     "valore": 0.9383094310760498,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 68,
+     "valore": 1.0014961957931519,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 15,
+     "valore": 1.0451991558074951,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 14,
+     "valore": 0.9705797433853149,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 98,
+     "valore": 0.9636544585227966,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 36,
+     "valore": 1.2222052812576294,
+     "evento": true
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 31,
+     "valore": 1.1657592058181763,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 35,
+     "valore": 1.1172672510147095,
+     "evento": false
+    },
+    "lato destro Panarea": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 6,
+     "valore": 1.123728632926941,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 60,
+     "valore": 1.176701307296753,
+     "evento": false
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 7,
+     "valore": 1.1595100164413452,
+     "evento": false
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 8,
+     "valore": 1.150504469871521,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 13,
+     "valore": 1.0279524326324463,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 140,
+     "valore": 0.9652257561683655,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 119,
+     "valore": 1.184627652168274,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.8150739669799805,
+     "celle": 267,
+     "valore": 1.2507821321487427,
+     "evento": true
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 47,
+     "valore": 0.777145634635353,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 8,
+     "valore": 0.88935178313991,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 9,
+     "valore": 0.8152671225844716,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 50,
+     "valore": 0.7203913276283211,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 10,
+     "valore": 1.0064282649493668,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 8,
+     "valore": 1.0069088412925227,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 68,
+     "valore": 0.5821968436201186,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 15,
+     "valore": 1.1718583268333675,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 14,
+     "valore": 1.1577518520028518,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 98,
+     "valore": 0.6338673427889626,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 36,
+     "valore": 1.3528955529182138,
+     "evento": true
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 31,
+     "valore": 1.0681377275655295,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 35,
+     "valore": 1.1050872817675335,
+     "evento": false
+    },
+    "lato destro Panarea": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 6,
+     "valore": 1.212566262614765,
+     "evento": true
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 60,
+     "valore": 0.8470117796072303,
+     "evento": false
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 7,
+     "valore": 1.3487457214507081,
+     "evento": true
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 8,
+     "valore": 1.3379172168910547,
+     "evento": true
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 13,
+     "valore": 1.1440653003929133,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 140,
+     "valore": 1.0785752429996562,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 119,
+     "valore": 1.338959958411565,
+     "evento": true
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.577665011137106,
+     "celle": 267,
+     "valore": 1.2090370252717382,
+     "evento": true
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 5.083990440874389,
+     "celle": 47
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.083990440874389,
+     "celle": 8
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.083990440874389,
+     "celle": 9
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 5.083990440874389,
+     "celle": 50
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.083990440874389,
+     "celle": 10
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.083990440874389,
+     "celle": 8
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.083990440874389,
+     "celle": 68,
+     "valore": 0.4794606629553019,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.083990440874389,
+     "celle": 15,
+     "valore": 1.1142997063775435,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.5714285714285714,
+     "fondo": 5.083990440874389,
+     "celle": 14
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 5.083990440874389,
+     "celle": 98
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.083990440874389,
+     "celle": 36,
+     "valore": 1.1867219337219777,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.083990440874389,
+     "celle": 31,
+     "valore": 1.0959996406219474,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 5.083990440874389,
+     "celle": 35
+    },
+    "lato destro Panarea": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.083990440874389,
+     "celle": 6
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 5.083990440874389,
+     "celle": 60
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.083990440874389,
+     "celle": 7
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.083990440874389,
+     "celle": 8
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.083990440874389,
+     "celle": 13,
+     "valore": 1.0900118749979844,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.07142857142857142,
+     "fondo": 5.083990440874389,
+     "celle": 140
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.083990440874389,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.033707865168539325,
+     "fondo": 5.083990440874389,
+     "celle": 267
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 47,
+     "valore": 1.0039912057161438,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 8,
+     "valore": 0.9977680490954617,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 9,
+     "valore": 0.9730480961401574,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 50,
+     "valore": 1.058638980457212,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 10,
+     "valore": 1.0478526013989626,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 8,
+     "valore": 1.0467514868452623,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 68,
+     "valore": 1.0122927080549566,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 15,
+     "valore": 1.104654906744601,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 14,
+     "valore": 1.087212456371441,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 98,
+     "valore": 0.7960161672266951,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 36,
+     "valore": 1.1202014626339873,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 31,
+     "valore": 1.1050707089857843,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 35,
+     "valore": 1.0741829003808527,
+     "evento": false
+    },
+    "lato destro Panarea": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 6,
+     "valore": 1.1093156195421183,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 60,
+     "valore": 1.1119558826772469,
+     "evento": false
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 7,
+     "valore": 1.1618939195156186,
+     "evento": false
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 8,
+     "valore": 1.1450407845606314,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 13,
+     "valore": 1.1085635499073982,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 140,
+     "valore": 1.0777380950646496,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 119,
+     "valore": 1.146262310979915,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.550586288220548,
+     "celle": 267,
+     "valore": 0.9228891231115993,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2025-04-07 05:05",
+  "corsa": "20250406_12",
+  "fondo_radar": 6.6322736740112305,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 0.9318181818181818,
+     "fondo": 6.6322736740112305,
+     "celle": 44,
+     "valore": 1.0102115869522095,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.6322736740112305,
+     "celle": 9,
+     "valore": 1.1006783246994019,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.6322736740112305,
+     "celle": 8,
+     "valore": 1.2544716596603394,
+     "evento": true
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 6.6322736740112305,
+     "celle": 55,
+     "valore": 0.934822678565979,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.6322736740112305,
+     "celle": 6,
+     "valore": 1.1157561540603638,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.5714285714285714,
+     "fondo": 6.6322736740112305,
+     "celle": 7
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 6.6322736740112305,
+     "celle": 87,
+     "valore": 0.8745115995407104,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.75,
+     "fondo": 6.6322736740112305,
+     "celle": 8,
+     "valore": 1.0328283309936523,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.9230769230769231,
+     "fondo": 6.6322736740112305,
+     "celle": 13,
+     "valore": 1.2258238792419434,
+     "evento": true
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.9877300613496932,
+     "fondo": 6.6322736740112305,
+     "celle": 163,
+     "valore": 0.6558836698532104,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.875,
+     "fondo": 6.6322736740112305,
+     "celle": 16,
+     "valore": 0.8797888159751892,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.9523809523809523,
+     "fondo": 6.6322736740112305,
+     "celle": 21,
+     "valore": 1.1368650197982788,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 0.9655172413793104,
+     "fondo": 6.6322736740112305,
+     "celle": 29,
+     "valore": 0.9024055004119873,
+     "evento": false
+    },
+    "lato sinistro Panarea": {
+     "tipo": "accel",
+     "copertura": 0.7142857142857143,
+     "fondo": 6.6322736740112305,
+     "celle": 7,
+     "valore": 0.9845794439315796,
+     "evento": false
+    },
+    "lato destro Panarea": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.6322736740112305,
+     "celle": 8,
+     "valore": 0.9800560474395752,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 0.9,
+     "fondo": 6.6322736740112305,
+     "celle": 50,
+     "valore": 0.9046671390533447,
+     "evento": false
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.9090909090909091,
+     "fondo": 6.6322736740112305,
+     "celle": 11,
+     "valore": 0.972517192363739,
+     "evento": false
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.8888888888888888,
+     "fondo": 6.6322736740112305,
+     "celle": 9,
+     "valore": 1.0343360900878906,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.6923076923076923,
+     "fondo": 6.6322736740112305,
+     "celle": 13,
+     "valore": 1.167020559310913,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.9642857142857143,
+     "fondo": 6.6322736740112305,
+     "celle": 140,
+     "valore": 1.1805906295776367,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.907563025210084,
+     "fondo": 6.6322736740112305,
+     "celle": 119,
+     "valore": 1.0102115869522095,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.9625468164794008,
+     "fondo": 6.6322736740112305,
+     "celle": 267,
+     "valore": 0.8398326635360718,
+     "evento": false
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 44,
+     "valore": 1.1310673952102661,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 9,
+     "valore": 1.1216926574707031,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 8,
+     "valore": 1.2119522094726562,
+     "evento": true
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 55,
+     "valore": 1.111631989479065,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 6,
+     "valore": 1.157250165939331,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 7,
+     "valore": 1.1712253093719482,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 87,
+     "valore": 1.071335792541504,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 8,
+     "valore": 1.0327638387680054,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 13,
+     "valore": 1.1948784589767456,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 163,
+     "valore": 0.19867219030857086,
+     "evento": true,
+     "lunghezza_km": 2.0
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 16,
+     "valore": 0.9245014786720276,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 21,
+     "valore": 1.056290864944458,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 29,
+     "valore": 1.0511410236358643,
+     "evento": false
+    },
+    "lato sinistro Panarea": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 7,
+     "valore": 1.067800521850586,
+     "evento": false
+    },
+    "lato destro Panarea": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 8,
+     "valore": 1.2162553071975708,
+     "evento": true
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 50,
+     "valore": 1.1158665418624878,
+     "evento": false
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 11,
+     "valore": 1.1953972578048706,
+     "evento": false
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 9,
+     "valore": 1.2692463397979736,
+     "evento": true
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 13,
+     "valore": 1.0364606380462646,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 140,
+     "valore": 1.1983829736709595,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 119,
+     "valore": 1.2406814098358154,
+     "evento": true
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.506866455078125,
+     "celle": 267,
+     "valore": 0.6285821795463562,
+     "evento": false
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 44,
+     "valore": 1.1507224237785822,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 9,
+     "valore": 1.2634238052369033,
+     "evento": true
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 8,
+     "valore": 1.342785552137182,
+     "evento": true
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 55,
+     "valore": 0.9915570677152417,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 6,
+     "valore": 1.2140922947556936,
+     "evento": true
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 7,
+     "valore": 1.2426941879484992,
+     "evento": true
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 87,
+     "valore": 0.7554576124516719,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 8,
+     "valore": 0.9805096280912982,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 13,
+     "valore": 1.1655054094156103,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 163,
+     "valore": 0.7679895444676667,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 16,
+     "valore": 0.8859591487997053,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 21,
+     "valore": 1.2615517923990354,
+     "evento": true
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 29,
+     "valore": 0.7800457724033566,
+     "evento": false
+    },
+    "lato sinistro Panarea": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 7,
+     "valore": 0.9112295839976461,
+     "evento": false
+    },
+    "lato destro Panarea": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 8,
+     "valore": 0.9666271927703126,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 50,
+     "valore": 0.8000656052562926,
+     "evento": false
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 11,
+     "valore": 0.8990981097407919,
+     "evento": false
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 9,
+     "valore": 1.0076522165922415,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 13,
+     "valore": 1.213906313476877,
+     "evento": true
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 140,
+     "valore": 1.2002992324760746,
+     "evento": true
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 119,
+     "valore": 0.9718918015403594,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.954721057433267,
+     "celle": 267,
+     "valore": 0.9102915656266931,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 6.443993941209045,
+     "celle": 44
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.443993941209045,
+     "celle": 9
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.443993941209045,
+     "celle": 8
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 6.443993941209045,
+     "celle": 55
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.443993941209045,
+     "celle": 6
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.443993941209045,
+     "celle": 7
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.5862068965517241,
+     "fondo": 6.443993941209045,
+     "celle": 87
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.443993941209045,
+     "celle": 8,
+     "valore": 1.01833148740652,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.23076923076923078,
+     "fondo": 6.443993941209045,
+     "celle": 13
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.13496932515337423,
+     "fondo": 6.443993941209045,
+     "celle": 163
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.6875,
+     "fondo": 6.443993941209045,
+     "celle": 16,
+     "valore": 0.9571625701109624,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.443993941209045,
+     "celle": 21,
+     "valore": 1.3191505671212551,
+     "evento": true
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 0.7931034482758621,
+     "fondo": 6.443993941209045,
+     "celle": 29,
+     "valore": 0.8344992546566726,
+     "evento": false
+    },
+    "lato sinistro Panarea": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.443993941209045,
+     "celle": 7
+    },
+    "lato destro Panarea": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.443993941209045,
+     "celle": 8
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 6.443993941209045,
+     "celle": 50
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.443993941209045,
+     "celle": 11
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.443993941209045,
+     "celle": 9
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.443993941209045,
+     "celle": 13,
+     "valore": 1.2839094844436512,
+     "evento": true
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.07142857142857142,
+     "fondo": 6.443993941209045,
+     "celle": 140
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.443993941209045,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.033707865168539325,
+     "fondo": 6.443993941209045,
+     "celle": 267
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 44,
+     "valore": 1.0936205815373699,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 9,
+     "valore": 1.1524323093233717,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 8,
+     "valore": 1.2469380212416035,
+     "evento": true
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 55,
+     "valore": 1.0319840958252497,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 6,
+     "valore": 1.154411127277949,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 7,
+     "valore": 1.2127362806326465,
+     "evento": true
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 87,
+     "valore": 0.983394449653797,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 8,
+     "valore": 1.145920499602501,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 13,
+     "valore": 1.2069375263742352,
+     "evento": true
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 163,
+     "valore": 0.33512349956275367,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 16,
+     "valore": 0.6510035707910208,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 21,
+     "valore": 1.1286366556579641,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 29,
+     "valore": 1.1003121161947857,
+     "evento": false
+    },
+    "lato sinistro Panarea": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 7,
+     "valore": 1.183671304404087,
+     "evento": false
+    },
+    "lato destro Panarea": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 8,
+     "valore": 1.2628297778038085,
+     "evento": true
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 50,
+     "valore": 1.2320231693472887,
+     "evento": false
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 11,
+     "valore": 1.3203655256535125,
+     "evento": true
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 9,
+     "valore": 1.3447163867950205,
+     "evento": true
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 13,
+     "valore": 1.1472455495565148,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 140,
+     "valore": 1.2095892985878418,
+     "evento": true
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 119,
+     "valore": 1.3487446049729037,
+     "evento": true
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.965292725057843,
+     "celle": 267,
+     "valore": 0.4978100078124586,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2025-05-12 17:05",
+  "corsa": "20250512_00",
+  "fondo_radar": 4.043241024017334,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.043241024017334,
+     "celle": 51,
+     "valore": 0.8903747797012329,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.043241024017334,
+     "celle": 8,
+     "valore": 1.0214577913284302,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.043241024017334,
+     "celle": 9,
+     "valore": 0.9893053770065308,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.6595744680851063,
+     "fondo": 4.043241024017334,
+     "celle": 47,
+     "valore": 0.9893053770065308,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.043241024017334,
+     "celle": 8,
+     "valore": 1.137701153755188,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.9,
+     "fondo": 4.043241024017334,
+     "celle": 10,
+     "valore": 1.0956557989120483,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 4.043241024017334,
+     "celle": 16
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.043241024017334,
+     "celle": 17
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.043241024017334,
+     "celle": 16
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 4.043241024017334,
+     "celle": 134
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.043241024017334,
+     "celle": 25
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.043241024017334,
+     "celle": 26
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.043241024017334,
+     "celle": 13
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.2642857142857143,
+     "fondo": 4.043241024017334,
+     "celle": 140
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.043241024017334,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.043241024017334,
+     "celle": 267
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.260500431060791,
+     "celle": 51,
+     "valore": 0.9511602520942688,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.260500431060791,
+     "celle": 8,
+     "valore": 1.023490309715271,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.260500431060791,
+     "celle": 9,
+     "valore": 1.000566005706787,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.260500431060791,
+     "celle": 47,
+     "valore": 1.0344678163528442,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.260500431060791,
+     "celle": 8,
+     "valore": 1.0744102001190186,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.260500431060791,
+     "celle": 10,
+     "valore": 1.0243569612503052,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 4.260500431060791,
+     "celle": 16
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.260500431060791,
+     "celle": 17
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.1875,
+     "fondo": 4.260500431060791,
+     "celle": 16
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 4.260500431060791,
+     "celle": 134
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.260500431060791,
+     "celle": 25
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.260500431060791,
+     "celle": 26
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.260500431060791,
+     "celle": 13
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.9071428571428571,
+     "fondo": 4.260500431060791,
+     "celle": 140,
+     "valore": 1.130903959274292,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.260500431060791,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.260500431060791,
+     "celle": 267
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.604314770697992,
+     "celle": 51,
+     "valore": 0.7433613395379247,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.604314770697992,
+     "celle": 8,
+     "valore": 0.8920017279200835,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.604314770697992,
+     "celle": 9,
+     "valore": 0.8329822119265496,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.604314770697992,
+     "celle": 47,
+     "valore": 0.7710599037347773,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.604314770697992,
+     "celle": 8,
+     "valore": 0.9743275894167986,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.604314770697992,
+     "celle": 10,
+     "valore": 0.9119316336002794,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.604314770697992,
+     "celle": 16,
+     "valore": 0.8193580924480243,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.604314770697992,
+     "celle": 17,
+     "valore": 1.1475761825735387,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.604314770697992,
+     "celle": 16,
+     "valore": 1.0579783548187887,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.604314770697992,
+     "celle": 134,
+     "valore": 1.003188460812934,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.604314770697992,
+     "celle": 25,
+     "valore": 1.1857696303868912,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.604314770697992,
+     "celle": 26,
+     "valore": 1.0782209394342601,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.604314770697992,
+     "celle": 13,
+     "valore": 1.1267761904817788,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.604314770697992,
+     "celle": 140,
+     "valore": 0.9462010627910185,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.604314770697992,
+     "celle": 119,
+     "valore": 1.3108372135628177,
+     "evento": true
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.604314770697992,
+     "celle": 267,
+     "valore": 1.1698201105631991,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 4.881219769448383,
+     "celle": 51
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.881219769448383,
+     "celle": 8
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.881219769448383,
+     "celle": 9
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 4.881219769448383,
+     "celle": 47
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.881219769448383,
+     "celle": 8
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.881219769448383,
+     "celle": 10
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.881219769448383,
+     "celle": 16,
+     "valore": 0.814176793524528,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.29411764705882354,
+     "fondo": 4.881219769448383,
+     "celle": 17
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.9375,
+     "fondo": 4.881219769448383,
+     "celle": 16,
+     "valore": 0.9852327434200338,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.022388059701492536,
+     "fondo": 4.881219769448383,
+     "celle": 134
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.881219769448383,
+     "celle": 25,
+     "valore": 1.1286197520520618,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.5,
+     "fondo": 4.881219769448383,
+     "celle": 26
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.881219769448383,
+     "celle": 13,
+     "valore": 1.180093779918839,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.07142857142857142,
+     "fondo": 4.881219769448383,
+     "celle": 140
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.881219769448383,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.033707865168539325,
+     "fondo": 4.881219769448383,
+     "celle": 267
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.301066237687783,
+     "celle": 51,
+     "valore": 0.8267384658750462,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.301066237687783,
+     "celle": 8,
+     "valore": 0.927453455247872,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.301066237687783,
+     "celle": 9,
+     "valore": 0.8794547377398103,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.301066237687783,
+     "celle": 47,
+     "valore": 0.9424987427840517,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.301066237687783,
+     "celle": 8,
+     "valore": 1.0208982266588837,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.301066237687783,
+     "celle": 10,
+     "valore": 0.9589268994779551,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.301066237687783,
+     "celle": 16,
+     "valore": 1.0577860797395209,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.301066237687783,
+     "celle": 17,
+     "valore": 1.1005679810266147,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.301066237687783,
+     "celle": 16,
+     "valore": 1.0621971213340133,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.301066237687783,
+     "celle": 134,
+     "valore": 1.0385842889817074,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.301066237687783,
+     "celle": 25,
+     "valore": 1.092757671238506,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.301066237687783,
+     "celle": 26,
+     "valore": 1.0149283459063774,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.301066237687783,
+     "celle": 13,
+     "valore": 1.0818032761014962,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.301066237687783,
+     "celle": 140,
+     "valore": 1.0716271022632704,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.301066237687783,
+     "celle": 119,
+     "valore": 1.170031296410667,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.301066237687783,
+     "celle": 267,
+     "valore": 1.0630723301994047,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2025-08-04 17:05",
+  "corsa": "20250804_00",
+  "fondo_radar": 6.765786647796631,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 6.765786647796631,
+     "celle": 51,
+     "valore": 0.9607160687446594,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.765786647796631,
+     "celle": 8,
+     "valore": 1.0833921432495117,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.765786647796631,
+     "celle": 9,
+     "valore": 1.0508756637573242,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.5106382978723404,
+     "fondo": 6.765786647796631,
+     "celle": 47
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.765786647796631,
+     "celle": 8,
+     "valore": 1.0833921432495117,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.8888888888888888,
+     "fondo": 6.765786647796631,
+     "celle": 9,
+     "valore": 1.107040524482727,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 6.765786647796631,
+     "celle": 24
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.765786647796631,
+     "celle": 17
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.765786647796631,
+     "celle": 16
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 6.765786647796631,
+     "celle": 145
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.765786647796631,
+     "celle": 24
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.765786647796631,
+     "celle": 25
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.765786647796631,
+     "celle": 13
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.24285714285714285,
+     "fondo": 6.765786647796631,
+     "celle": 140
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.765786647796631,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.765786647796631,
+     "celle": 267
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.5689778327941895,
+     "celle": 51,
+     "valore": 1.010304570198059,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.5689778327941895,
+     "celle": 8,
+     "valore": 1.0144413709640503,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.5689778327941895,
+     "celle": 9,
+     "valore": 1.027316689491272,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.5689778327941895,
+     "celle": 47,
+     "valore": 1.0110327005386353,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.5689778327941895,
+     "celle": 8,
+     "valore": 0.9981006979942322,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.5689778327941895,
+     "celle": 9,
+     "valore": 0.9994524121284485,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 7.5689778327941895,
+     "celle": 24
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 7.5689778327941895,
+     "celle": 17
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.125,
+     "fondo": 7.5689778327941895,
+     "celle": 16
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 7.5689778327941895,
+     "celle": 145
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 7.5689778327941895,
+     "celle": 24
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 7.5689778327941895,
+     "celle": 25
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 7.5689778327941895,
+     "celle": 13
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.9071428571428571,
+     "fondo": 7.5689778327941895,
+     "celle": 140,
+     "valore": 1.038027286529541,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 7.5689778327941895,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 7.5689778327941895,
+     "celle": 267
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.213267340567167,
+     "celle": 51,
+     "valore": 0.9333513591725149,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.213267340567167,
+     "celle": 8,
+     "valore": 1.0135323890768475,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.213267340567167,
+     "celle": 9,
+     "valore": 1.0067626555979732,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.213267340567167,
+     "celle": 47,
+     "valore": 0.8768135337121239,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.213267340567167,
+     "celle": 8,
+     "valore": 1.0206162230705225,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.213267340567167,
+     "celle": 9,
+     "valore": 1.007815007924082,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.213267340567167,
+     "celle": 24,
+     "valore": 0.8039028879810958,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.213267340567167,
+     "celle": 17,
+     "valore": 1.0284598479678813,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.213267340567167,
+     "celle": 16,
+     "valore": 1.0309748013978464,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.213267340567167,
+     "celle": 145,
+     "valore": 1.032568258357783,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.213267340567167,
+     "celle": 24,
+     "valore": 1.0356367075921322,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.213267340567167,
+     "celle": 25,
+     "valore": 1.101806415758879,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.213267340567167,
+     "celle": 13,
+     "valore": 1.0126656957503868,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.213267340567167,
+     "celle": 140,
+     "valore": 0.9909070667371896,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.213267340567167,
+     "celle": 119,
+     "valore": 0.9696892940708705,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.213267340567167,
+     "celle": 267,
+     "valore": 1.1839873081965184,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 7.241443369441134,
+     "celle": 51
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 7.241443369441134,
+     "celle": 8
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 7.241443369441134,
+     "celle": 9
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 7.241443369441134,
+     "celle": 47
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 7.241443369441134,
+     "celle": 8
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 7.241443369441134,
+     "celle": 9
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.241443369441134,
+     "celle": 24,
+     "valore": 0.8903039260647263,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.17647058823529413,
+     "fondo": 7.241443369441134,
+     "celle": 17
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.241443369441134,
+     "celle": 16,
+     "valore": 1.0339251885609544,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.034482758620689655,
+     "fondo": 7.241443369441134,
+     "celle": 145
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.241443369441134,
+     "celle": 24,
+     "valore": 1.0530898911364894,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.48,
+     "fondo": 7.241443369441134,
+     "celle": 25
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.241443369441134,
+     "celle": 13,
+     "valore": 1.0265555280407572,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.07142857142857142,
+     "fondo": 7.241443369441134,
+     "celle": 140
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 7.241443369441134,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.033707865168539325,
+     "fondo": 7.241443369441134,
+     "celle": 267
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.19390498799499,
+     "celle": 51,
+     "valore": 0.9934185987170522,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.19390498799499,
+     "celle": 8,
+     "valore": 1.0102665648391858,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.19390498799499,
+     "celle": 9,
+     "valore": 1.0266715294270696,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.19390498799499,
+     "celle": 47,
+     "valore": 0.9876188704130028,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.19390498799499,
+     "celle": 8,
+     "valore": 0.9799401867229389,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.19390498799499,
+     "celle": 9,
+     "valore": 0.9912694887636881,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.19390498799499,
+     "celle": 24,
+     "valore": 1.0090139322970573,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.19390498799499,
+     "celle": 17,
+     "valore": 0.9880558315984247,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.19390498799499,
+     "celle": 16,
+     "valore": 1.0096856748784446,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.19390498799499,
+     "celle": 145,
+     "valore": 1.0871109577767393,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.19390498799499,
+     "celle": 24,
+     "valore": 1.0396973128805176,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.19390498799499,
+     "celle": 25,
+     "valore": 1.1083283455085255,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.19390498799499,
+     "celle": 13,
+     "valore": 1.0193282288072052,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.19390498799499,
+     "celle": 140,
+     "valore": 0.9904203174777619,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.19390498799499,
+     "celle": 119,
+     "valore": 0.9445817351640461,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.19390498799499,
+     "celle": 267,
+     "valore": 1.1598241464879202,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2025-10-03 17:05",
+  "corsa": "20251003_00",
+  "fondo_radar": 6.375007629394531,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 6.375007629394531,
+     "celle": 47,
+     "valore": 0.8721557855606079,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.375007629394531,
+     "celle": 8,
+     "valore": 1.0580378770828247,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.375007629394531,
+     "celle": 9,
+     "valore": 0.9631360769271851,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.9423076923076923,
+     "fondo": 6.375007629394531,
+     "celle": 52,
+     "valore": 0.9098028540611267,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.375007629394531,
+     "celle": 10,
+     "valore": 1.1066653728485107,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.8,
+     "fondo": 6.375007629394531,
+     "celle": 10,
+     "valore": 0.9615675210952759,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 6.375007629394531,
+     "celle": 29
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.375007629394531,
+     "celle": 19
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.375007629394531,
+     "celle": 17
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 6.375007629394531,
+     "celle": 106
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.375007629394531,
+     "celle": 27
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.375007629394531,
+     "celle": 40
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.375007629394531,
+     "celle": 13
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.2357142857142857,
+     "fondo": 6.375007629394531,
+     "celle": 140
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.375007629394531,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.375007629394531,
+     "celle": 267
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 8.689935684204102,
+     "celle": 47,
+     "valore": 0.9028400182723999,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.689935684204102,
+     "celle": 8,
+     "valore": 1.0103943347930908,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.689935684204102,
+     "celle": 9,
+     "valore": 1.0805082321166992,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 8.689935684204102,
+     "celle": 52,
+     "valore": 0.9496996998786926,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.689935684204102,
+     "celle": 10,
+     "valore": 1.1012492179870605,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.689935684204102,
+     "celle": 10,
+     "valore": 1.0172451734542847,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 8.689935684204102,
+     "celle": 29
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.689935684204102,
+     "celle": 19
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.35294117647058826,
+     "fondo": 8.689935684204102,
+     "celle": 17
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 8.689935684204102,
+     "celle": 106
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.689935684204102,
+     "celle": 27
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.689935684204102,
+     "celle": 40
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.689935684204102,
+     "celle": 13
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.9071428571428571,
+     "fondo": 8.689935684204102,
+     "celle": 140,
+     "valore": 1.1337999105453491,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.689935684204102,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.689935684204102,
+     "celle": 267
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 9.261924868106643,
+     "celle": 47,
+     "valore": 0.9190101725038031,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.261924868106643,
+     "celle": 8,
+     "valore": 1.0314747429671804,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.261924868106643,
+     "celle": 9,
+     "valore": 0.9976458620675328,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 9.261924868106643,
+     "celle": 52,
+     "valore": 0.9080948814091832,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.261924868106643,
+     "celle": 10,
+     "valore": 1.0408401432081777,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.261924868106643,
+     "celle": 10,
+     "valore": 1.052431218759022,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 9.261924868106643,
+     "celle": 29,
+     "valore": 0.6451102965087648,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.261924868106643,
+     "celle": 19,
+     "valore": 1.1396424878785087,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.261924868106643,
+     "celle": 17,
+     "valore": 1.12385582910842,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 9.261924868106643,
+     "celle": 106,
+     "valore": 0.6707237730698832,
+     "evento": true,
+     "lunghezza_km": 2.0
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.261924868106643,
+     "celle": 27,
+     "valore": 1.0558481857853144,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.261924868106643,
+     "celle": 40,
+     "valore": 1.0555994367370742,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.261924868106643,
+     "celle": 13,
+     "valore": 1.0805937250641884,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.261924868106643,
+     "celle": 140,
+     "valore": 1.0929137589395588,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.261924868106643,
+     "celle": 119,
+     "valore": 1.09244817975932,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.261924868106643,
+     "celle": 267,
+     "valore": 1.0389699256969032,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 9.33554641891948,
+     "celle": 47
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 9.33554641891948,
+     "celle": 8
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 9.33554641891948,
+     "celle": 9
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 9.33554641891948,
+     "celle": 52
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 9.33554641891948,
+     "celle": 10
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 9.33554641891948,
+     "celle": 10
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 9.33554641891948,
+     "celle": 29,
+     "valore": 0.7838933016576228,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.5789473684210527,
+     "fondo": 9.33554641891948,
+     "celle": 19
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.7647058823529411,
+     "fondo": 9.33554641891948,
+     "celle": 17,
+     "valore": 1.1326925351384953,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.009433962264150943,
+     "fondo": 9.33554641891948,
+     "celle": 106
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.33554641891948,
+     "celle": 27,
+     "valore": 1.004224604629801,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.775,
+     "fondo": 9.33554641891948,
+     "celle": 40,
+     "valore": 1.0505197283869407,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.33554641891948,
+     "celle": 13,
+     "valore": 1.1870894577861826,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.07142857142857142,
+     "fondo": 9.33554641891948,
+     "celle": 140
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 9.33554641891948,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.033707865168539325,
+     "fondo": 9.33554641891948,
+     "celle": 267
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 9.487319504178945,
+     "celle": 47,
+     "valore": 0.959511983646421,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.487319504178945,
+     "celle": 8,
+     "valore": 0.9432778659753044,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.487319504178945,
+     "celle": 9,
+     "valore": 0.95371698608082,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 9.487319504178945,
+     "celle": 52,
+     "valore": 0.9549534230567164,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.487319504178945,
+     "celle": 10,
+     "valore": 0.9553144921741281,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.487319504178945,
+     "celle": 10,
+     "valore": 0.9542825940287397,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 9.487319504178945,
+     "celle": 29,
+     "valore": 1.0073682772465407,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.487319504178945,
+     "celle": 19,
+     "valore": 1.0534420674958498,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.487319504178945,
+     "celle": 17,
+     "valore": 1.0063157601842603,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 9.487319504178945,
+     "celle": 106,
+     "valore": 1.0273806159737828,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.487319504178945,
+     "celle": 27,
+     "valore": 1.0921328542205417,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.487319504178945,
+     "celle": 40,
+     "valore": 1.0132608709186388,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.487319504178945,
+     "celle": 13,
+     "valore": 1.0481412599923743,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.487319504178945,
+     "celle": 140,
+     "valore": 0.985404409947375,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.487319504178945,
+     "celle": 119,
+     "valore": 1.1785076703093595,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.487319504178945,
+     "celle": 267,
+     "valore": 1.0746607105234878,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2025-11-21 05:05",
+  "corsa": "20251120_12",
+  "fondo_radar": 8.25213623046875,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 0.96,
+     "fondo": 8.25213623046875,
+     "celle": 50,
+     "valore": 0.7028483152389526,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.25213623046875,
+     "celle": 7,
+     "valore": 0.7173900008201599,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.25213623046875,
+     "celle": 8,
+     "valore": 0.856141984462738,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.9818181818181818,
+     "fondo": 8.25213623046875,
+     "celle": 55,
+     "valore": 0.9227913022041321,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.25213623046875,
+     "celle": 7,
+     "valore": 0.7598032355308533,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.25213623046875,
+     "celle": 7,
+     "valore": 1.0760849714279175,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.9850746268656716,
+     "fondo": 8.25213623046875,
+     "celle": 67,
+     "valore": 0.8785603642463684,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.7142857142857143,
+     "fondo": 8.25213623046875,
+     "celle": 14,
+     "valore": 1.2869396209716797,
+     "evento": true
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.25213623046875,
+     "celle": 14,
+     "valore": 1.1313433647155762,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 8.25213623046875,
+     "celle": 175,
+     "valore": 1.022523045539856,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.9,
+     "fondo": 8.25213623046875,
+     "celle": 20,
+     "valore": 1.0463957786560059,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.25213623046875,
+     "celle": 16,
+     "valore": 1.1512171030044556,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 0.875,
+     "fondo": 8.25213623046875,
+     "celle": 40,
+     "valore": 1.0058002471923828,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 8.25213623046875,
+     "celle": 13,
+     "valore": 1.0748732089996338,
+     "evento": false
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.75,
+     "fondo": 8.25213623046875,
+     "celle": 8,
+     "valore": 1.435991883277893,
+     "evento": true
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.25213623046875,
+     "celle": 8,
+     "valore": 1.7625739574432373,
+     "evento": true
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.9230769230769231,
+     "fondo": 8.25213623046875,
+     "celle": 13,
+     "valore": 1.1409167051315308,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.95,
+     "fondo": 8.25213623046875,
+     "celle": 140,
+     "valore": 1.2391942739486694,
+     "evento": true
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.8991596638655462,
+     "fondo": 8.25213623046875,
+     "celle": 119,
+     "valore": 1.6844122409820557,
+     "evento": true
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.9700374531835206,
+     "fondo": 8.25213623046875,
+     "celle": 267,
+     "valore": 1.4056966304779053,
+     "evento": true
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 50,
+     "valore": 1.3696362972259521,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 7,
+     "valore": 1.4455924034118652,
+     "evento": true
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 8,
+     "valore": 1.492805004119873,
+     "evento": true
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 55,
+     "valore": 1.2245898246765137,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 7,
+     "valore": 1.3848109245300293,
+     "evento": true
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 7,
+     "valore": 1.1941025257110596,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 67,
+     "valore": 1.0753000974655151,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 14,
+     "valore": 1.1081950664520264,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 14,
+     "valore": 1.0527607202529907,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 175,
+     "valore": 0.5984271764755249,
+     "evento": true,
+     "lunghezza_km": 2.0
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 20,
+     "valore": 1.0766937732696533,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 16,
+     "valore": 0.6826345920562744,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 40,
+     "valore": 0.9485137462615967,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 13,
+     "valore": 0.7162368893623352,
+     "evento": false
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 8,
+     "valore": 1.1050105094909668,
+     "evento": false
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 8,
+     "valore": 0.9315844774246216,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 13,
+     "valore": 1.0651295185089111,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 140,
+     "valore": 1.278102993965149,
+     "evento": true
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 119,
+     "valore": 1.0847443342208862,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.637355804443359,
+     "celle": 267,
+     "valore": 0.6009426712989807,
+     "evento": false
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 50,
+     "valore": 1.3084020155761351,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 7,
+     "valore": 1.4424912929897666,
+     "evento": true
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 8,
+     "valore": 1.413204821055655,
+     "evento": true
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 55,
+     "valore": 1.1481248399930284,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 7,
+     "valore": 1.4458564585559441,
+     "evento": true
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 7,
+     "valore": 1.3484647800945286,
+     "evento": true
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 67,
+     "valore": 0.6608387395781589,
+     "evento": true,
+     "lunghezza_km": 2.0
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 14,
+     "valore": 1.1903141981182637,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 14,
+     "valore": 0.9166913251961712,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 175,
+     "valore": 0.5403783116604105,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 20,
+     "valore": 0.9518163169293684,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 16,
+     "valore": 0.5199861975349553,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 40,
+     "valore": 0.8066604742183306,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 13,
+     "valore": 0.9202067798719791,
+     "evento": false
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 8,
+     "valore": 1.1288829630892079,
+     "evento": false
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 8,
+     "valore": 0.9881551603646358,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 13,
+     "valore": 0.9608526365168609,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 140,
+     "valore": 1.325125196040128,
+     "evento": true
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 119,
+     "valore": 1.0470208042844098,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.308405088493471,
+     "celle": 267,
+     "valore": 0.5521301364084112,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 5.806075591435639,
+     "celle": 50
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.806075591435639,
+     "celle": 7
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.806075591435639,
+     "celle": 8
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 5.806075591435639,
+     "celle": 55
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.806075591435639,
+     "celle": 7
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.806075591435639,
+     "celle": 7
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.7014925373134329,
+     "fondo": 5.806075591435639,
+     "celle": 67,
+     "valore": 0.8034427974701842,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.806075591435639,
+     "celle": 14
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.806075591435639,
+     "celle": 14,
+     "valore": 1.1353692956686285,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.25142857142857145,
+     "fondo": 5.806075591435639,
+     "celle": 175
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.806075591435639,
+     "celle": 20,
+     "valore": 1.1823911713729365,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.806075591435639,
+     "celle": 16
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 5.806075591435639,
+     "celle": 40
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 5.806075591435639,
+     "celle": 13
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.806075591435639,
+     "celle": 8
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.806075591435639,
+     "celle": 8
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.806075591435639,
+     "celle": 13,
+     "valore": 1.1887809076744913,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.07142857142857142,
+     "fondo": 5.806075591435639,
+     "celle": 140
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.806075591435639,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.033707865168539325,
+     "fondo": 5.806075591435639,
+     "celle": 267
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 50,
+     "valore": 1.450580969480657,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 7,
+     "valore": 1.7642318733520594,
+     "evento": true
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 8,
+     "valore": 1.5451706997717067,
+     "evento": true
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 55,
+     "valore": 1.1262635364768196,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 7,
+     "valore": 1.4881647116723808,
+     "evento": true
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 7,
+     "valore": 1.162591056438624,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 67,
+     "valore": 0.6498732513158197,
+     "evento": true,
+     "lunghezza_km": 31.0
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 14,
+     "valore": 0.972121981196884,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 14,
+     "valore": 0.7228174954748751,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 175,
+     "valore": 0.5254343471327361,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 20,
+     "valore": 0.7032743902559846,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 16,
+     "valore": 0.6569806551442646,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 40,
+     "valore": 0.533442293624763,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 13,
+     "valore": 0.6438925359675195,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 8,
+     "valore": 0.9729639452325605,
+     "evento": false
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 8,
+     "valore": 0.7115140264265648,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 13,
+     "valore": 0.7207003383055691,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 140,
+     "valore": 1.205511743794475,
+     "evento": true
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 119,
+     "valore": 0.8935580499862261,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.689762809146856,
+     "celle": 267,
+     "valore": 0.6810104254101116,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2025-12-20 17:03",
+  "corsa": "20251220_00",
+  "fondo_radar": 8.839822769165039,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 0.9444444444444444,
+     "fondo": 8.839822769165039,
+     "celle": 18,
+     "valore": 0.8970767855644226,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.8947368421052632,
+     "fondo": 8.839822769165039,
+     "celle": 38,
+     "valore": 0.851827085018158,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.839822769165039,
+     "celle": 6,
+     "valore": 1.0181199312210083,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.839822769165039,
+     "celle": 6,
+     "valore": 1.0237761735916138,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.2692307692307692,
+     "fondo": 8.839822769165039,
+     "celle": 52
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.839822769165039,
+     "celle": 17
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.839822769165039,
+     "celle": 14
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 8.839822769165039,
+     "celle": 175
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.839822769165039,
+     "celle": 16
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.839822769165039,
+     "celle": 22
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.839822769165039,
+     "celle": 13
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.30714285714285716,
+     "fondo": 8.839822769165039,
+     "celle": 140
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.839822769165039,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.839822769165039,
+     "celle": 267
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 6.827353477478027,
+     "celle": 18,
+     "valore": 0.9960582256317139,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 6.827353477478027,
+     "celle": 38,
+     "valore": 0.9769651293754578,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.827353477478027,
+     "celle": 6,
+     "valore": 0.9082967042922974,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.827353477478027,
+     "celle": 6,
+     "valore": 1.0165847539901733,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 6.827353477478027,
+     "celle": 52,
+     "valore": 0.8236280679702759,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.827353477478027,
+     "celle": 17
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.827353477478027,
+     "celle": 14
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.56,
+     "fondo": 6.827353477478027,
+     "celle": 175
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.827353477478027,
+     "celle": 16
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.827353477478027,
+     "celle": 22
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.827353477478027,
+     "celle": 13
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.9428571428571428,
+     "fondo": 6.827353477478027,
+     "celle": 140,
+     "valore": 0.9579814076423645,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.827353477478027,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.827353477478027,
+     "celle": 267
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.466840925847426,
+     "celle": 18,
+     "valore": 1.0347081513148977,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.466840925847426,
+     "celle": 38,
+     "valore": 0.8229189600175513,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.466840925847426,
+     "celle": 6,
+     "valore": 0.987311198353193,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.466840925847426,
+     "celle": 6,
+     "valore": 1.0391974823450385,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.466840925847426,
+     "celle": 52,
+     "valore": 0.6247302508553538,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.466840925847426,
+     "celle": 17,
+     "valore": 0.9083893658660894,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.466840925847426,
+     "celle": 14,
+     "valore": 1.1345590034042876,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 7.466840925847426,
+     "celle": 175,
+     "valore": 0.7087767898516978,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.466840925847426,
+     "celle": 16,
+     "valore": 0.8619739878960717,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.466840925847426,
+     "celle": 22,
+     "valore": 0.9218349863630554,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.466840925847426,
+     "celle": 13,
+     "valore": 0.8511459266441517,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.466840925847426,
+     "celle": 140,
+     "valore": 1.0401666155879754,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.466840925847426,
+     "celle": 119,
+     "valore": 1.3116946261091953,
+     "evento": true
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.466840925847426,
+     "celle": 267,
+     "valore": 0.8900555180566202,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 6.0900690483639055,
+     "celle": 18
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 6.0900690483639055,
+     "celle": 38
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.0900690483639055,
+     "celle": 6
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.0900690483639055,
+     "celle": 6
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.07692307692307693,
+     "fondo": 6.0900690483639055,
+     "celle": 52
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.0900690483639055,
+     "celle": 17,
+     "valore": 1.150505548282102,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.0900690483639055,
+     "celle": 14
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.6685714285714286,
+     "fondo": 6.0900690483639055,
+     "celle": 175,
+     "valore": 0.8045113689302718,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.0900690483639055,
+     "celle": 16
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.0900690483639055,
+     "celle": 22,
+     "valore": 1.1052536710586505,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 6.0900690483639055,
+     "celle": 13,
+     "valore": 1.0625850018700913,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.07142857142857142,
+     "fondo": 6.0900690483639055,
+     "celle": 140
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 6.0900690483639055,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.033707865168539325,
+     "fondo": 6.0900690483639055,
+     "celle": 267
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.893065864905917,
+     "celle": 18,
+     "valore": 1.1117784878995438,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.893065864905917,
+     "celle": 38,
+     "valore": 1.0618491261096086,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.893065864905917,
+     "celle": 6,
+     "valore": 1.0101751919311226,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.893065864905917,
+     "celle": 6,
+     "valore": 1.1332524849583963,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.893065864905917,
+     "celle": 52,
+     "valore": 1.0030741765982125,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.893065864905917,
+     "celle": 17,
+     "valore": 0.9756200525138643,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.893065864905917,
+     "celle": 14,
+     "valore": 1.0734124954911095,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.893065864905917,
+     "celle": 175,
+     "valore": 0.9284411914237297,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.893065864905917,
+     "celle": 16,
+     "valore": 0.9244131127440636,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.893065864905917,
+     "celle": 22,
+     "valore": 0.9654423532877479,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.893065864905917,
+     "celle": 13,
+     "valore": 0.9722288430615451,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.893065864905917,
+     "celle": 140,
+     "valore": 1.0927184072692684,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.893065864905917,
+     "celle": 119,
+     "valore": 1.2788622744924782,
+     "evento": true
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.893065864905917,
+     "celle": 267,
+     "valore": 0.9445707567780796,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2026-01-20 16:56",
+  "corsa": "20260120_00",
+  "fondo_radar": 19.494897842407227,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 19.494897842407227,
+     "celle": 21,
+     "valore": 0.8540695905685425,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 19.494897842407227,
+     "celle": 6,
+     "valore": 1.1131118535995483,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 19.494897842407227,
+     "celle": 6,
+     "valore": 1.1208059787750244,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.9787234042553191,
+     "fondo": 19.494897842407227,
+     "celle": 47,
+     "valore": 0.8207275867462158,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.8571428571428571,
+     "fondo": 19.494897842407227,
+     "celle": 7,
+     "valore": 1.0079561471939087,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 19.494897842407227,
+     "celle": 7,
+     "valore": 1.0874640941619873,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 19.494897842407227,
+     "celle": 66,
+     "valore": 0.7463490962982178,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 19.494897842407227,
+     "celle": 15,
+     "valore": 0.9192149043083191,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.7857142857142857,
+     "fondo": 19.494897842407227,
+     "celle": 14,
+     "valore": 1.0566867589950562,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 19.494897842407227,
+     "celle": 182,
+     "valore": 0.7950798273086548,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 19.494897842407227,
+     "celle": 13,
+     "valore": 0.9376811981201172,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.7333333333333333,
+     "fondo": 19.494897842407227,
+     "celle": 15,
+     "valore": 1.025909423828125,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 19.494897842407227,
+     "celle": 44,
+     "valore": 0.9138288497924805,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 19.494897842407227,
+     "celle": 45,
+     "valore": 0.9263961911201477,
+     "evento": false
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.875,
+     "fondo": 19.494897842407227,
+     "celle": 8,
+     "valore": 1.1818476915359497,
+     "evento": false
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.625,
+     "fondo": 19.494897842407227,
+     "celle": 8,
+     "valore": 1.2341690063476562,
+     "evento": true
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.8461538461538461,
+     "fondo": 19.494897842407227,
+     "celle": 13,
+     "valore": 0.9720492362976074,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.9571428571428572,
+     "fondo": 19.494897842407227,
+     "celle": 140,
+     "valore": 1.005391240119934,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.9327731092436975,
+     "fondo": 19.494897842407227,
+     "celle": 119,
+     "valore": 1.1849254369735718,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.9925093632958801,
+     "fondo": 19.494897842407227,
+     "celle": 267,
+     "valore": 0.9428107738494873,
+     "evento": false
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 21,
+     "valore": 1.131600022315979,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 6,
+     "valore": 1.1247056722640991,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 6,
+     "valore": 1.0808180570602417,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 47,
+     "valore": 1.018358588218689,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 7,
+     "valore": 1.0166155099868774,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 7,
+     "valore": 1.0122374296188354,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 66,
+     "valore": 0.9911643266677856,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 15,
+     "valore": 0.9919071793556213,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 14,
+     "valore": 1.0368294715881348,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 182,
+     "valore": 0.9859657287597656,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 13,
+     "valore": 1.080397605895996,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 15,
+     "valore": 1.0003458261489868,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 44,
+     "valore": 0.9938486814498901,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 45,
+     "valore": 1.0380141735076904,
+     "evento": false
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 8,
+     "valore": 1.045107364654541,
+     "evento": false
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 8,
+     "valore": 1.0970383882522583,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 13,
+     "valore": 1.0001330375671387,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 140,
+     "valore": 1.0440608263015747,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 119,
+     "valore": 1.0377156734466553,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.690147399902344,
+     "celle": 267,
+     "valore": 1.0592511892318726,
+     "evento": false
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 21,
+     "valore": 1.0753230478418232,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 6,
+     "valore": 1.0690341218878672,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 6,
+     "valore": 1.0667685087930097,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 47,
+     "valore": 0.9976233227328934,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 7,
+     "valore": 1.0684029663781007,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 7,
+     "valore": 1.072465846373222,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 66,
+     "valore": 0.9572485292855731,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 15,
+     "valore": 1.0882548022660485,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 14,
+     "valore": 1.077865165679806,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 182,
+     "valore": 0.9599562798249602,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 13,
+     "valore": 0.9981405713130765,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 15,
+     "valore": 1.043987138353179,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 44,
+     "valore": 0.940149065545875,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 45,
+     "valore": 0.9643019402628122,
+     "evento": false
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 8,
+     "valore": 1.0208202235291919,
+     "evento": false
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 8,
+     "valore": 1.0412499313087054,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 13,
+     "valore": 1.0370799841597174,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 140,
+     "valore": 1.0594986004009082,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 119,
+     "valore": 1.0064488794115454,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 17.341239832632827,
+     "celle": 267,
+     "valore": 1.0210930692285278,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 17.578363900380978,
+     "celle": 21
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 17.578363900380978,
+     "celle": 6
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 17.578363900380978,
+     "celle": 6
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 17.578363900380978,
+     "celle": 47
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 17.578363900380978,
+     "celle": 7
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 17.578363900380978,
+     "celle": 7
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.06060606060606061,
+     "fondo": 17.578363900380978,
+     "celle": 66
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 17.578363900380978,
+     "celle": 15,
+     "valore": 1.0760158065411827,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 17.578363900380978,
+     "celle": 14
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.6318681318681318,
+     "fondo": 17.578363900380978,
+     "celle": 182,
+     "valore": 0.9222660022421212,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 17.578363900380978,
+     "celle": 13
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 17.578363900380978,
+     "celle": 15,
+     "valore": 1.026559093851994,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 17.578363900380978,
+     "celle": 44
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 17.578363900380978,
+     "celle": 45
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 17.578363900380978,
+     "celle": 8
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 17.578363900380978,
+     "celle": 8
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 17.578363900380978,
+     "celle": 13,
+     "valore": 1.022566411048688,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.07142857142857142,
+     "fondo": 17.578363900380978,
+     "celle": 140
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 17.578363900380978,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.033707865168539325,
+     "fondo": 17.578363900380978,
+     "celle": 267
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 21,
+     "valore": 1.1188188727317885,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 6,
+     "valore": 1.1007003265921427,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 6,
+     "valore": 1.1071705985010356,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 47,
+     "valore": 1.0403951478436257,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 7,
+     "valore": 1.0351431189663307,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 7,
+     "valore": 1.0408672738026161,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 66,
+     "valore": 1.0242102490410205,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 15,
+     "valore": 1.0270704310926442,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 14,
+     "valore": 1.0313878715178948,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 182,
+     "valore": 0.9810448879631296,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 13,
+     "valore": 0.9452665974311152,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 15,
+     "valore": 1.0331457780452789,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 44,
+     "valore": 1.0348600562737487,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 45,
+     "valore": 1.0346286534637879,
+     "evento": false
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 8,
+     "valore": 1.034363111672517,
+     "evento": false
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 8,
+     "valore": 1.0244147324471966,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 13,
+     "valore": 1.0306241192791703,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 140,
+     "valore": 1.0326795610465862,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 119,
+     "valore": 1.0430402683001399,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 16.922390835024608,
+     "celle": 267,
+     "valore": 0.9324784111485435,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2026-02-19 05:03",
+  "corsa": "20260218_12",
+  "fondo_radar": 4.878565788269043,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.878565788269043,
+     "celle": 32,
+     "valore": 0.8814066052436829,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.878565788269043,
+     "celle": 9,
+     "valore": 1.2421683073043823,
+     "evento": true
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.878565788269043,
+     "celle": 8,
+     "valore": 1.1816997528076172,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.9375,
+     "fondo": 4.878565788269043,
+     "celle": 48,
+     "valore": 0.9224022626876831,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.878565788269043,
+     "celle": 10,
+     "valore": 1.1714507341384888,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.875,
+     "fondo": 4.878565788269043,
+     "celle": 8,
+     "valore": 1.1519778966903687,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.878565788269043,
+     "celle": 66,
+     "valore": 0.6866772174835205,
+     "evento": true,
+     "lunghezza_km": 3.0
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.875,
+     "fondo": 4.878565788269043,
+     "celle": 16,
+     "valore": 0.845535397529602,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.8235294117647058,
+     "fondo": 4.878565788269043,
+     "celle": 17,
+     "valore": 1.1765753030776978,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.9354838709677419,
+     "fondo": 4.878565788269043,
+     "celle": 93,
+     "valore": 0.5124456882476807,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.878565788269043,
+     "celle": 26,
+     "valore": 1.009518027305603,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.92,
+     "fondo": 4.878565788269043,
+     "celle": 25,
+     "valore": 0.9388005137443542,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.878565788269043,
+     "celle": 43,
+     "valore": 0.9469996094703674,
+     "evento": false
+    },
+    "lato sinistro Panarea": {
+     "tipo": "accel",
+     "copertura": 0.8333333333333334,
+     "fondo": 4.878565788269043,
+     "celle": 6,
+     "valore": 0.9756966233253479,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 0.8695652173913043,
+     "fondo": 4.878565788269043,
+     "celle": 23,
+     "valore": 0.6907768249511719,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.8571428571428571,
+     "fondo": 4.878565788269043,
+     "celle": 7,
+     "valore": 1.1530027389526367,
+     "evento": false
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.5,
+     "fondo": 4.878565788269043,
+     "celle": 8
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.6923076923076923,
+     "fondo": 4.878565788269043,
+     "celle": 13,
+     "valore": 1.0043935775756836,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.9571428571428572,
+     "fondo": 4.878565788269043,
+     "celle": 140,
+     "valore": 1.1273804903030396,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.8739495798319328,
+     "fondo": 4.878565788269043,
+     "celle": 119,
+     "valore": 1.1478782892227173,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.9775280898876404,
+     "fondo": 4.878565788269043,
+     "celle": 267,
+     "valore": 1.045389175415039,
+     "evento": false
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 32,
+     "valore": 1.109643816947937,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 9,
+     "valore": 1.0528374910354614,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 8,
+     "valore": 1.1246966123580933,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 48,
+     "valore": 1.1126409769058228,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 10,
+     "valore": 1.1152987480163574,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 8,
+     "valore": 1.1156721115112305,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 66,
+     "valore": 1.0421313047409058,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 16,
+     "valore": 1.0446194410324097,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 17,
+     "valore": 1.0117542743682861,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 93,
+     "valore": 1.0310553312301636,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 26,
+     "valore": 1.065212368965149,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 25,
+     "valore": 1.0035887956619263,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 43,
+     "valore": 1.0335328578948975,
+     "evento": false
+    },
+    "lato sinistro Panarea": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 6,
+     "valore": 1.013780951499939,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 23,
+     "valore": 1.0559911727905273,
+     "evento": false
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 7,
+     "valore": 1.1008727550506592,
+     "evento": false
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 8,
+     "valore": 1.0317569971084595,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 13,
+     "valore": 1.0605766773223877,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 140,
+     "valore": 1.1012650728225708,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 119,
+     "valore": 1.1058403253555298,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.1694769859313965,
+     "celle": 267,
+     "valore": 0.8588462471961975,
+     "evento": false
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 32,
+     "valore": 1.2276241329969448,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 9,
+     "valore": 1.3128746409568317,
+     "evento": true
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 8,
+     "valore": 1.3771399914907005,
+     "evento": true
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 48,
+     "valore": 0.9611850686169372,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 10,
+     "valore": 1.253216962503197,
+     "evento": true
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 8,
+     "valore": 1.2779714189171203,
+     "evento": true
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 66,
+     "valore": 0.4069271737945225,
+     "evento": true,
+     "lunghezza_km": 6.0
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 16,
+     "valore": 1.0946162128789625,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 17,
+     "valore": 0.9680875899368145,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 93,
+     "valore": 0.4595041136522625,
+     "evento": true,
+     "lunghezza_km": 2.0
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 26,
+     "valore": 1.0187777635088948,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 25,
+     "valore": 0.9207315478206181,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 43,
+     "valore": 1.042978381702385,
+     "evento": false
+    },
+    "lato sinistro Panarea": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 6,
+     "valore": 0.9448194884164669,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 23,
+     "valore": 0.5716237192310692,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 7,
+     "valore": 1.07002136096051,
+     "evento": false
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 8,
+     "valore": 1.071394619227208,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 13,
+     "valore": 0.8064137955746719,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 140,
+     "valore": 1.255822632459097,
+     "evento": true
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 119,
+     "valore": 1.0741271147301659,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.806226172052121,
+     "celle": 267,
+     "valore": 0.8345101760916934,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 4.191557655839567,
+     "celle": 32
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.191557655839567,
+     "celle": 9
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.191557655839567,
+     "celle": 8
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 4.191557655839567,
+     "celle": 48
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.191557655839567,
+     "celle": 10
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.191557655839567,
+     "celle": 8
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.015151515151515152,
+     "fondo": 4.191557655839567,
+     "celle": 66
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.9375,
+     "fondo": 4.191557655839567,
+     "celle": 16,
+     "valore": 1.1666862724380065,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.29411764705882354,
+     "fondo": 4.191557655839567,
+     "celle": 17
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.5806451612903226,
+     "fondo": 4.191557655839567,
+     "celle": 93
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.5,
+     "fondo": 4.191557655839567,
+     "celle": 26
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.191557655839567,
+     "celle": 25,
+     "valore": 1.1415263753856417,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 4.191557655839567,
+     "celle": 43
+    },
+    "lato sinistro Panarea": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.191557655839567,
+     "celle": 6
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 4.191557655839567,
+     "celle": 23
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.191557655839567,
+     "celle": 7
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.191557655839567,
+     "celle": 8
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.191557655839567,
+     "celle": 13,
+     "valore": 0.964825853692035,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.07142857142857142,
+     "fondo": 4.191557655839567,
+     "celle": 140
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 4.191557655839567,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.033707865168539325,
+     "fondo": 4.191557655839567,
+     "celle": 267
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 32,
+     "valore": 1.0748417256625564,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 9,
+     "valore": 1.0462266759432384,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 8,
+     "valore": 1.1152135062032178,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 48,
+     "valore": 1.1432982573780335,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 10,
+     "valore": 1.1432382845485172,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 8,
+     "valore": 1.1298857204536095,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 66,
+     "valore": 1.0858492897907461,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 16,
+     "valore": 1.067176785667316,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 17,
+     "valore": 1.064666177978051,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 93,
+     "valore": 1.0262542130418528,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 26,
+     "valore": 0.9007141545572216,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 25,
+     "valore": 1.0285203935159708,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 43,
+     "valore": 1.0289810872930027,
+     "evento": false
+    },
+    "lato sinistro Panarea": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 6,
+     "valore": 1.0225161881152023,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 23,
+     "valore": 1.006981688306054,
+     "evento": false
+    },
+    "lato sinistro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 7,
+     "valore": 1.0404568794070912,
+     "evento": false
+    },
+    "lato destro Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 8,
+     "valore": 1.0142620595619303,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 13,
+     "valore": 1.0407260839478332,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 140,
+     "valore": 1.11787422270542,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 119,
+     "valore": 1.0402722941516989,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.599539069892138,
+     "celle": 267,
+     "valore": 0.8505618697314261,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2026-02-24 17:05",
+  "corsa": "20260224_00",
+  "fondo_radar": 3.2874433994293213,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 3.2874433994293213,
+     "celle": 47,
+     "valore": 0.8456419110298157,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.8571428571428571,
+     "fondo": 3.2874433994293213,
+     "celle": 7,
+     "valore": 1.231960415840149,
+     "evento": true
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 3.2874433994293213,
+     "celle": 8,
+     "valore": 1.1559134721755981,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.4666666666666667,
+     "fondo": 3.2874433994293213,
+     "celle": 45
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 3.2874433994293213,
+     "celle": 8,
+     "valore": 1.1924159526824951,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 3.2874433994293213,
+     "celle": 9,
+     "valore": 1.3080073595046997,
+     "evento": true
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 3.2874433994293213,
+     "celle": 36
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 3.2874433994293213,
+     "celle": 15
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 3.2874433994293213,
+     "celle": 16
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 3.2874433994293213,
+     "celle": 160
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 3.2874433994293213,
+     "celle": 24
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 3.2874433994293213,
+     "celle": 22
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 3.2874433994293213,
+     "celle": 13
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.25,
+     "fondo": 3.2874433994293213,
+     "celle": 140
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 3.2874433994293213,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 3.2874433994293213,
+     "celle": 267
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.405500888824463,
+     "celle": 47,
+     "valore": 0.9809641242027283,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.405500888824463,
+     "celle": 7,
+     "valore": 1.0690956115722656,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.405500888824463,
+     "celle": 8,
+     "valore": 0.9996296167373657,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.405500888824463,
+     "celle": 45,
+     "valore": 1.0456172227859497,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.405500888824463,
+     "celle": 8,
+     "valore": 1.0339769124984741,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.405500888824463,
+     "celle": 9,
+     "valore": 1.033833384513855,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 5.405500888824463,
+     "celle": 36
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.405500888824463,
+     "celle": 15
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0625,
+     "fondo": 5.405500888824463,
+     "celle": 16
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 5.405500888824463,
+     "celle": 160
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.405500888824463,
+     "celle": 24
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.405500888824463,
+     "celle": 22
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.405500888824463,
+     "celle": 13
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.9214285714285714,
+     "fondo": 5.405500888824463,
+     "celle": 140,
+     "valore": 1.0847485065460205,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.405500888824463,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.405500888824463,
+     "celle": 267
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.895625884642308,
+     "celle": 47,
+     "valore": 0.9211501473322328,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.895625884642308,
+     "celle": 7,
+     "valore": 1.0536117960564413,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.895625884642308,
+     "celle": 8,
+     "valore": 1.0125791685126628,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.895625884642308,
+     "celle": 45,
+     "valore": 0.8164676709772214,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.895625884642308,
+     "celle": 8,
+     "valore": 1.0498958927061137,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.895625884642308,
+     "celle": 9,
+     "valore": 1.0521929413957365,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.895625884642308,
+     "celle": 36,
+     "valore": 0.6228873935293305,
+     "evento": true,
+     "lunghezza_km": 6.0
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.895625884642308,
+     "celle": 15,
+     "valore": 1.087273824427327,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.895625884642308,
+     "celle": 16,
+     "valore": 1.1205452386131456,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.895625884642308,
+     "celle": 160,
+     "valore": 0.8750920137952681,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.895625884642308,
+     "celle": 24,
+     "valore": 1.0459092875452793,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.895625884642308,
+     "celle": 22,
+     "valore": 1.2812411971111004,
+     "evento": true
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.895625884642308,
+     "celle": 13,
+     "valore": 1.0664794864811382,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.895625884642308,
+     "celle": 140,
+     "valore": 1.0230807572058886,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.895625884642308,
+     "celle": 119,
+     "valore": 0.9163819475843703,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.895625884642308,
+     "celle": 267,
+     "valore": 1.5284589384997498,
+     "evento": true
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 5.271027295824348,
+     "celle": 47
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.271027295824348,
+     "celle": 7
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.271027295824348,
+     "celle": 8
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 5.271027295824348,
+     "celle": 45
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.271027295824348,
+     "celle": 8
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.271027295824348,
+     "celle": 9
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.271027295824348,
+     "celle": 36,
+     "valore": 0.6558566713058812,
+     "evento": true,
+     "lunghezza_km": 5.0
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.06666666666666667,
+     "fondo": 5.271027295824348,
+     "celle": 15
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.271027295824348,
+     "celle": 16,
+     "valore": 1.0313428449542357,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.075,
+     "fondo": 5.271027295824348,
+     "celle": 160
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.271027295824348,
+     "celle": 24,
+     "valore": 1.0793947107643054,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.3181818181818182,
+     "fondo": 5.271027295824348,
+     "celle": 22
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.271027295824348,
+     "celle": 13,
+     "valore": 1.0479563949794002,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.07142857142857142,
+     "fondo": 5.271027295824348,
+     "celle": 140
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.271027295824348,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.033707865168539325,
+     "fondo": 5.271027295824348,
+     "celle": 267
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.674064559131883,
+     "celle": 47,
+     "valore": 1.0265630978336617,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.674064559131883,
+     "celle": 7,
+     "valore": 1.0142557773735708,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.674064559131883,
+     "celle": 8,
+     "valore": 1.0021747883410677,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.674064559131883,
+     "celle": 45,
+     "valore": 1.0890496403677745,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.674064559131883,
+     "celle": 8,
+     "valore": 1.0420909015627824,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.674064559131883,
+     "celle": 9,
+     "valore": 1.0757777267653013,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.674064559131883,
+     "celle": 36,
+     "valore": 1.1247203524395408,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.674064559131883,
+     "celle": 15,
+     "valore": 1.0473241943964244,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.674064559131883,
+     "celle": 16,
+     "valore": 1.210313210464373,
+     "evento": true
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 4.674064559131883,
+     "celle": 160,
+     "valore": 1.176224325819017,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.674064559131883,
+     "celle": 24,
+     "valore": 1.2000840767307839,
+     "evento": true
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.674064559131883,
+     "celle": 22,
+     "valore": 1.2868608030360926,
+     "evento": true
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.674064559131883,
+     "celle": 13,
+     "valore": 1.2156724526216092,
+     "evento": true
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.674064559131883,
+     "celle": 140,
+     "valore": 1.1486593061012873,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.674064559131883,
+     "celle": 119,
+     "valore": 0.7949297102648997,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 4.674064559131883,
+     "celle": 267,
+     "valore": 1.3095167220150605,
+     "evento": true
+    }
+   }
+  }
+ },
+ {
+  "scena": "2026-05-07 17:05",
+  "corsa": "20260507_00",
+  "fondo_radar": 5.810309886932373,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 5.810309886932373,
+     "celle": 22,
+     "valore": 1.189265251159668,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.9347826086956522,
+     "fondo": 5.810309886932373,
+     "celle": 46,
+     "valore": 1.352767825126648,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.810309886932373,
+     "celle": 6,
+     "valore": 1.4112844467163086,
+     "evento": true
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 5.810309886932373,
+     "celle": 6,
+     "valore": 1.4457060098648071,
+     "evento": true
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.16666666666666666,
+     "fondo": 5.810309886932373,
+     "celle": 60
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.810309886932373,
+     "celle": 16
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.810309886932373,
+     "celle": 15
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 5.810309886932373,
+     "celle": 149
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.810309886932373,
+     "celle": 21
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.810309886932373,
+     "celle": 23
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.810309886932373,
+     "celle": 13
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.2714285714285714,
+     "fondo": 5.810309886932373,
+     "celle": 140
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.810309886932373,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 5.810309886932373,
+     "celle": 267
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 8.73698902130127,
+     "celle": 22,
+     "valore": 0.9816630482673645,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 8.73698902130127,
+     "celle": 46,
+     "valore": 1.0068398714065552,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.73698902130127,
+     "celle": 6,
+     "valore": 1.1525617837905884,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.73698902130127,
+     "celle": 6,
+     "valore": 1.112339735031128,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.95,
+     "fondo": 8.73698902130127,
+     "celle": 60,
+     "valore": 1.0841281414031982,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.73698902130127,
+     "celle": 16
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.73698902130127,
+     "celle": 15
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.5771812080536913,
+     "fondo": 8.73698902130127,
+     "celle": 149
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.73698902130127,
+     "celle": 21
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.73698902130127,
+     "celle": 23
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.73698902130127,
+     "celle": 13
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.9285714285714286,
+     "fondo": 8.73698902130127,
+     "celle": 140,
+     "valore": 1.1485950946807861,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.73698902130127,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.73698902130127,
+     "celle": 267
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 8.256432860122361,
+     "celle": 22,
+     "valore": 1.254909218387295,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 8.256432860122361,
+     "celle": 46,
+     "valore": 1.126024836791536,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.256432860122361,
+     "celle": 6,
+     "valore": 0.9129331027610651,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.256432860122361,
+     "celle": 6,
+     "valore": 1.0394510813392202,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 8.256432860122361,
+     "celle": 60,
+     "valore": 0.6912422673712489,
+     "evento": true,
+     "lunghezza_km": 6.0
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.256432860122361,
+     "celle": 16,
+     "valore": 0.9206577911062911,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.256432860122361,
+     "celle": 15,
+     "valore": 1.185521672473306,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 8.256432860122361,
+     "celle": 149,
+     "valore": 0.7404324555604272,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.256432860122361,
+     "celle": 21,
+     "valore": 1.5484833452051197,
+     "evento": true
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.256432860122361,
+     "celle": 23,
+     "valore": 0.8828340423466478,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.256432860122361,
+     "celle": 13,
+     "valore": 0.79004681739078,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.256432860122361,
+     "celle": 140,
+     "valore": 1.0132877093981179,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.256432860122361,
+     "celle": 119,
+     "valore": 1.1325955917832664,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.256432860122361,
+     "celle": 267,
+     "valore": 1.535765641926136,
+     "evento": true
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 7.928334173955726,
+     "celle": 22
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 7.928334173955726,
+     "celle": 46
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 7.928334173955726,
+     "celle": 6
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 7.928334173955726,
+     "celle": 6
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.03333333333333333,
+     "fondo": 7.928334173955726,
+     "celle": 60
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.928334173955726,
+     "celle": 16,
+     "valore": 1.1782116983013096,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 7.928334173955726,
+     "celle": 15
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.6174496644295302,
+     "fondo": 7.928334173955726,
+     "celle": 149,
+     "valore": 0.6939178111868387,
+     "evento": true,
+     "lunghezza_km": 2.0
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.2857142857142857,
+     "fondo": 7.928334173955726,
+     "celle": 21
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.928334173955726,
+     "celle": 23,
+     "valore": 0.9009760444463448,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 7.928334173955726,
+     "celle": 13,
+     "valore": 0.8935180090359772,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.07142857142857142,
+     "fondo": 7.928334173955726,
+     "celle": 140
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 7.928334173955726,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.033707865168539325,
+     "fondo": 7.928334173955726,
+     "celle": 267
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 8.355751048883244,
+     "celle": 22,
+     "valore": 1.016876397749571,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 8.355751048883244,
+     "celle": 46,
+     "valore": 1.1017691578163906,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.355751048883244,
+     "celle": 6,
+     "valore": 1.175788788678427,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.355751048883244,
+     "celle": 6,
+     "valore": 1.1744017943006442,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 8.355751048883244,
+     "celle": 60,
+     "valore": 1.178989998808105,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.355751048883244,
+     "celle": 16,
+     "valore": 1.1474707497473036,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.355751048883244,
+     "celle": 15,
+     "valore": 1.1753878725591762,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 8.355751048883244,
+     "celle": 149,
+     "valore": 0.9297454603817176,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.355751048883244,
+     "celle": 21,
+     "valore": 0.863790562177895,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.355751048883244,
+     "celle": 23,
+     "valore": 1.0817880878862633,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.355751048883244,
+     "celle": 13,
+     "valore": 1.1042277825275155,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.355751048883244,
+     "celle": 140,
+     "valore": 1.1912100014093527,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.355751048883244,
+     "celle": 119,
+     "valore": 1.2590752192711785,
+     "evento": true
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.355751048883244,
+     "celle": 267,
+     "valore": 0.8440724864698403,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2026-05-13 17:03",
+  "corsa": "20260513_00",
+  "fondo_radar": 10.840643882751465,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 10.840643882751465,
+     "celle": 48,
+     "valore": 0.7997679710388184,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 10.840643882751465,
+     "celle": 6,
+     "valore": 0.9547403454780579,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 10.840643882751465,
+     "celle": 6,
+     "valore": 1.1230882406234741,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.37777777777777777,
+     "fondo": 10.840643882751465,
+     "celle": 45
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 10.840643882751465,
+     "celle": 7,
+     "valore": 1.0183897018432617,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 10.840643882751465,
+     "celle": 7,
+     "valore": 1.033149003982544,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 10.840643882751465,
+     "celle": 45
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 10.840643882751465,
+     "celle": 15
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 10.840643882751465,
+     "celle": 17
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 10.840643882751465,
+     "celle": 162
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 10.840643882751465,
+     "celle": 23
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 10.840643882751465,
+     "celle": 21
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 10.840643882751465,
+     "celle": 13
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.3,
+     "fondo": 10.840643882751465,
+     "celle": 140
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 10.840643882751465,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 10.840643882751465,
+     "celle": 267
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 10.220544815063477,
+     "celle": 48,
+     "valore": 1.0171645879745483,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 10.220544815063477,
+     "celle": 6,
+     "valore": 1.0331237316131592,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 10.220544815063477,
+     "celle": 6,
+     "valore": 1.0564825534820557,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 10.220544815063477,
+     "celle": 45,
+     "valore": 1.0044200420379639,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 10.220544815063477,
+     "celle": 7,
+     "valore": 0.9949290156364441,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 10.220544815063477,
+     "celle": 7,
+     "valore": 1.0118756294250488,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 10.220544815063477,
+     "celle": 45
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 10.220544815063477,
+     "celle": 15
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 0.11764705882352941,
+     "fondo": 10.220544815063477,
+     "celle": 17
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 10.220544815063477,
+     "celle": 162
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 10.220544815063477,
+     "celle": 23
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 10.220544815063477,
+     "celle": 21
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 10.220544815063477,
+     "celle": 13
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.95,
+     "fondo": 10.220544815063477,
+     "celle": 140,
+     "valore": 1.0281752347946167,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 10.220544815063477,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 10.220544815063477,
+     "celle": 267
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 9.070531379634463,
+     "celle": 48,
+     "valore": 1.0242369259864685,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.070531379634463,
+     "celle": 6,
+     "valore": 1.0824888690963546,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.070531379634463,
+     "celle": 6,
+     "valore": 1.0996211964618674,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 9.070531379634463,
+     "celle": 45,
+     "valore": 0.9470087161742008,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.070531379634463,
+     "celle": 7,
+     "valore": 1.083662664576769,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.070531379634463,
+     "celle": 7,
+     "valore": 1.0781827732969194,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 9.070531379634463,
+     "celle": 45,
+     "valore": 0.9108936260385324,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.070531379634463,
+     "celle": 15,
+     "valore": 1.0821032805151014,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.070531379634463,
+     "celle": 17,
+     "valore": 1.092249388073275,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 9.070531379634463,
+     "celle": 162,
+     "valore": 0.661241333324171,
+     "evento": true,
+     "lunghezza_km": 4.0
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.070531379634463,
+     "celle": 23,
+     "valore": 1.0116869596551317,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.070531379634463,
+     "celle": 21,
+     "valore": 0.9960779907808809,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.070531379634463,
+     "celle": 13,
+     "valore": 1.034686266839335,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.070531379634463,
+     "celle": 140,
+     "valore": 1.0925929195468798,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.070531379634463,
+     "celle": 119,
+     "valore": 1.0984982830968588,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.070531379634463,
+     "celle": 267,
+     "valore": 1.0883375372005166,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 8.818284887117306,
+     "celle": 48
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.818284887117306,
+     "celle": 6
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.818284887117306,
+     "celle": 6
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 0.0,
+     "fondo": 8.818284887117306,
+     "celle": 45
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.818284887117306,
+     "celle": 7
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.818284887117306,
+     "celle": 7
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 8.818284887117306,
+     "celle": 45,
+     "valore": 0.9422251141370931,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.818284887117306,
+     "celle": 15
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.818284887117306,
+     "celle": 17,
+     "valore": 1.1382264695594873,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 0.08024691358024691,
+     "fondo": 8.818284887117306,
+     "celle": 162
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.818284887117306,
+     "celle": 23,
+     "valore": 1.236175550366652,
+     "evento": true
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 0.2857142857142857,
+     "fondo": 8.818284887117306,
+     "celle": 21
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 8.818284887117306,
+     "celle": 13,
+     "valore": 1.2488019674707933,
+     "evento": true
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 0.07142857142857142,
+     "fondo": 8.818284887117306,
+     "celle": 140
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 0.0,
+     "fondo": 8.818284887117306,
+     "celle": 119
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 0.033707865168539325,
+     "fondo": 8.818284887117306,
+     "celle": 267
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 9.27776246109451,
+     "celle": 48,
+     "valore": 1.0594830593715625,
+     "evento": false
+    },
+    "lato sinistro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.27776246109451,
+     "celle": 6,
+     "valore": 1.0356013960656594,
+     "evento": false
+    },
+    "lato destro Alicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.27776246109451,
+     "celle": 6,
+     "valore": 1.064343336908124,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 9.27776246109451,
+     "celle": 45,
+     "valore": 1.0421654912529152,
+     "evento": false
+    },
+    "lato sinistro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.27776246109451,
+     "celle": 7,
+     "valore": 1.0444784614430571,
+     "evento": false
+    },
+    "lato destro Filicudi": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.27776246109451,
+     "celle": 7,
+     "valore": 1.0730497472923044,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 9.27776246109451,
+     "celle": 45,
+     "valore": 1.008432813610356,
+     "evento": false
+    },
+    "lato sinistro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.27776246109451,
+     "celle": 15,
+     "valore": 1.0131316316445307,
+     "evento": false
+    },
+    "lato destro Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.27776246109451,
+     "celle": 17,
+     "valore": 1.0414318991209042,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "copertura": 1.0,
+     "fondo": 9.27776246109451,
+     "celle": 162,
+     "valore": 0.9817451427917405,
+     "evento": false
+    },
+    "lato sinistro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.27776246109451,
+     "celle": 23,
+     "valore": 1.0293241550336114,
+     "evento": false
+    },
+    "lato destro Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.27776246109451,
+     "celle": 21,
+     "valore": 1.0220678829217051,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.27776246109451,
+     "celle": 13,
+     "valore": 1.03932882949235,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.27776246109451,
+     "celle": 140,
+     "valore": 1.054889722755058,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.27776246109451,
+     "celle": 119,
+     "valore": 0.9268096142448904,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "accel",
+     "copertura": 1.0,
+     "fondo": 9.27776246109451,
+     "celle": 267,
+     "valore": 1.0160518613901275,
+     "evento": false
+    }
+   }
+  }
+ }
+]
