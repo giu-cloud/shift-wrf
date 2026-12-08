@@ -324,9 +324,9 @@ const voti=()=>{try{return JSON.parse(localStorage.getItem("phx_voti")||"{}")}ca
 const vecchi=()=>{try{return JSON.parse(localStorage.getItem("phx_segni")||"{}")}catch(e){return {}}};
 const salvaVoti=x=>{try{localStorage.setItem("phx_voti",JSON.stringify(x))}catch(e){}; $("contasegni").textContent=`${Object.keys(x).length} risposte in questo browser`};
 function htmlScheda(serie,sc){
-  const k=serie+"/"+sc.scena, v=voti()[k], fatto=!!v, L=Object.keys(sc.lettere);
-  const nomi=fatto?" · "+L.map(l=>`<b>${l}</b> = ${esc(sc.lettere[l])}`).join(", "):"";
-  const caselle=L.map(l=>`<label style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:14px"><input type="checkbox" class="voto" data-k="${esc(k)}" value="${l}" ${v&&v.scelte&&v.scelte.includes(l)?"checked":""} style="width:24px;height:24px"> ${l} somiglia al radar</label>`).join("");
+  const k=serie+"/"+sc.scena, v=voti()[k], fatto=!!v, LETT=Object.keys(sc.lettere);
+  const nomi=fatto?" · "+LETT.map(l=>`<b>${l}</b> = ${esc(sc.lettere[l])}`).join(", "):"";
+  const caselle=LETT.map(l=>`<label style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:14px"><input type="checkbox" class="voto" data-k="${esc(k)}" value="${l}" ${v&&v.scelte&&v.scelte.includes(l)?"checked":""} style="width:24px;height:24px"> ${l} somiglia al radar</label>`).join("");
   const altri=["nessuno","non valutabile"].map(c=>`<label style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:14px"><input type="checkbox" class="voto" data-k="${esc(k)}" value="${c}" ${v&&v.scelte&&v.scelte.includes(c)?"checked":""} style="width:24px;height:24px"> ${c}</label>`).join("");
   return `<div class="run"><b>${esc(sc.ora_radar)} UTC</b> · vento di fondo ${sc.vento_di_fondo_nodi} nodi da ${sc.da_gradi}° · radar sul ${Math.round(sc.copertura*100)}% del mare${nomi}<br>
     <a href="${GREZZO+serie+"/"+esc(sc.file)}"><img src="${GREZZO+serie+"/"+esc(sc.file)}" alt="Radar e modelli, ${esc(sc.ora_radar)}" style="width:100%;height:auto;border-radius:8px;margin:6px 0" loading="lazy"></a>
