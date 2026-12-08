@@ -320,7 +320,7 @@ async function radar(){
   }catch(e){ $("radar").textContent="Radar: copia non ancora creata."; }
 }
 // --- Confronti (F65, 8/12/2026): schede per l'occhio nel ramo sonde; risposte di Giano in questo browser, mandate come issue
-const GREZZO="https://raw.githubusercontent.com/"+REPO+"/sonde/schede/", GREZZO_TEMPO="https://raw.githubusercontent.com/"+REPO+"/occhio-a-tempo/schede/", SERIE=["occhio_k12","occhio_veri_cinque"], MAX_SCHEDE=12;
+const GREZZO="https://raw.githubusercontent.com/"+REPO+"/sonde/schede/", GREZZO_TEMPO="https://raw.githubusercontent.com/"+REPO+"/occhio-a-tempo/schede/", SERIE=["occhio_k12","occhio_veri_cinque"], MAX_SCHEDE=40; // tutte in vista: con 12 le altre finivano in una tendina chiusa e non si vedevano
 const voti=()=>{try{return JSON.parse(localStorage.getItem("phx_voti")||"{}")}catch(e){return {}}};
 const vecchi=()=>{try{return JSON.parse(localStorage.getItem("phx_segni")||"{}")}catch(e){return {}}};
 const salvaVoti=x=>{try{localStorage.setItem("phx_voti",JSON.stringify(x))}catch(e){}; $("contasegni").textContent=`${Object.keys(x).length} risposte in questo browser`};
