@@ -320,13 +320,13 @@ async function radar(){
   }catch(e){ $("radar").textContent="Radar: copia non ancora creata."; }
 }
 // --- Confronti (F65, 8/12/2026): schede per l'occhio nel ramo sonde; risposte di Giano in questo browser, mandate come issue
-const GREZZO="https://raw.githubusercontent.com/"+REPO+"/sonde/schede/", GREZZO_TEMPO="https://raw.githubusercontent.com/"+REPO+"/occhio-a-tempo/schede/", SERIE=["occhio_k12","occhio_veri_cinque"], MAX_SCHEDE=40; // tutte in vista: con 12 le altre finivano in una tendina chiusa e non si vedevano
+const GREZZO="https://raw.githubusercontent.com/"+REPO+"/sonde/schede/", GREZZO_TEMPO="https://raw.githubusercontent.com/"+REPO+"/occhio-a-tempo/schede/", SERIE=["occhio_serie2","occhio_k12","occhio_veri_cinque"], MAX_SCHEDE=40; // tutte in vista: con 12 le altre finivano in una tendina chiusa e non si vedevano
 const voti=()=>{try{return JSON.parse(localStorage.getItem("phx_voti")||"{}")}catch(e){return {}}};
 const vecchi=()=>{try{return JSON.parse(localStorage.getItem("phx_segni")||"{}")}catch(e){return {}}};
 const salvaVoti=x=>{try{localStorage.setItem("phx_voti",JSON.stringify(x))}catch(e){}; $("contasegni").textContent=`${Object.keys(x).length} risposte in questo browser`};
 function htmlScheda(serie,sc){
   const k=serie+"/"+sc.scena, v=voti()[k], fatto=!!v, LETT=Object.keys(sc.lettere);
-  const nomi=fatto?" · "+LETT.map(l=>`<b>${l}</b> = ${esc(sc.lettere[l])}`).join(", "):"";
+  const nomi=!fatto?"":sc.coperte?" · <b>risposta registrata</b>":" · "+LETT.map(l=>`<b>${l}</b> = ${esc(sc.lettere[l])}`).join(", ");
   const caselle=LETT.map(l=>`<label style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:14px"><input type="checkbox" class="voto" data-k="${esc(k)}" value="${l}" ${v&&v.scelte&&v.scelte.includes(l)?"checked":""} style="width:24px;height:24px"> ${l} somiglia al radar</label>`).join("");
   const altri=["nessuno","non valutabile"].map(c=>`<label style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:14px"><input type="checkbox" class="voto" data-k="${esc(k)}" value="${c}" ${v&&v.scelte&&v.scelte.includes(c)?"checked":""} style="width:24px;height:24px"> ${c}</label>`).join("");
   return `<div class="run"><b>${esc(sc.ora_radar)} UTC</b> · vento di fondo ${sc.vento_di_fondo_nodi} nodi da ${sc.da_gradi}° · radar sul ${Math.round(sc.copertura*100)}% del mare${nomi}<br>
@@ -341,14 +341,22 @@ async function schede(){
     let ind=null, base=GREZZO;
     for(const g of [GREZZO_TEMPO, GREZZO]){ try{ const r=await fetch(g+serie+"/indice.json",{cache:"no-store"}); if(r.ok){ ind=await r.json(); base=g; break; } }catch(e){} }
     if(!ind) continue;
-    ind.schede.forEach(sc=>sc.base=base);
+    ind.schede.forEach(sc=>{sc.base=base; sc.coperte=!!ind.coperte;});
     ind.schede.forEach(sc=>tutte.push({serie,sc}));
     (ind.non_giudicabili||[]).forEach(x=>scartate.push(`${esc(x.scena)} UTC (${esc(serie.replace("occhio_",""))}): ${esc(x.motivo)}`));
   }
   if(!tutte.length) return;
   tutte.sort((a,b)=>(b.sc.vento_di_fondo_nodi-a.sc.vento_di_fondo_nodi)||(b.sc.copertura-a.sc.copertura));
-  $("schede").innerHTML=tutte.slice(0,MAX_SCHEDE).map(x=>htmlScheda(x.serie,x.sc)).join("");
-  if(tutte.length>MAX_SCHEDE){ $("altreschede").style.display="block"; $("schede2").innerHTML=tutte.slice(MAX_SCHEDE).map(x=>htmlScheda(x.serie,x.sc)).join(""); }
+  // F69: se c'è una serie nuova (nomi coperti fino alla fine), va in testa; le schede già votate in una tendina
+  const nuove=tutte.filter(x=>x.sc.coperte), vecchie=tutte.filter(x=>!x.sc.coperte);
+  if(nuove.length){
+    $("schede").innerHTML=`<p class="meta"><b>Seconda serie (${nuove.length} schede):</b> le stesse scene di prima, con pannelli diversi. Qui i nomi non si scoprono dopo ogni risposta: li vedi alla fine, quando hai mandato le risposte.</p>`+nuove.map(x=>htmlScheda(x.serie,x.sc)).join("");
+    $("altreschede").style.display="block"; $("altreschede").querySelector("summary").textContent=`Prima serie, già votata (${vecchie.length} schede)`;
+    $("schede2").innerHTML=vecchie.map(x=>htmlScheda(x.serie,x.sc)).join("");
+  } else {
+    $("schede").innerHTML=tutte.slice(0,MAX_SCHEDE).map(x=>htmlScheda(x.serie,x.sc)).join("");
+    if(tutte.length>MAX_SCHEDE){ $("altreschede").style.display="block"; $("schede2").innerHTML=tutte.slice(MAX_SCHEDE).map(x=>htmlScheda(x.serie,x.sc)).join(""); }
+  }
   if(scartate.length){ $("nongiud").style.display="block"; $("nongiudlista").innerHTML=scartate.join("<br>"); }
   document.querySelectorAll(".conferma").forEach(b=>b.addEventListener("click",()=>{
     const k=b.dataset.k, scelte=[...document.querySelectorAll(`.voto[data-k="${k}"]`)].filter(c=>c.checked).map(c=>c.value);
