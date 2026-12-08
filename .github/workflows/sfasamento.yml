@@ -1,0 +1,61 @@
+name: Sfasamento delle schede
+
+# Domanda di Giano (8/12/2026, 19:57): nelle schede della prima serie, le scie che non tornano sono un modello
+# sbagliato o un vento arrivato a un'altra ora? strumenti/sfasamento_schede.py. Ramo sonde: schede/sfasamento.md.
+
+run-name: "Sfasamento delle schede (prima serie)"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  schede:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q eccodes numpy scipy global-land-mask matplotlib
+      - name: Dati
+        run: |
+          git fetch -q --depth 1 origin sonde
+          git show "FETCH_HEAD:scene/liste_sviluppo_20261206.json" | python -c "import json,sys; json.dump(json.load(sys.stdin)['dodici'], open('k12.json','w'))"
+          git show "FETCH_HEAD:schede/occhio_k12/indice.json" > indice_k12.json
+          git show "FETCH_HEAD:schede/occhio_veri_cinque/indice.json" > indice_veri.json
+          cat > veri.json <<'J'
+          [{"ora": "2026-11-04 17:04", "corsa": "2026-11-04 00z"}, {"ora": "2026-11-05 05:03", "corsa": "2026-11-04 00z"},
+           {"ora": "2026-11-28 17:04", "corsa": "2026-11-28 00z"}, {"ora": "2026-11-29 05:03", "corsa": "2026-11-28 00z"},
+           {"ora": "2026-12-05 16:55", "corsa": "2026-12-05 00z"}]
+          J
+          mkdir -p radar_costa radar_nostro grib g
+          for t in s1a-sar-asc s1a-sar-desc s1c-sar-asc s1c-sar-desc; do
+            curl -sSLf -o "radar_costa/costa_eolie_nrt_l3-$t.npz" "https://github.com/giu-cloud/shift-grib/releases/download/costa-sar/costa_eolie_nrt_l3-$t.npz"
+          done
+          gh release download radar-eolie -p "radar_eolie_2026-1[12]_*.npz" -D radar_nostro
+          gh release download passo-a -p "phoenician_k12_*_333m_333m.grb2" -p "phoenician_b1_12_*_normale_1km.grb2" -D grib
+          gh release download prove-grib -p "phoenician_eolie_*_1km.grb2" -p "phoenician_eolie_20261104_00_h*_3km.grb2" -p "phoenician_eolie_20261128_00_h*_3km.grb2" -p "phoenician_eolie_20261205_00_h9_*_3km.grb2" -D g
+          for c in 2026112800 2026120500; do curl -sSLf -o grib/icon-2i_$c.grb2 "https://github.com/giu-cloud/shift-grib/releases/download/archivio-${c:0:4}-${c:4:2}/icon-2i_$c.grb2" || true; done
+          for c in 20261104_00 20261128_00 20261205_00; do
+            for d in 1km 3km; do cat g/phoenician_eolie_${c}_h*_inv-no_2dom_${d}.grb2 > grib/phoenician_veri_${c}_normale_${d}.grb2; done
+          done
+          # le previsioni quotidiane, solo come serbatoio dei pannelli in più
+          for c in $(ls g | grep -oE "eolie_2026120[6-9]_[0-9]{2}" | sort -u | sed 's/eolie_//'); do
+            cat g/phoenician_eolie_${c}_*1km.grb2 > grib/phoenician_quotidiana_${c}_1km.grb2
+          done
+          ls -la grib
+      - name: Sfasamento
+        run: python strumenti/sfasamento_schede.py indice_k12.json indice_veri.json radar_costa radar_nostro grib /tmp/sfasamento.md && cat /tmp/sfasamento.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Nel ramo sonde
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -B sonde FETCH_HEAD
+          mkdir -p schede && cp /tmp/sfasamento.md /tmp/sfasamento.json schede/
+          git add schede && git commit -q -m "Sfasamento delle schede (domanda di Giano)" || exit 0
+          for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep 10; git pull -q --rebase origin sonde; done
