@@ -9,10 +9,10 @@
    "da_gradi": 356,
    "copertura": 0.95,
    "lettere": {
-    "A": "ECMWF della corsa (0,1°)",
-    "B": "ICON-2I",
-    "C": "Phoenician 1 km",
-    "D": "Phoenician 3 km"
+    "A": "ICON-2I",
+    "B": "Phoenician 3 km",
+    "C": "ECMWF della corsa (0,1°)",
+    "D": "Phoenician 1 km"
    }
   },
   {
@@ -23,9 +23,9 @@
    "da_gradi": 100,
    "copertura": 0.95,
    "lettere": {
-    "A": "ECMWF della corsa (0,1°)",
-    "B": "Phoenician 3 km",
-    "C": "Phoenician 1 km"
+    "A": "Phoenician 3 km",
+    "B": "Phoenician 1 km",
+    "C": "ECMWF della corsa (0,1°)"
    }
   },
   {
@@ -36,10 +36,10 @@
    "da_gradi": 325,
    "copertura": 0.95,
    "lettere": {
-    "A": "ECMWF della corsa (0,1°)",
-    "B": "Phoenician 3 km",
-    "C": "Phoenician 1 km",
-    "D": "ICON-2I"
+    "A": "ICON-2I",
+    "B": "Phoenician 1 km",
+    "C": "ECMWF della corsa (0,1°)",
+    "D": "Phoenician 3 km"
    }
   }
  ],
