@@ -44,7 +44,7 @@ def nativo(istanti, t, riq):
     if len(la) < 2 or len(lo) < 2:
         return None
     f = cr.forza_al_tempo(istanti, t, la, lo)
-    return None if f is None else ritaglio(la, lo, f, riq)
+    return None if f is None else (la, lo, f)  # non ritagliato: ECMWF a 0,25° ha poche celle nel riquadro; i limiti li fa il disegno
 
 
 def disegna(radar, modelli, riq, titolo, percorso, vmax):
