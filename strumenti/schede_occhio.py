@@ -65,10 +65,11 @@ def disegna(radar, modelli, riq, titolo, percorso, vmax):
     from global_land_mask import globe
     s, n, w, e = riq
     k = len(modelli)
-    # il radar in alto, grande; i modelli sotto, in fila, tutti della stessa misura
-    fig = plt.figure(figsize=(15, 14))
-    gs = fig.add_gridspec(2, 2 * k, height_ratios=[1.7, 1])
-    assi = [fig.add_subplot(gs[0, max(0, k - 2):min(2 * k, k + 2)])] + [fig.add_subplot(gs[1, 2 * i:2 * i + 2]) for i in range(k)]
+    # il radar in alto, grande; i modelli sotto, tre per riga, tutti della stessa misura
+    righe = (k + 2) // 3
+    fig = plt.figure(figsize=(15, 8 + 4.6 * righe))
+    gs = fig.add_gridspec(1 + righe, 6, height_ratios=[2.2] + [1] * righe)
+    assi = [fig.add_subplot(gs[0, 1:5])] + [fig.add_subplot(gs[1 + i // 3, 2 * (i % 3):2 * (i % 3) + 2]) for i in range(k)]
     TL, TO = np.meshgrid(np.arange(s, n, 0.002), np.arange(w, e, 0.002), indexing="ij")
     terra = globe.is_land(TL, TO).astype(float)
     m = None
@@ -91,7 +92,7 @@ def disegna(radar, modelli, riq, titolo, percorso, vmax):
     if m is not None:
         fig.colorbar(m, ax=assi, orientation="horizontal", fraction=0.04, pad=0.06, label="vento, nodi (stessa scala per tutti)")
     fig.suptitle(titolo, fontsize=13)
-    fig.savefig(percorso, dpi=100)
+    fig.savefig(percorso, dpi=100, bbox_inches="tight")
     plt.close(fig)
 
 
