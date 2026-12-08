@@ -316,7 +316,7 @@ async function radar(){
   }catch(e){ $("radar").textContent="Radar: copia non ancora creata."; }
 }
 // --- Confronti: schede nel ramo sonde, segni di Giano in questo browser, mandati come issue di GitHub
-const GREZZO="https://raw.githubusercontent.com/"+REPO+"/sonde/schede/", SERIE=["k12_dodici","b1_12_dodici","b1_28_quaranta"];
+const GREZZO="https://raw.githubusercontent.com/"+REPO+"/sonde/schede/", SERIE=["veri_cinque","k12_dodici","b1_12_dodici"];
 const segni=()=>{try{return JSON.parse(localStorage.getItem("phx_segni")||"{}")}catch(e){return {}}};
 const salvaSegni=x=>{try{localStorage.setItem("phx_segni",JSON.stringify(x))}catch(e){}; $("contasegni").textContent=`${Object.keys(x).length} segni in questo browser`};
 async function schede(){
