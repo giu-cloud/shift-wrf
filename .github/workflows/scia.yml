@@ -1,0 +1,57 @@
+name: Rapporto di scia
+
+# F64 (8/12/2026): rapporto di scia su tutte le isole, rumore del radar dalle isole finte, soglie alla cieca, Kothon
+# contro il chilometro (strumenti/scia_rapporto.py). Serie k12 (12 scene di sviluppo) e veri_cinque (versione 0 vera).
+# Ramo sonde: scia/.
+
+run-name: "Rapporto di scia · k12 e veri_cinque"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q eccodes numpy scipy global-land-mask
+      - name: Dati
+        run: |
+          git fetch -q --depth 1 origin sonde
+          git show "FETCH_HEAD:scene/liste_sviluppo_20261206.json" | python -c "import json,sys; json.dump(json.load(sys.stdin)['dodici'], open('k12.json','w'))"
+          cat > veri.json <<'J'
+          [{"ora": "2026-11-04 17:04", "corsa": "2026-11-04 00z"}, {"ora": "2026-11-05 05:03", "corsa": "2026-11-04 00z"},
+           {"ora": "2026-11-28 17:04", "corsa": "2026-11-28 00z"}, {"ora": "2026-11-29 05:03", "corsa": "2026-11-28 00z"},
+           {"ora": "2026-12-05 16:55", "corsa": "2026-12-05 00z"}]
+          J
+          mkdir -p radar_costa radar_nostro grib g
+          for t in s1a-sar-asc s1a-sar-desc s1c-sar-asc s1c-sar-desc; do
+            curl -sSLf -o "radar_costa/costa_eolie_nrt_l3-$t.npz" "https://github.com/giu-cloud/shift-grib/releases/download/costa-sar/costa_eolie_nrt_l3-$t.npz"
+          done
+          gh release download radar-eolie -p "radar_eolie_2026-1[12]_*.npz" -D radar_nostro
+          gh release download passo-a -p "phoenician_k12_*_333m_333m.grb2" -p "phoenician_b1_12_*_normale_1km.grb2" -D grib
+          gh release download prove-grib -p "phoenician_eolie_20261104_00_h*_inv-no_2dom_*km.grb2" -p "phoenician_eolie_20261128_00_h*_inv-no_2dom_*km.grb2" -p "phoenician_eolie_20261205_00_h9_inv-no_2dom_*km.grb2" -D g
+          for c in 20261104_00 20261128_00 20261205_00; do
+            for d in 1km 3km; do cat g/phoenician_eolie_${c}_h*_inv-no_2dom_${d}.grb2 > grib/phoenician_veri_${c}_normale_${d}.grb2; done
+          done
+      - name: Rapporto di scia
+        run: |
+          python strumenti/scia_rapporto.py k12.json radar_costa grib b1_12 /tmp/scia/k12 --ecmwf
+          python strumenti/scia_rapporto.py veri.json radar_nostro grib veri /tmp/scia/veri_cinque --ecmwf
+          cat /tmp/scia/k12/scia.md /tmp/scia/veri_cinque/scia.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Nel ramo sonde
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -B sonde FETCH_HEAD
+          rm -rf scia && cp -r /tmp/scia scia
+          git add scia && git commit -q -m "Rapporto di scia (F64)" || exit 0
+          for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep 10; git pull -q --rebase origin sonde; done
