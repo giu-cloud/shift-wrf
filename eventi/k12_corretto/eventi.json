@@ -1,0 +1,2685 @@
+[
+ {
+  "scena": "2025-03-26 05:05",
+  "corsa": "20250325_12",
+  "fondo_radar": 5.212801933288574,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.0005375095345918961,
+     "valore": 0.033785078674554825,
+     "evento": true,
+     "lunghezza_km": 2.0
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.19770162224959106,
+     "valore": 0.3771860897541046,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.0900469736328419,
+     "valore": 1.057082176208496,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.1061052828792435,
+     "valore": 0.6990596055984497,
+     "evento": true,
+     "lunghezza_km": 2.0
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.06181631806435972,
+     "valore": 0.7845029234886169,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.1818457969408846,
+     "valore": 0.8921655416488647,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 1.149959907262868,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 0.8189265755957698,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 1.066608485147403,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 1.2085325976438153,
+     "evento": true
+    },
+    "canale Lipari-Vulcano/Panarea": {
+     "tipo": "canale",
+     "valore": 0.9200510343524781,
+     "evento": false
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.013963501489092832,
+     "valore": 0.9842591285705566,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.01893012084603746,
+     "valore": 0.9755853414535522,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.10878046290240087,
+     "valore": 0.922738254070282,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.1005407494689712,
+     "valore": 0.9360812902450562,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.013545310361881622,
+     "valore": 0.9900203943252563,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.007074908734162502,
+     "valore": 0.9939134120941162,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 0.903714029532355,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 1.0004357384220084,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 1.021915043761587,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 1.1043231208731457,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Panarea": {
+     "tipo": "canale",
+     "valore": 0.9992686751765415,
+     "evento": false
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.13685831858202047,
+     "valore": 0.8668008051106358,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.05489498009990257,
+     "valore": 0.7254034763441991,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.09191178518982733,
+     "valore": 0.48785324079413317,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.013696851581984327,
+     "valore": 0.5831816061114323,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.06422872272245325,
+     "valore": 0.9303604078604253,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.0389419577142225,
+     "valore": 0.6692677901241773,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 0.8890092855556654,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 1.0065984758231281,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 1.05657642448542,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 1.1619726970248372,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Panarea": {
+     "tipo": "canale",
+     "valore": 0.9555449240973901,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Salina": {
+     "tipo": "ombra"
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale"
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale"
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale"
+    },
+    "canale Lipari-Vulcano/Panarea": {
+     "tipo": "canale"
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.046468342060260924,
+     "valore": 0.9786661003185452,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.0038811417326119423,
+     "valore": 0.9902147138865732,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.0511638287907576,
+     "valore": 0.9559760260277232,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.03213675485051337,
+     "valore": 0.9503018400964112,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.021049227810445388,
+     "valore": 0.9871388769596371,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.04120755208278785,
+     "valore": 0.9727273926013,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 1.094023633578664,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 1.0083089357612618,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 1.0170397536794966,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 0.9597431948248238,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Panarea": {
+     "tipo": "canale",
+     "valore": 1.0140442313669336,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2025-04-07 05:05",
+  "corsa": "20250406_12",
+  "fondo_radar": 6.6322736740112305,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.01485485386313534,
+     "valore": 0.9049386382102966,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.0636381512488656,
+     "valore": 0.8599886894226074,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.1435382079786036,
+     "valore": 0.8839698433876038,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.23371138255013246,
+     "valore": 0.7798912525177002,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.03462983598354214,
+     "valore": 0.9222701191902161,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.08936227326360943,
+     "valore": 0.9424330592155457,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 1.096725886453792,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 1.0008969041554705,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 0.9970261217449492,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Panarea": {
+     "tipo": "canale",
+     "valore": 1.1039874791255495,
+     "evento": false
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.00831361899959195,
+     "valore": 0.9823939800262451,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.022639619652692233,
+     "valore": 0.9754259586334229,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.11543838425281344,
+     "valore": 0.9791210889816284,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.867739115532621,
+     "valore": 0.2888001799583435,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.01161385127241621,
+     "valore": 0.9891940355300903,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.10304687377227371,
+     "valore": 0.9552517533302307,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 0.9628379907714575,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 0.9854361265292819,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 1.0203899930013727,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Panarea": {
+     "tipo": "canale",
+     "valore": 0.9666876508989842,
+     "evento": false
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.09896463993183616,
+     "valore": 0.9085478869426109,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.04935267195965087,
+     "valore": 0.8241090918410205,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.19640936982423562,
+     "valore": 0.7134698402826005,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.21904784389656554,
+     "valore": 0.8559110974442254,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.018136111565452813,
+     "valore": 0.8840568816918025,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.08228391143681824,
+     "valore": 0.8967201291016966,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 1.0280385544664448,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 1.0171221648528155,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 1.0697300263278025,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Panarea": {
+     "tipo": "canale",
+     "valore": 0.9510689229120312,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Salina": {
+     "tipo": "ombra"
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.016515281639924294,
+     "valore": 0.8877558268355531,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale"
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale"
+    },
+    "canale Lipari-Vulcano/Panarea": {
+     "tipo": "canale"
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.12369486627220094,
+     "valore": 0.9613885332057892,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.09896814164130659,
+     "valore": 0.9502999878720177,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.24771691311589827,
+     "valore": 0.9617599043356049,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 1.0238651880389948,
+     "valore": 0.5933315170661241,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.06243312200077538,
+     "valore": 0.9753660564153865,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.07925275673741354,
+     "valore": 0.964111596902493,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 1.032207469102573,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 1.0166998451533986,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 1.0460929301053592,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Panarea": {
+     "tipo": "canale",
+     "valore": 1.096156678106725,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2025-05-12 17:05",
+  "corsa": "20250512_00",
+  "fondo_radar": 4.043241024017334,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.0884683014585298,
+     "valore": 0.9236931800842285,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Salina": {
+     "tipo": "ombra"
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale"
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.08255990276234525,
+     "valore": 0.9778231978416443,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.06285124777252289,
+     "valore": 0.9893471002578735,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra"
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale"
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.10811116652589935,
+     "valore": 0.9227737030094038,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.06935775845672146,
+     "valore": 0.8708022097221707,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.08815790421263976,
+     "valore": 0.7474168594804438,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.028358631881228925,
+     "valore": 0.8680133604883427,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 1.0163601500271624,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 0.9572370034021834,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.08199332092370365,
+     "valore": 0.7783137522086334,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale"
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.12510438128985846,
+     "valore": 0.9603948042317146,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.11474187434636217,
+     "valore": 0.9724994756298093,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.09981420076732203,
+     "valore": 1.018092036399422,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.043343145869358994,
+     "valore": 0.9894944852976386,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 0.9990395217221604,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 1.0069259333849823,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2025-08-04 17:05",
+  "corsa": "20250804_00",
+  "fondo_radar": 6.765786647796631,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.04232676662038415,
+     "valore": 0.9543179273605347,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Salina": {
+     "tipo": "ombra"
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale"
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.009681898781217814,
+     "valore": 1.0027985572814941,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.014852520961134841,
+     "valore": 0.986305832862854,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra"
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale"
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.026060702698486864,
+     "valore": 0.9572997010539445,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.001116836168561954,
+     "valore": 0.8989212354338648,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.018711890119080244,
+     "valore": 0.8010496874136331,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.13303195554658975,
+     "valore": 0.9234506861461784,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 0.8960960791094587,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 0.9599850898084289,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.027806619562855406,
+     "valore": 0.8921279540407417,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale"
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.0024287017976982587,
+     "valore": 0.9958238414496463,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.0066341532540719235,
+     "valore": 0.9984274908207584,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.018016091466737185,
+     "valore": 0.9873574665675849,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.07425813433497253,
+     "valore": 0.9927939569300288,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 0.9920596439955763,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 0.9905446509501643,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2025-10-03 17:05",
+  "corsa": "20251003_00",
+  "fondo_radar": 6.375007629394531,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.08369002951077519,
+     "valore": 0.9355133175849915,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Salina": {
+     "tipo": "ombra"
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale"
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale"
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.04562811935087289,
+     "valore": 0.9361763596534729,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.10613341312573531,
+     "valore": 0.9613392353057861,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra"
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 1.0209915450317253,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale"
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.04863842865005585,
+     "valore": 0.9604760073152425,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.02367513536355728,
+     "valore": 0.8827736835376718,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.15887735177712295,
+     "valore": 0.6634055271651847,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.13329375728190396,
+     "valore": 0.7685327532136901,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 0.998878222097092,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 0.9254473342229768,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.13982392452448272,
+     "valore": 0.8176206755459312,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale"
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale"
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.0047211563744286224,
+     "valore": 0.9988527402776294,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.006963143913255261,
+     "valore": 0.988949738456463,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.10320323873596646,
+     "valore": 0.978741901912187,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.11959732998221455,
+     "valore": 1.0058520666643371,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 1.0117805575352998,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 0.9967781949054247,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2025-11-21 05:05",
+  "corsa": "20251120_12",
+  "fondo_radar": 8.25213623046875,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.11098952788959404,
+     "valore": 0.8995287418365479,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.0790622551399618,
+     "valore": 0.8879634141921997,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.4372388054150523,
+     "valore": 0.7514585852622986,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.021959325117921032,
+     "valore": 0.8555306196212769,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.243628420832522,
+     "valore": 0.8403928875923157,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.01256217783281562,
+     "valore": 0.9221572875976562,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 1.1685353774654086,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 0.9823052513852412,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 1.1498102749734553,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 1.1311398366965066,
+     "evento": false
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.0394490742656315,
+     "valore": 1.002217411994934,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.1764098878890019,
+     "valore": 0.9697825908660889,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.04119047934443448,
+     "valore": 1.0114071369171143,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.8033151116420368,
+     "valore": 0.7724775075912476,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.019420234621460603,
+     "valore": 0.9236385226249695,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.2568127297955535,
+     "valore": 0.8702864646911621,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 0.9932059830751524,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 1.021701419245341,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 1.1414812122033016,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 0.8200024123037603,
+     "evento": false
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.03136451499867553,
+     "valore": 0.9351366102787094,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.12390141361018639,
+     "valore": 0.8988006454326193,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.20689887344046345,
+     "valore": 0.808330238717205,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.5936458881981629,
+     "valore": 0.7506312519478624,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.015845315386462284,
+     "valore": 0.8739145466616149,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.10763295993597895,
+     "valore": 1.0129043113987468,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 1.072511658612996,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 1.0532875323881092,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 1.020993397827799,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 0.8943070796297768,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Salina": {
+     "tipo": "ombra"
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 1.086682766611396,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale"
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale"
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale"
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.19184173660660755,
+     "valore": 0.9529182033258697,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.3151444331308734,
+     "valore": 0.929141695740478,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.35636801922476696,
+     "valore": 0.8831040034595867,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.023620222540513047,
+     "valore": 0.8085323870373946,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.2131102847454493,
+     "valore": 0.8713400570245334,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.33276936264370605,
+     "valore": 0.9275167367497721,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 0.9990365948051247,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 0.9685323286499858,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 1.0223986962485918,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 1.067789323636919,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2025-12-20 17:03",
+  "corsa": "20251220_00",
+  "fondo_radar": 8.839822769165039,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.05972176677336302,
+     "valore": 0.9607995748519897,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.09348002894702873,
+     "valore": 0.848653256893158,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra"
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale"
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale"
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.08754104980800116,
+     "valore": 0.9881998300552368,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.09338180638296084,
+     "valore": 0.9714739918708801,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.12825387225150855,
+     "valore": 0.9306381344795227,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale"
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale"
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.06799796325674642,
+     "valore": 0.93016376504805,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.02723364649726559,
+     "valore": 0.7866908864246582,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.19823716425271992,
+     "valore": 0.6602969700719094,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.11034513660950564,
+     "valore": 0.7000579953669489,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 0.8688134600443601,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 0.9687796972484861,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 0.9497470607337454,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Salina": {
+     "tipo": "ombra"
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 0.8773216529492237,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale"
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale"
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.09488455408563673,
+     "valore": 0.9901544944756776,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.11135400375083679,
+     "valore": 0.9722804386689903,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.1229179102090554,
+     "valore": 0.9737667353270516,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.10352347369456094,
+     "valore": 0.8974286110859491,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 1.0089661737869724,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 1.01446895349474,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 1.0633075358851765,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2026-01-20 16:56",
+  "corsa": "20260120_00",
+  "fondo_radar": 19.494897842407227,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.0456136664340801,
+     "valore": 0.8027703166007996,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.018194381875868457,
+     "valore": 0.7939942479133606,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.07357111201335911,
+     "valore": 0.821869432926178,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.14549166340016367,
+     "valore": 0.8875492811203003,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.10548765167330384,
+     "valore": 0.884574830532074,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.028020274902121015,
+     "valore": 0.8043228387832642,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 0.9496436381904549,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 0.9574817517219676,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 1.023872317228351,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 0.9695828081404184,
+     "evento": false
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.021011248729393014,
+     "valore": 1.0110232830047607,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.033060493686742465,
+     "valore": 0.9740844368934631,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.047104527813756576,
+     "valore": 0.9780812859535217,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.05388858016441672,
+     "valore": 0.9878259301185608,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.02091288930065918,
+     "valore": 0.9845148324966431,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.05776768510026132,
+     "valore": 0.9800367951393127,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 1.0074622646058253,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 0.9970191377617799,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 0.971865051412759,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 0.9345242449459933,
+     "evento": false
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.010667236310698823,
+     "valore": 0.9968035135138942,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.011957602922790958,
+     "valore": 0.9397549855431957,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.003607114051619605,
+     "valore": 0.933367475069204,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.0003677241459553496,
+     "valore": 0.945925559898117,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.07949032454258312,
+     "valore": 0.9435675417654323,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.039048777302202395,
+     "valore": 0.953532159994774,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 0.9219262032066697,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 0.9804202421589254,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 0.994367019446736,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 0.9780794760193326,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Salina": {
+     "tipo": "ombra"
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 0.9269048150802841,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale"
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale"
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale"
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.00759570360635255,
+     "valore": 0.995233326826318,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.011554601322194337,
+     "valore": 0.979729453530604,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.004687156335570111,
+     "valore": 0.9982274384800316,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.10951747355919504,
+     "valore": 1.008247061519642,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.008010248792175292,
+     "valore": 0.9957306619996548,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.009418693306707797,
+     "valore": 0.9953290488451033,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 0.9995984961861698,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 0.9919219472667661,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 0.9976369515138676,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 0.991664154568954,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2026-02-19 05:03",
+  "corsa": "20260218_12",
+  "fondo_radar": 4.878565788269043,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.1495856777788223,
+     "valore": 0.7420015335083008,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.01399510915519375,
+     "valore": 0.7973293662071228,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.09368743012199712,
+     "valore": 0.6476050019264221,
+     "evento": true,
+     "lunghezza_km": 11.0
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.006345597072704343,
+     "valore": 0.47142884135246277,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.03032387319499057,
+     "valore": 0.8915230631828308,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.06577834371964637,
+     "valore": 0.6043119430541992,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 0.9247593931469806,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 1.0320950658520789,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 0.9676913945368971,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 1.194122887913461,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Panarea": {
+     "tipo": "canale",
+     "valore": 0.9012850106921187,
+     "evento": false
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.0832342812895528,
+     "valore": 0.9831188321113586,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.026897254218998867,
+     "valore": 0.9715662002563477,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.01936258951395312,
+     "valore": 0.9517266750335693,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.07461535739705806,
+     "valore": 0.9717819690704346,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.05380641779979081,
+     "valore": 0.9793908596038818,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.07178196796164497,
+     "valore": 0.9812807440757751,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 1.093481942956701,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 0.9712579318456012,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 1.0180942933269717,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 0.8201438453497195,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Panarea": {
+     "tipo": "canale",
+     "valore": 1.0369195104618782,
+     "evento": false
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.06216785886923284,
+     "valore": 0.9125906105492796,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.12782992070600382,
+     "valore": 0.7750858676607658,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.43958006159241797,
+     "valore": 0.4039665873015577,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.07846069318214914,
+     "valore": 0.44611601582288124,
+     "evento": true,
+     "lunghezza_km": 10.0
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.04026290362670329,
+     "valore": 0.9543860994950712,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.013625565467232688,
+     "valore": 0.4881441474641664,
+     "evento": true,
+     "lunghezza_km": null
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 0.6363409717029048,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 1.019146825779495,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 0.9824021310626792,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 0.8913421377917349,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Panarea": {
+     "tipo": "canale",
+     "valore": 0.9387708798402314,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Salina": {
+     "tipo": "ombra"
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale"
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale"
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale"
+    },
+    "canale Lipari-Vulcano/Panarea": {
+     "tipo": "canale"
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.09103800214025058,
+     "valore": 0.9816509013868709,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.01952586557674261,
+     "valore": 0.9983110430410449,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.007264171694361349,
+     "valore": 0.9808705994060826,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.060078331132814716,
+     "valore": 0.9970235427830269,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.010591689959359066,
+     "valore": 0.9845576455815342,
+     "evento": false
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.01924965640363359,
+     "valore": 0.994677947787233,
+     "evento": false
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 1.025946701899538,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 1.0063186804598985,
+     "evento": false
+    },
+    "canale Panarea/Stromboli": {
+     "tipo": "canale",
+     "valore": 1.0165186095474472,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Sicilia": {
+     "tipo": "canale",
+     "valore": 0.9589130754898463,
+     "evento": false
+    },
+    "canale Lipari-Vulcano/Panarea": {
+     "tipo": "canale",
+     "valore": 1.0026921200762282,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2026-02-24 17:05",
+  "corsa": "20260224_00",
+  "fondo_radar": 3.2874433994293213,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.22284689381093634,
+     "valore": 0.7986204624176025,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Salina": {
+     "tipo": "ombra"
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale"
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.08330332478074684,
+     "valore": 0.9941588640213013,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.03569373603630439,
+     "valore": 0.9709262251853943,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra"
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale"
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.008051325637356804,
+     "valore": 0.9024992096002687,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.06551846438776046,
+     "valore": 0.8028446369364379,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.025198271038046557,
+     "valore": 0.6007014403224646,
+     "evento": true,
+     "lunghezza_km": 6.0
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.32421024368873,
+     "valore": 0.7034601552809813,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 0.8429531419186787,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 0.9212984984685804,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.05619832886821882,
+     "valore": 0.6411308702916287,
+     "evento": true,
+     "lunghezza_km": 6.0
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale"
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.04147166544245074,
+     "valore": 0.9945686834210788,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.02219909064829444,
+     "valore": 0.9763117224902725,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.13417176945376266,
+     "valore": 0.9782937077797289,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.20722245277388174,
+     "valore": 1.039389565678608,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 1.001113800673977,
+     "evento": false
+    },
+    "canale Filicudi/Salina": {
+     "tipo": "canale",
+     "valore": 0.9822255646679445,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2026-05-07 17:05",
+  "corsa": "20260507_00",
+  "fondo_radar": 5.810309886932373,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.18097765544439467,
+     "valore": 1.1380785703659058,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.051113261758430194,
+     "valore": 1.01515793800354,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra"
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.020145720376017747,
+     "valore": 1.0033705234527588,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.04598776183783325,
+     "valore": 0.9526366591453552,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.0038111231910167276,
+     "valore": 0.9574927687644958,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.09558126451547866,
+     "valore": 1.1300233974180596,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.1796226369499406,
+     "valore": 0.9454614189613207,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.058932187232090164,
+     "valore": 0.6928334545087586,
+     "evento": true,
+     "lunghezza_km": 9.0
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.2185978626459144,
+     "valore": 0.6421189340347717,
+     "evento": true,
+     "lunghezza_km": 2.0
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 0.8844259104370636,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Salina": {
+     "tipo": "ombra"
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.04921772765129667,
+     "valore": 0.9952207529952917,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.001824561373261951,
+     "valore": 0.968726952974836,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.02211736820645243,
+     "valore": 0.9953754259377134,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.5560619441765576,
+     "valore": 0.9960414978463696,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 1.0067977043961747,
+     "evento": false
+    }
+   }
+  }
+ },
+ {
+  "scena": "2026-05-13 17:03",
+  "corsa": "20260513_00",
+  "fondo_radar": 10.840643882751465,
+  "eventi": {
+   "radar": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.11686370489564389,
+     "valore": 0.8185926079750061,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Salina": {
+     "tipo": "ombra"
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    }
+   },
+   "ECMWF del prodotto": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.00685836992343646,
+     "valore": 0.9979007840156555,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.01248054488051264,
+     "valore": 0.987007200717926,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra"
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    }
+   },
+   "Phoenician 1 km": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.03023599129979284,
+     "valore": 0.9683819920759171,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.01161703075368463,
+     "valore": 0.9118421003980388,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.2894376711136913,
+     "valore": 0.9414949814757813,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.03748917757605437,
+     "valore": 0.7378057361051907,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 1.0814263763717764,
+     "evento": false
+    }
+   },
+   "Kothon 333 m": {
+    "ombra Alicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra"
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.2650951784798016,
+     "valore": 0.924602725456647,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra"
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale"
+    }
+   },
+   "ECMWF della corsa": {
+    "ombra Alicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.025421921470982017,
+     "valore": 0.9883683132447074,
+     "evento": false
+    },
+    "ombra Filicudi": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.021798217414721564,
+     "valore": 0.9943395125761724,
+     "evento": false
+    },
+    "ombra Salina": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.04180462722390291,
+     "valore": 0.9968343974398496,
+     "evento": false
+    },
+    "ombra Lipari-Vulcano": {
+     "tipo": "ombra",
+     "fianchi_diversi": 0.03900643559069399,
+     "valore": 1.005568425738778,
+     "evento": false
+    },
+    "ombra Panarea": {
+     "tipo": "ombra"
+    },
+    "ombra Stromboli": {
+     "tipo": "ombra"
+    },
+    "canale Salina/Lipari-Vulcano": {
+     "tipo": "canale",
+     "valore": 0.9934734717640165,
+     "evento": false
+    }
+   }
+  }
+ }
+]
