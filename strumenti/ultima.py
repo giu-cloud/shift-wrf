@@ -14,7 +14,9 @@ import sys
 
 import eccodes as ec
 
-NOME = re.compile(r"^phoenician_eolie_(\d{8}_\d{2})_h(\d+)_inv-no_2dom_(1km|3km)\.grb2$")
+# l'area si sceglie con ULTIMA_AREA (di serie eolie → ultima.json; tirreno-sud-palermo → ultima_tirreno-sud-palermo.json, 9/12)
+AREA = os.environ.get("ULTIMA_AREA", "eolie")
+NOME = re.compile(r"^phoenician_" + re.escape(AREA) + r"_(\d{8}_\d{2})_h(\d+)_inv-no_2dom_(1km|3km)\.grb2$")
 PEZZI = 6
 
 
@@ -78,7 +80,7 @@ def main():
             iso(dt.datetime.strptime(pezzi[i + 1]["da"], "%Y-%m-%dT%H:%MZ") - dt.timedelta(hours=1))
     c = dt.datetime.strptime(corsa, "%Y%m%d_%H")
     out = {
-        "modello": "Phoenician", "versione": "0", "verificata": False, "area": "eolie",
+        "modello": "Phoenician", "versione": "0", "verificata": False, "area": AREA,
         "corsa": iso(c), "corsa_id": corsa, "fonte_bordo": "ECMWF IFS 0.1 deg (open data)",
         "aggiornato": iso(dt.datetime.utcnow()),
         "copre": {"da": pezzi[0]["da"], "a": pezzi[-1]["a"]},
