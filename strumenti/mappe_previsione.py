@@ -1,0 +1,175 @@
+"""La previsione piena da guardare sul telefono (decisione di Giano, 9/12/2026: radar_confronto_giano_09_12.md; F90.7).
+
+    python strumenti/mappe_previsione.py AREA CORSA CARTELLA_GRIB USCITA
+
+AREA: eolie (Phoenician 1 km) oppure tirreno-sud (Phoenician 3 km, finestra da Marettimo a Stromboli).
+Per ogni ora della corsa (dove due pezzi si toccano vale il pezzo dopo): un'immagine trasparente in proiezione di
+Mercatore (per Leaflet) con la forza in nodi e le frecce, per Phoenician e per ECMWF 0,1° della stessa corsa (ogni 3 ore,
+le ore in mezzo interpolate); più una griglia piccola di valori (nodi e direzione) per leggere un punto toccandolo.
+Scrive USCITA/<area>/indice.json, USCITA/<area>/<modello>/<AAAAMMGGHH>.png e .json.
+"""
+import datetime as dt
+import glob
+import json
+import os
+import re
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import confronto_radar as cr  # noqa: E402
+
+NODI = 1.943844
+VMAX = 40.0  # nodi, scala fissa per tutte le ore e tutti i modelli
+FINESTRE = {
+    "eolie": {"riq": (38.06, 39.03, 14.16, 15.54), "ris": "1km", "nome": "Phoenician 1 km", "px_km": 8.0, "freccia_km": 5.0},
+    "tirreno-sud": {"riq": (37.65, 39.05, 11.75, 15.6), "ris": "3km", "nome": "Phoenician 3 km", "px_km": 3.0, "freccia_km": 9.0},
+}
+
+
+def merc(lat):
+    return np.degrees(np.log(np.tan(np.pi / 4 + np.radians(lat) / 2)))
+
+
+def inv_merc(y):
+    return np.degrees(2 * np.arctan(np.exp(np.radians(y))) - np.pi / 2)
+
+
+def griglia(riq, px_km):
+    s, n, w, e = riq
+    nx = int((e - w) * 111.2 * np.cos(np.radians((s + n) / 2)) * px_km)
+    ys, yn = merc(s), merc(n)
+    ny = int(nx * (yn - ys) / (e - w))
+    lon = np.linspace(w, e, nx)
+    lat = inv_merc(np.linspace(yn, ys, ny))  # dall'alto in basso, come un'immagine
+    return lat, lon
+
+
+def uv(istanti, t, lat, lon):
+    tempi = sorted(istanti)
+    prima = [x for x in tempi if x <= t]
+    dopo = [x for x in tempi if x >= t]
+    if not prima or not dopo:
+        return None
+    t0, t1 = prima[-1], dopo[0]
+    p = 0.0 if t1 == t0 else (t - t0).total_seconds() / (t1 - t0).total_seconds()
+    out = []
+    for c in (2, 3):
+        a = cr.bilineare(istanti[t0][0], istanti[t0][1], istanti[t0][c], lat, lon)
+        b = cr.bilineare(istanti[t1][0], istanti[t1][1], istanti[t1][c], lat, lon)
+        out.append(a + p * (b - a))
+    return out
+
+
+def immagine(u, v, terra, lat, lon, freccia_px, percorso):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from PIL import Image
+    f = np.hypot(u, v) * NODI
+    ny, nx = f.shape
+    fig = plt.figure(figsize=(nx / 100, ny / 100), dpi=100)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_axis_off()
+    cmap = plt.get_cmap("turbo").copy()
+    cmap.set_bad(alpha=0)
+    ax.imshow(np.ma.masked_where(terra | ~np.isfinite(f), f), cmap=cmap, vmin=0, vmax=VMAX, interpolation="bilinear",
+              extent=(0, nx, ny, 0), alpha=0.82)
+    s = max(4, int(freccia_px))
+    jj, ii = np.mgrid[s // 2:ny:s, s // 2:nx:s]
+    uu, vv = u[jj, ii], v[jj, ii]
+    ok = ~terra[jj, ii] & np.isfinite(uu)
+    ln = np.hypot(uu, vv)
+    with np.errstate(all="ignore"):
+        dx, dy = uu / ln, -vv / ln  # verso dove soffia; l'asse y dell'immagine va in giù
+    ax.quiver(ii[ok], jj[ok], dx[ok], dy[ok], color="black", alpha=0.7, scale=1 / (s * 0.7), scale_units="xy",
+              width=0.0022 * 1000 / nx, headwidth=4, headlength=4.5, pivot="middle")
+    ax.set_xlim(0, nx); ax.set_ylim(ny, 0)
+    fig.savefig(percorso, transparent=True)
+    plt.close(fig)
+    im = Image.open(percorso).convert("RGBA")
+    im.quantize(colors=128, method=Image.Quantize.FASTOCTREE).save(percorso, optimize=True)
+
+
+def valori(u, v, lat, lon, passo, percorso):
+    """Griglia rada per leggere un punto: nodi interi e direzione di provenienza in gradi."""
+    s = passo
+    la, lo = lat[::s], lon[::s]
+    uu, vv = u[::s, ::s], v[::s, ::s]
+    n = np.round(np.hypot(uu, vv) * NODI)
+    d = np.round((np.degrees(np.arctan2(-uu, -vv)) + 360) % 360)
+    json.dump({"lat": [round(float(x), 4) for x in la], "lon": [round(float(x), 4) for x in lo],
+               "nodi": [[None if not np.isfinite(x) else int(x) for x in r] for r in n],
+               "da": [[None if not np.isfinite(x) else int(x) for x in r] for r in d]},
+              open(percorso, "w"), separators=(",", ":"))
+
+
+def pezzi_area(area, corsa, cartella, ris):
+    """{inizio: file} dei pezzi di Phoenician della corsa."""
+    out = {}
+    for f in glob.glob(os.path.join(cartella, f"phoenician_{area}_{corsa}_h*_*_{ris}.grb2")):
+        m = re.search(r"_h(\d+)_", os.path.basename(f))
+        out[int(m.group(1))] = f
+    return dict(sorted(out.items()))
+
+
+def main():
+    area, corsa, cartella, uscita = sys.argv[1:5]
+    cfg = FINESTRE[area]
+    lat, lon = griglia(cfg["riq"], cfg["px_km"])
+    from global_land_mask import globe
+    LA, LO = np.meshgrid(lat, lon, indexing="ij")
+    terra = globe.is_land(LA, LO)
+    freccia_px = cfg["freccia_km"] * cfg["px_km"]
+    passo_val = max(1, int(round(cfg["px_km"] * (1.0 if area == "eolie" else 3.0))))
+    c0 = dt.datetime.strptime(corsa, "%Y%m%d_%H")
+    # Phoenician: dove due pezzi si toccano vale il pezzo dopo
+    ore = {}
+    for inizio, f in pezzi_area(area, corsa, cartella, cfg["ris"]).items():
+        ist = cr.istanti_grib(f)
+        for t in sorted(ist):
+            ore[t] = ist  # il pezzo dopo sovrascrive
+    tempi = sorted(ore)
+    if not tempi:
+        sys.exit("nessun pezzo")
+    # ECMWF 0,1° della stessa corsa, ogni 3 ore
+    p0 = int((tempi[0] - c0).total_seconds() // 3600 // 3 * 3)
+    p1 = int(-(-(tempi[-1] - c0).total_seconds() // 3600 // 3) * 3)
+    ec = {}
+    for p in range(p0, p1 + 1, 3):
+        try:
+            ec.update(cr.ecmwf_istanti(c0, [p], "0p1"))
+        except Exception as e:  # noqa: BLE001
+            print("ECMWF", p, e, flush=True)
+    base = os.path.join(uscita, area)
+    for m in ("phoenician", "ecmwf"):
+        os.makedirs(os.path.join(base, m), exist_ok=True)
+    fatte = []
+    for t in tempi:
+        nome = t.strftime("%Y%m%d%H")
+        r = uv({t: ore[t][t]}, t, lat, lon)
+        if r is None:
+            continue
+        immagine(r[0], r[1], terra, lat, lon, freccia_px, os.path.join(base, "phoenician", nome + ".png"))
+        valori(r[0], r[1], lat, lon, passo_val, os.path.join(base, "phoenician", nome + ".json"))
+        voce = {"ora": t.strftime("%Y-%m-%dT%H:00Z"), "file": nome, "ecmwf": False, "ecmwf_interpolato": False}
+        if ec:
+            re_ = uv(ec, t, lat, lon)
+            if re_ is not None:
+                immagine(re_[0], re_[1], terra, lat, lon, freccia_px, os.path.join(base, "ecmwf", nome + ".png"))
+                valori(re_[0], re_[1], lat, lon, passo_val, os.path.join(base, "ecmwf", nome + ".json"))
+                voce["ecmwf"] = True
+                voce["ecmwf_interpolato"] = t not in ec
+        fatte.append(voce)
+        print(nome, flush=True)
+    s, n, w, e = cfg["riq"]
+    json.dump({"area": area, "nome": cfg["nome"], "corsa": c0.strftime("%Y-%m-%dT%H:00Z"), "corsa_id": corsa,
+               "confini": [[s, w], [n, e]], "nodi_max_scala": VMAX, "ore": fatte,
+               "modelli": [{"chiave": "phoenician", "nome": cfg["nome"]}, {"chiave": "ecmwf", "nome": "ECMWF 0,1° (la stessa corsa)"}],
+               "fatto": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")},
+              open(os.path.join(base, "indice.json"), "w"), indent=1, ensure_ascii=False)
+
+
+if __name__ == "__main__":
+    main()

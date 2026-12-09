@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Phoenician · previsione del vento</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root { --fondo:#0f1720; --testo:#e8eef4; --tenue:#9fb0c0; --accento:#4cc3ff; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--fondo); color:var(--testo); font:15px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #app { display:flex; flex-direction:column; height:100%; }
+  header { padding:8px 10px 4px; }
+  h1 { font-size:16px; margin:0; font-weight:650; }
+  .sotto { color:var(--tenue); font-size:12.5px; }
+  #mappa { flex:1; min-height:300px; }
+  .barra { padding:6px 10px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  button, select { background:#1c2a38; color:var(--testo); border:1px solid #2e4356; border-radius:8px; padding:9px 12px; font-size:15px; }
+  button.attivo { background:var(--accento); color:#04121c; border-color:var(--accento); font-weight:650; }
+  #ora { font-weight:650; font-size:16px; min-width:11em; }
+  input[type=range] { flex:1; min-width:140px; height:32px; }
+  .scala { height:10px; border-radius:4px; flex:1; min-width:120px;
+    background:linear-gradient(90deg,#30123b,#4662d7,#36aaf9,#1ae4b6,#72fe5e,#c8ef34,#faba39,#f66b19,#ca2a04,#7a0403); }
+  .numeri { display:flex; justify-content:space-between; font-size:11px; color:var(--tenue); flex:1; min-width:120px; }
+  #punto { font-size:14px; color:var(--testo); }
+  .nota { color:var(--tenue); font-size:12px; padding:0 10px 8px; }
+  .leaflet-container { background:#c9d6e0; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Phoenician · vento a 10 m</h1>
+    <div class="sotto" id="testata">carico…</div>
+  </header>
+  <div class="barra">
+    <select id="area" aria-label="Area"></select>
+    <span id="modelli"></span>
+  </div>
+  <div id="mappa"></div>
+  <div class="barra">
+    <button id="indietro" aria-label="Ora prima">◀</button>
+    <span id="ora">—</span>
+    <button id="avanti" aria-label="Ora dopo">▶</button>
+    <button id="gioca" aria-label="Scorri le ore">▶▶</button>
+  </div>
+  <div class="barra"><input type="range" id="cursore" min="0" max="0" value="0" aria-label="Ora"></div>
+  <div class="barra" id="zone"></div>
+  <div class="barra" style="flex-direction:column; align-items:stretch; gap:2px">
+    <div class="scala"></div>
+    <div class="numeri"><span>0</span><span>10</span><span>20</span><span>30</span><span>40 nodi</span></div>
+  </div>
+  <div class="barra"><span id="punto">Tocca il mare per leggere nodi e direzione.</span></div>
+  <div class="nota" id="nota">Modello sperimentale, non verificato. ECMWF ha un'uscita ogni 3 ore: le ore in mezzo sono interpolate. Le frecce indicano dove va il vento.</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const BASE = "https://raw.githubusercontent.com/Phoenician-Meteo/shift-wrf/previsione/";
+const AREE = [
+  { chiave: "tirreno-sud", nome: "Sicilia nord e Tirreno (3 km)" },
+  { chiave: "eolie", nome: "Eolie (1 km)" },
+];
+const ZONE = {
+  "tirreno-sud": [["Tutto", null], ["Egadi", [[37.8, 11.85], [38.2, 12.55]]], ["Palermo", [[38.05, 13.0], [38.35, 13.55]]],
+                  ["Ustica", [[38.55, 12.95], [38.85, 13.45]]], ["Eolie", [[38.3, 14.2], [38.9, 15.35]]]],
+  "eolie": [["Tutto", null], ["Salina e Lipari", [[38.4, 14.75], [38.65, 15.05]]], ["Stromboli e Panarea", [[38.55, 15.0], [38.85, 15.3]]],
+            ["Alicudi e Filicudi", [[38.45, 14.25], [38.65, 14.65]]]],
+};
+const $ = id => document.getElementById(id);
+const fmt = new Intl.DateTimeFormat("it-IT", { weekday: "short", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
+let mappa, strato, indice = null, area = null, modello = "phoenician", i = 0, valori = {}, giocando = null, segno = null;
+
+mappa = L.map("mappa", { zoomControl: true, attributionControl: true });
+L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+  { maxZoom: 13, attribution: "© OpenStreetMap, © CARTO" }).addTo(mappa);
+mappa.setView([38.5, 13.6], 8);
+
+function nomeOra(o) { return fmt.format(new Date(o)); }
+
+async function caricaArea(chiave) {
+  area = chiave;
+  try {
+    const r = await fetch(BASE + chiave + "/indice.json", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    indice = await r.json();
+  } catch (e) {
+    indice = null;
+    $("testata").textContent = "Per quest'area non c'è ancora una previsione.";
+    if (strato) { mappa.removeLayer(strato); strato = null; }
+    return;
+  }
+  $("testata").textContent = `${indice.nome} · corsa ECMWF ${nomeOra(indice.corsa)} · ${indice.ore.length} ore`;
+  $("modelli").innerHTML = indice.modelli.map(m =>
+    `<button data-m="${m.chiave}" class="${m.chiave === modello ? "attivo" : ""}">${m.nome}</button>`).join(" ");
+  document.querySelectorAll("#modelli button").forEach(b => b.onclick = () => { modello = b.dataset.m; caricaArea(area); });
+  $("zone").innerHTML = (ZONE[chiave] || []).map((z, k) => `<button data-z="${k}">${z[0]}</button>`).join(" ");
+  document.querySelectorAll("#zone button").forEach(b => b.onclick = () => {
+    const z = ZONE[chiave][+b.dataset.z][1]; mappa.fitBounds(z || indice.confini);
+  });
+  $("cursore").max = indice.ore.length - 1;
+  // si parte dall'ora più vicina ad adesso
+  const adesso = Date.now();
+  let migliore = 0;
+  indice.ore.forEach((o, k) => { if (Math.abs(new Date(o.ora) - adesso) < Math.abs(new Date(indice.ore[migliore].ora) - adesso)) migliore = k; });
+  if (!strato) mappa.fitBounds(indice.confini);
+  mostra(Math.min(i || migliore, indice.ore.length - 1));
+}
+
+function mostra(k) {
+  if (!indice) return;
+  i = Math.max(0, Math.min(k, indice.ore.length - 1));
+  const o = indice.ore[i];
+  $("cursore").value = i;
+  let testo = nomeOra(o.ora);
+  let m = modello;
+  if (m === "ecmwf" && !o.ecmwf) { testo += " · ECMWF non c'è"; m = "phoenician"; }
+  else if (m === "ecmwf" && o.ecmwf_interpolato) testo += " · interpolato";
+  $("ora").textContent = testo;
+  const url = `${BASE}${area}/${m}/${o.file}.png`;
+  if (strato) strato.setUrl(url);
+  else strato = L.imageOverlay(url, indice.confini, { opacity: 1, interactive: false }).addTo(mappa);
+  if (segno) leggi(segno.getLatLng());
+}
+
+async function leggi(p) {
+  if (!indice) return;
+  const o = indice.ore[i];
+  const m = (modello === "ecmwf" && o.ecmwf) ? "ecmwf" : "phoenician";
+  const chiave = `${area}/${m}/${o.file}`;
+  if (!valori[chiave]) {
+    try { valori[chiave] = await (await fetch(BASE + chiave + ".json")).json(); } catch (e) { return; }
+  }
+  const g = valori[chiave];
+  const vicino = (arr, x) => arr.reduce((b, v, k) => Math.abs(v - x) < Math.abs(arr[b] - x) ? k : b, 0);
+  const jj = vicino(g.lat, p.lat), ii = vicino(g.lon, p.lng);
+  const n = g.nodi[jj][ii], d = g.da[jj][ii];
+  if (segno) segno.setLatLng(p); else segno = L.circleMarker(p, { radius: 6, color: "#000", weight: 2, fillOpacity: 0 }).addTo(mappa);
+  const nome = indice.modelli.find(x => x.chiave === m).nome;
+  $("punto").textContent = n == null ? "Lì non c'è il dato (terra o fuori dall'area)." :
+    `${nome}: ${n} nodi da ${d}° (${["N","NE","E","SE","S","SO","O","NO"][Math.round(d / 45) % 8]})`;
+}
+
+mappa.on("click", e => leggi(e.latlng));
+$("indietro").onclick = () => mostra(i - 1);
+$("avanti").onclick = () => mostra(i + 1);
+$("cursore").oninput = e => mostra(+e.target.value);
+$("gioca").onclick = () => {
+  if (giocando) { clearInterval(giocando); giocando = null; $("gioca").classList.remove("attivo"); return; }
+  $("gioca").classList.add("attivo");
+  giocando = setInterval(() => mostra(i + 1 >= indice.ore.length ? 0 : i + 1), 900);
+};
+$("area").innerHTML = AREE.map(a => `<option value="${a.chiave}">${a.nome}</option>`).join("");
+$("area").onchange = e => { i = 0; if (strato) { mappa.removeLayer(strato); strato = null; } caricaArea(e.target.value); };
+(async () => {
+  // si parte dalla prima area che ha una previsione
+  for (const a of AREE) {
+    const r = await fetch(BASE + a.chiave + "/indice.json", { cache: "no-store" }).catch(() => null);
+    if (r && r.ok) { $("area").value = a.chiave; return caricaArea(a.chiave); }
+  }
+  caricaArea(AREE[1].chiave);
+})();
+</script>
+</body>
+</html>

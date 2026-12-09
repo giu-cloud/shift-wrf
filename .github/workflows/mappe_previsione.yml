@@ -1,0 +1,63 @@
+name: Mappe della previsione
+
+# La pagina della previsione piena (decisione di Giano 9/12/2026; F90.7): per una corsa intera, ora per ora,
+# Phoenician ed ECMWF 0,1° come immagini per Leaflet (strumenti/mappe_previsione.py). Vanno nel ramo "previsione"
+# (riscritto ogni volta, senza storia), che la pagina previsione.html legge.
+
+run-name: "Mappe della previsione · ${{ inputs.area || 'eolie' }} · ${{ inputs.corsa || 'ultima corsa intera' }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      area:
+        description: "eolie (1 km) oppure tirreno-sud (3 km)"
+        default: "eolie"
+      corsa:
+        description: "AAAAMMGG_HH; vuoto = l'ultima corsa intera"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mappe-previsione
+  cancel-in-progress: false
+
+jobs:
+  mappe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      AREA: ${{ inputs.area || 'eolie' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q eccodes numpy scipy global-land-mask matplotlib pillow
+      - name: GRIB della corsa
+        run: |
+          ris=1km; [ "$AREA" = tirreno-sud ] && ris=3km
+          corsa="${{ inputs.corsa }}"
+          if [ -z "$corsa" ]; then
+            id=$(gh api repos/${{ github.repository }}/releases/tags/prove-grib --jq .id)
+            gh api --paginate "repos/${{ github.repository }}/releases/$id/assets?per_page=100" --jq '.[].name' > nomi.txt
+            corsa=$(grep -oE "^phoenician_${AREA}_[0-9]{8}_[0-9]{2}_h[0-9]+_.*_${ris}\.grb2$" nomi.txt | sed -E "s/^phoenician_${AREA}_([0-9]{8}_[0-9]{2})_h([0-9]+)_.*/\1/" | sort | uniq -c | awk -v m=$( [ "$AREA" = eolie ] && echo 6 || echo 4 ) '$1>=m{print $2}' | sort | tail -1)
+          fi
+          echo "corsa $corsa"; [ -n "$corsa" ] || exit 1
+          echo "CORSA=$corsa" >> "$GITHUB_ENV"
+          mkdir -p g && gh release download prove-grib -p "phoenician_${AREA}_${corsa}_h*_${ris}.grb2" -D g
+          ls -l g
+      - name: Immagini
+        run: python strumenti/mappe_previsione.py "$AREA" "$CORSA" g /tmp/previsione
+      - name: Nel ramo previsione
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf /tmp/ramo && mkdir -p /tmp/ramo && cd /tmp/ramo
+          git init -q && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          if git fetch -q --depth 1 origin previsione 2>/dev/null; then git checkout -q FETCH_HEAD -- . 2>/dev/null || true; fi
+          rm -rf "$AREA" && cp -r "/tmp/previsione/$AREA" .
+          git checkout -q --orphan nuovo && git add -A && git commit -q -m "Previsione $AREA $CORSA"
+          git push -q -f origin nuovo:previsione
+          du -sh "$AREA"
