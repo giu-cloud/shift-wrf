@@ -55,7 +55,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -rf /tmp/ramo && mkdir -p /tmp/ramo && cd /tmp/ramo
-          git init -q && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git init -q && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           if git fetch -q --depth 1 origin previsione 2>/dev/null; then git checkout -q FETCH_HEAD -- . 2>/dev/null || true; fi
           rm -rf "$AREA" && cp -r "/tmp/previsione/$AREA" .
           git checkout -q --orphan nuovo && git add -A && git commit -q -m "Previsione $AREA $CORSA"
