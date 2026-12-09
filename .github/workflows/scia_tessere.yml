@@ -1,0 +1,53 @@
+name: Rapporto di scia sulle tessere
+
+# F75.6 (9/12/2026): Kothon dalle tessere contro il chilometro di b1_12 (tabella 4.3) sulle scene di k12, e la prova
+# dell'avvio corto (strumenti/avvio_corto.py). Ramo sonde: tessere/scia_k12/ e tessere/avvio_corto.md.
+
+run-name: "Rapporto di scia sulle tessere · k12"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q eccodes numpy scipy global-land-mask
+      - name: Dati
+        run: |
+          git fetch -q --depth 1 origin sonde
+          git show "FETCH_HEAD:scene/liste_sviluppo_20261206.json" | python -c "import json,sys; json.dump(json.load(sys.stdin)['dodici'], open('k12.json','w'))"
+          mkdir -p radar_costa grib
+          for t in s1a-sar-asc s1a-sar-desc s1c-sar-asc s1c-sar-desc; do
+            curl -sSLf -o "radar_costa/costa_eolie_nrt_l3-$t.npz" "https://github.com/giu-cloud/shift-grib/releases/download/costa-sar/costa_eolie_nrt_l3-$t.npz"
+          done
+          gh release download passo-a -p "phoenician_b1_12_*_normale_1km.grb2" -p "phoenician_b1_12_*_normale_3km.grb2" \
+            -p "phoenician_k12_*_333m_333m.grb2" -p "phoenician_k12_tessere_*_333m.grb2" -p "phoenician_tessere_prova_*_333m.grb2" \
+            -p "phoenician_avvio_corto_*_333m.grb2" -D grib
+          ls grib | wc -l
+      - name: Scia
+        run: |
+          python strumenti/scia_rapporto.py k12.json radar_costa grib b1_12 /tmp/tessere/scia_k12 --ecmwf --bordo 10 --tessere k12_tessere,tessere_prova
+          cat /tmp/tessere/scia_k12/*.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Avvio corto
+        run: |
+          python strumenti/avvio_corto.py radar_costa grib/phoenician_tessere_prova_20260218_12_333m-nord_333m.grb2 \
+            grib/phoenician_avvio_corto_20260218_12_333m-nord_333m.grb2 /tmp/tessere/avvio_corto.md
+          cat /tmp/tessere/avvio_corto.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Nel ramo sonde
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -B sonde FETCH_HEAD
+          mkdir -p tessere && cp -r /tmp/tessere/* tessere/
+          git add tessere && git commit -q -m "Rapporto di scia sulle tessere e avvio corto (F75.6)" || exit 0
+          for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep 10; git pull -q --rebase origin sonde; done

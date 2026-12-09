@@ -18,6 +18,7 @@
    differiscono più del rumore, quante volte Kothon è più vicino al radar. Passa con almeno due terzi di almeno 20 coppie.
 """
 import datetime as dt
+import glob
 import json
 import os
 import sys
@@ -126,6 +127,7 @@ def main():
     con_ecmwf = "--ecmwf" in a
     bordo = float(a[a.index("--bordo") + 1]) if "--bordo" in a else 0.0
     pk = a[a.index("--prefissok") + 1] if "--prefissok" in a else "k12"
+    tessere = a[a.index("--tessere") + 1].split(",") if "--tessere" in a else []
     os.makedirs(uscita, exist_ok=True)
     scene = []
     for sc in json.load(open(elenco)):
@@ -152,6 +154,21 @@ def main():
                 g = cr.forza_al_tempo(cr.istanti_grib(p), t, lat, lon)
                 if g is not None:
                     campi[nome] = g
+        # F75.6: Kothon dalle tessere (più il riquadro vecchio di k12, se c'è): i pezzi si uniscono, la media dove si toccano
+        if tessere:
+            pezzi = [os.path.join(grib_dir, f"phoenician_k12_{nc}_333m_333m.grb2")]
+            for et in tessere:
+                pezzi += sorted(glob.glob(os.path.join(grib_dir, f"phoenician_{et}_{nc}_333m-*_333m.grb2")))
+            campi_k = []
+            for p in pezzi:
+                if os.path.exists(p):
+                    g = cr.forza_al_tempo(cr.istanti_grib(p), t, lat, lon)
+                    if g is not None:
+                        campi_k.append(g)
+            if campi_k:
+                with np.errstate(all="ignore"):
+                    campi["Kothon 333 m"] = np.nanmean(np.stack(campi_k), axis=0)
+                print(nc, "Kothon da", len(campi_k), "pezzi", flush=True)
         if con_ecmwf:
             ore = (t - corsa).total_seconds() / 3600
             p0 = int(ore // 3 * 3)
@@ -226,6 +243,15 @@ def main():
             if R and K and U and abs(K["rapporto"] - U["rapporto"]) > rumore:
                 kp += 1
                 kv += abs(K["rapporto"] - R["rapporto"]) < abs(U["rapporto"] - R["rapporto"])
+    coppie_k = []
+    for s in valide:
+        for isola, r in s["rapporti"].items():
+            R, K, U = r.get("radar"), r.get("Kothon 333 m"), r.get("Phoenician 1 km")
+            if R and K and U:
+                coppie_k.append({"scena": s["scena"], "isola": isola, "radar": round(R["rapporto"], 3), "kothon": round(K["rapporto"], 3),
+                                 "km": round(U["rapporto"], 3), "contata": abs(K["rapporto"] - U["rapporto"]) > rumore,
+                                 "kothon_piu_vicino": abs(K["rapporto"] - R["rapporto"]) < abs(U["rapporto"] - R["rapporto"])})
+    json.dump({"rumore": rumore, "coppie": coppie_k}, open(os.path.join(uscita, "kothon_coppie.json"), "w"), indent=1, ensure_ascii=False)
     if kp < 20:
         esito_k = f"in mezzo (meno di 20 coppie contate: {kp})"
     elif kv / kp >= 2 / 3:
