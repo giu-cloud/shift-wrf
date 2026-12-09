@@ -101,7 +101,10 @@ jobs:
       - name: Dati fissi
         run: |
           # F59.5 (8/12/2026): le tessere di Kothon (aree/eolie-tessera-*) usano i dati fissi dell'area eolie
-          AREA_DATI="${AREA%%-tessera-*}"; echo "AREA_DATI=$AREA_DATI" >> "$GITHUB_ENV"
+          AREA_DATI="${AREA%%-tessera-*}"
+          # 9/12/2026: un'area può dire in aree/<area>/dati di quale area usa rilievo e costa (tirreno-sud-palermo → sicilia-eolie)
+          [ -f "aree/$AREA/dati" ] && AREA_DATI=$(tr -d ' \n' < "aree/$AREA/dati")
+          echo "AREA_DATI=$AREA_DATI" >> "$GITHUB_ENV"
           gh release download dati-fissi -p wps_geog_tirreno.tar.gz -D lavoro
           # F90 (9/12/2026): un'area a un solo dominio a 3 km (tirreno-sud) non usa il rilievo Copernicus
           gh release download dati-fissi -p "copdem_${AREA_DATI}.tar.gz" -p "copdem_${AREA_DATI}.npz" -D lavoro || echo "Rilievo Copernicus per ${AREA_DATI} non c'è: solo il rilievo di WPS"
