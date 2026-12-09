@@ -1,0 +1,238 @@
+taskid: 0 hostname: 6c18b7c8105a
+ module_io_quilt_old.F        2931 F
+Quilting with   1 groups of   0 I/O tasks.
+ Ntasks in X            2 , ntasks in Y            2
+  Domain # 1: dx =  4000.000 m
+--- WARNING: MYNN is set to mix scalars, turning off scalar_pblmix
+WRF V4.8.1 MODEL
+git commit e209f84a1a811424990a8f2f373a0b77c0d35f0d
+ *************************************
+ Parent domain
+ ids,ide,jds,jde            1         293           1         357
+ ims,ime,jms,jme           -4         153          -4         185
+ ips,ipe,jps,jpe            1         146           1         178
+ *************************************
+DYNAMICS OPTION: Eulerian Mass Coordinate
+   alloc_space_field: domain            1 ,            1087345188  bytes allocated
+  med_initialdata_input: calling input_input
+   Input data is acceptable to use: wrfinput_d01
+ CURRENT DATE          = 2026-12-09_09:00:00
+ SIMULATION START DATE = 2026-12-09_09:00:00
+Timing for processing wrfinput file (stream 0) for domain        1:    2.39419 elapsed seconds
+Max map factor in domain 1 =  1.12. Scale the dt in the model accordingly.
+ D01: Time step                              =    24.0000000      (s)
+ D01: Grid Distance                          =    4.00000000      (km)
+ D01: Grid Distance Ratio dt/dx              =    6.00000000      (s/km)
+ D01: Ratio Including Maximum Map Factor     =    6.71431541      (s/km)
+ D01: NML defined reasonable_time_step_ratio =    6.00000000
+ Climate GHG input from file from year         1765  to         2499
+ CO2   range =    277.91300000000001        579.26400000000001       ppm
+ N2O   range =    274.37200000000001        359.79800000000000       ppb
+ CH4   range =    738.98599999999999        997.31100000000004       ppb
+ CFC11 range =    0.0000000000000000        1.4000000000000000E-002  ppt
+ CFC12 range =    0.0000000000000000        2.8809999999999998       ppt
+ Normal ending of CAMtr_volume_mixing_ratio file
+ GHG annual values from CAM trace gas file
+ Year =         2026 , Julian day =          343
+ CO2   =    4.3347448738066641E-004  volume mixing ratio
+ N2O   =    3.3717106809326987E-007  volume mixing ratio
+ CH4   =    1.9737397347400554E-006  volume mixing ratio
+ CFC11 =    2.0028782882502764E-010  volume mixing ratio
+ CFC12 =    4.6477596781648049E-010  volume mixing ratio
+INPUT LandUse = "MODIFIED_IGBP_MODIS_NOAH"
+ LANDUSE TYPE = "MODIFIED_IGBP_MODIS_NOAH" FOUND          61  CATEGORIES           2  SEASONS WATER CATEGORY =           17  SNOW CATEGORY =           15
+Climatological albedo is used instead of table values
+initialize three lsm related tables
+ INPUT VEGPARM FOR MODI-RUC
+ VEGPARM FOR USGS     FOUND          27  CATEGORIES
+ Skipping USGS     table
+ VEGPARM FOR MODIFIED FOUND          20  CATEGORIES
+ Skipping MODIFIED table
+ VEGPARM FOR NLCD40   FOUND          40  CATEGORIES
+ Skipping NLCD40   table
+ VEGPARM FOR USGS-RUC FOUND          28  CATEGORIES
+ Skipping USGS-RUC table
+ VEGPARM FOR MODI-RUC FOUND          21  CATEGORIES
+ Found MODI-RUC table
+ Reading MODI-RUC table
+ INPUT SOIL TEXTURE CLASSIFICATION = STAS-RUC
+ SOIL TEXTURE CLASSIFICATION = STAS-RUC FOUND          19  CATEGORIES
+ThompMP: computing qr_acr_qg table: qr_acr_qg_V4.dat
+Timing for table computation qr_acr_qg_V4.dat:  131.03787 elapsed seconds
+Writing qr_acr_qg_V4.dat     in Thompson MP init
+ThompMP: computing qr_acr_qs
+Writing qr_acr_qsV2.dat in Thompson MP init
+ThompMP: computing freezeH2O
+Writing freezeH2O.dat in Thompson MP init
+Timing for Writing wrfout_d01_2026-12-09_09:00:00 for domain        1:    5.99355 elapsed seconds
+d01 2026-12-09_09:00:00  Input data is acceptable to use: wrfbdy_d01
+Timing for processing lateral boundary for domain        1:    0.21588 elapsed seconds
+ Tile Strategy is not specified. Assuming 1D-Y
+WRF TILE   1 IS      1 IE    146 JS      1 JE    178
+WRF NUMBER OF TILES =   1
+d01 2026-12-09_09:00:00  ----------------------------------------
+d01 2026-12-09_09:00:00  W-DAMPING  BEGINS AT W-COURANT NUMBER =    1.00000000
+d01 2026-12-09_09:00:00  ----------------------------------------
+d01 2026-12-09_09:00:00  -- BEGIN WW_SPLIT INFO ----------------------------------------
+d01 2026-12-09_09:00:00  RK_STEP ##           3
+d01 2026-12-09_09:00:00  IMS:IME     /  JME:JME               -4         153          -4         185
+d01 2026-12-09_09:00:00  ISTART:IEND / JSTART:JEND             0         147           0         179
+d01 2026-12-09_09:00:00  KMS:KME     /   KDS:KDE    KTS:KTE              1          50           1          50           1          50
+d01 2026-12-09_09:00:00  ----------------------------------------
+d01 2026-12-09_09:00:00  WW_SPLIT:  ZADVECT_IMPLICT =            1
+d01 2026-12-09_09:00:00  WW_SPLIT:  IEVA =  T
+d01 2026-12-09_09:00:00  WW_SPLIT:  dt =    24.0000000
+d01 2026-12-09_09:00:00  WW_SPLIT:  alpha_max/min =    1.10000002      0.800000012
+d01 2026-12-09_09:00:00  -- END WW_SPLIT INFO ----------------------------------------
+Timing for main: time 2026-12-09_09:00:24 on domain   1:   51.39648 elapsed seconds
+Timing for main: time 2026-12-09_09:00:48 on domain   1:    6.24546 elapsed seconds
+Timing for main: time 2026-12-09_09:01:12 on domain   1:    6.26576 elapsed seconds
+Timing for main: time 2026-12-09_09:01:36 on domain   1:    6.42341 elapsed seconds
+Timing for main: time 2026-12-09_09:02:00 on domain   1:    6.37455 elapsed seconds
+Timing for main: time 2026-12-09_09:02:24 on domain   1:    6.24835 elapsed seconds
+Timing for main: time 2026-12-09_09:02:48 on domain   1:    6.18782 elapsed seconds
+Timing for main: time 2026-12-09_09:03:12 on domain   1:    6.13413 elapsed seconds
+Timing for main: time 2026-12-09_09:03:36 on domain   1:    6.34844 elapsed seconds
+Timing for main: time 2026-12-09_09:04:00 on domain   1:    6.26882 elapsed seconds
+Timing for main: time 2026-12-09_09:04:24 on domain   1:    6.36611 elapsed seconds
+Timing for main: time 2026-12-09_09:04:48 on domain   1:    6.23901 elapsed seconds
+Timing for main: time 2026-12-09_09:05:12 on domain   1:    6.28636 elapsed seconds
+Timing for main: time 2026-12-09_09:05:36 on domain   1:    6.25852 elapsed seconds
+Timing for main: time 2026-12-09_09:06:00 on domain   1:    6.33052 elapsed seconds
+Timing for main: time 2026-12-09_09:06:24 on domain   1:    6.22253 elapsed seconds
+Timing for main: time 2026-12-09_09:06:48 on domain   1:    6.34841 elapsed seconds
+Timing for main: time 2026-12-09_09:07:12 on domain   1:    6.28090 elapsed seconds
+Timing for main: time 2026-12-09_09:07:36 on domain   1:    6.26105 elapsed seconds
+Timing for main: time 2026-12-09_09:08:00 on domain   1:    6.33582 elapsed seconds
+Timing for main: time 2026-12-09_09:08:24 on domain   1:    6.39403 elapsed seconds
+Timing for main: time 2026-12-09_09:08:48 on domain   1:    6.20906 elapsed seconds
+Timing for main: time 2026-12-09_09:09:12 on domain   1:    6.31949 elapsed seconds
+Timing for main: time 2026-12-09_09:09:36 on domain   1:    6.29289 elapsed seconds
+Timing for main: time 2026-12-09_09:10:00 on domain   1:    6.36874 elapsed seconds
+Timing for main: time 2026-12-09_09:10:24 on domain   1:   47.05961 elapsed seconds
+Timing for main: time 2026-12-09_09:10:48 on domain   1:    6.29880 elapsed seconds
+Timing for main: time 2026-12-09_09:11:12 on domain   1:    6.21049 elapsed seconds
+Timing for main: time 2026-12-09_09:11:36 on domain   1:    6.29334 elapsed seconds
+Timing for main: time 2026-12-09_09:12:00 on domain   1:    6.21722 elapsed seconds
+Timing for main: time 2026-12-09_09:12:24 on domain   1:    6.27141 elapsed seconds
+Timing for main: time 2026-12-09_09:12:48 on domain   1:    6.30462 elapsed seconds
+Timing for main: time 2026-12-09_09:13:12 on domain   1:    6.34822 elapsed seconds
+Timing for main: time 2026-12-09_09:13:36 on domain   1:    6.28789 elapsed seconds
+Timing for main: time 2026-12-09_09:14:00 on domain   1:    6.37596 elapsed seconds
+Timing for main: time 2026-12-09_09:14:24 on domain   1:    6.22190 elapsed seconds
+Timing for main: time 2026-12-09_09:14:48 on domain   1:    6.35683 elapsed seconds
+Timing for main: time 2026-12-09_09:15:12 on domain   1:    6.26591 elapsed seconds
+Timing for main: time 2026-12-09_09:15:36 on domain   1:    6.17014 elapsed seconds
+Timing for main: time 2026-12-09_09:16:00 on domain   1:    6.31249 elapsed seconds
+Timing for main: time 2026-12-09_09:16:24 on domain   1:    6.23518 elapsed seconds
+Timing for main: time 2026-12-09_09:16:48 on domain   1:    6.35938 elapsed seconds
+Timing for main: time 2026-12-09_09:17:12 on domain   1:    6.43408 elapsed seconds
+Timing for main: time 2026-12-09_09:17:36 on domain   1:    6.26369 elapsed seconds
+Timing for main: time 2026-12-09_09:18:00 on domain   1:    6.29426 elapsed seconds
+Timing for main: time 2026-12-09_09:18:24 on domain   1:    6.21685 elapsed seconds
+Timing for main: time 2026-12-09_09:18:48 on domain   1:    6.42226 elapsed seconds
+Timing for main: time 2026-12-09_09:19:12 on domain   1:    6.33628 elapsed seconds
+Timing for main: time 2026-12-09_09:19:36 on domain   1:    6.33634 elapsed seconds
+Timing for main: time 2026-12-09_09:20:00 on domain   1:    6.28104 elapsed seconds
+Timing for main: time 2026-12-09_09:20:24 on domain   1:   47.57675 elapsed seconds
+Timing for main: time 2026-12-09_09:20:48 on domain   1:    6.17919 elapsed seconds
+Timing for main: time 2026-12-09_09:21:12 on domain   1:    6.36630 elapsed seconds
+Timing for main: time 2026-12-09_09:21:36 on domain   1:    6.37294 elapsed seconds
+Timing for main: time 2026-12-09_09:22:00 on domain   1:    6.34917 elapsed seconds
+Timing for main: time 2026-12-09_09:22:24 on domain   1:    6.32523 elapsed seconds
+Timing for main: time 2026-12-09_09:22:48 on domain   1:    6.32810 elapsed seconds
+Timing for main: time 2026-12-09_09:23:12 on domain   1:    6.34555 elapsed seconds
+Timing for main: time 2026-12-09_09:23:36 on domain   1:    6.44309 elapsed seconds
+Timing for main: time 2026-12-09_09:24:00 on domain   1:    6.33506 elapsed seconds
+Timing for main: time 2026-12-09_09:24:24 on domain   1:    6.29833 elapsed seconds
+Timing for main: time 2026-12-09_09:24:48 on domain   1:    6.42881 elapsed seconds
+Timing for main: time 2026-12-09_09:25:12 on domain   1:    6.35070 elapsed seconds
+Timing for main: time 2026-12-09_09:25:36 on domain   1:    6.33973 elapsed seconds
+Timing for main: time 2026-12-09_09:26:00 on domain   1:    6.33224 elapsed seconds
+Timing for main: time 2026-12-09_09:26:24 on domain   1:    6.39049 elapsed seconds
+Timing for main: time 2026-12-09_09:26:48 on domain   1:    6.42533 elapsed seconds
+Timing for main: time 2026-12-09_09:27:12 on domain   1:    6.38718 elapsed seconds
+Timing for main: time 2026-12-09_09:27:36 on domain   1:    6.34019 elapsed seconds
+Timing for main: time 2026-12-09_09:28:00 on domain   1:    6.42732 elapsed seconds
+Timing for main: time 2026-12-09_09:28:24 on domain   1:    6.36365 elapsed seconds
+Timing for main: time 2026-12-09_09:28:48 on domain   1:    6.43211 elapsed seconds
+Timing for main: time 2026-12-09_09:29:12 on domain   1:    6.41435 elapsed seconds
+Timing for main: time 2026-12-09_09:29:36 on domain   1:    6.44708 elapsed seconds
+Timing for main: time 2026-12-09_09:30:00 on domain   1:    6.49277 elapsed seconds
+Timing for main: time 2026-12-09_09:30:24 on domain   1:   48.04087 elapsed seconds
+Timing for main: time 2026-12-09_09:30:48 on domain   1:    6.37894 elapsed seconds
+Timing for main: time 2026-12-09_09:31:12 on domain   1:    6.34457 elapsed seconds
+Timing for main: time 2026-12-09_09:31:36 on domain   1:    6.37810 elapsed seconds
+Timing for main: time 2026-12-09_09:32:00 on domain   1:    6.32633 elapsed seconds
+Timing for main: time 2026-12-09_09:32:24 on domain   1:    6.49923 elapsed seconds
+Timing for main: time 2026-12-09_09:32:48 on domain   1:    6.36293 elapsed seconds
+Timing for main: time 2026-12-09_09:33:12 on domain   1:    6.38689 elapsed seconds
+Timing for main: time 2026-12-09_09:33:36 on domain   1:    6.33545 elapsed seconds
+Timing for main: time 2026-12-09_09:34:00 on domain   1:    6.31357 elapsed seconds
+Timing for main: time 2026-12-09_09:34:24 on domain   1:    6.42549 elapsed seconds
+Timing for main: time 2026-12-09_09:34:48 on domain   1:    6.32503 elapsed seconds
+Timing for main: time 2026-12-09_09:35:12 on domain   1:    6.51681 elapsed seconds
+Timing for main: time 2026-12-09_09:35:36 on domain   1:    6.45452 elapsed seconds
+Timing for main: time 2026-12-09_09:36:00 on domain   1:    6.49673 elapsed seconds
+Timing for main: time 2026-12-09_09:36:24 on domain   1:    6.43539 elapsed seconds
+Timing for main: time 2026-12-09_09:36:48 on domain   1:    6.44374 elapsed seconds
+Timing for main: time 2026-12-09_09:37:12 on domain   1:    6.36190 elapsed seconds
+Timing for main: time 2026-12-09_09:37:36 on domain   1:    6.38238 elapsed seconds
+Timing for main: time 2026-12-09_09:38:00 on domain   1:    6.43696 elapsed seconds
+Timing for main: time 2026-12-09_09:38:24 on domain   1:    6.46035 elapsed seconds
+Timing for main: time 2026-12-09_09:38:48 on domain   1:    6.43377 elapsed seconds
+Timing for main: time 2026-12-09_09:39:12 on domain   1:    6.38485 elapsed seconds
+Timing for main: time 2026-12-09_09:39:36 on domain   1:    6.52473 elapsed seconds
+Timing for main: time 2026-12-09_09:40:00 on domain   1:    6.66546 elapsed seconds
+Timing for main: time 2026-12-09_09:40:24 on domain   1:   48.55854 elapsed seconds
+Timing for main: time 2026-12-09_09:40:48 on domain   1:    6.53799 elapsed seconds
+Timing for main: time 2026-12-09_09:41:12 on domain   1:    6.45741 elapsed seconds
+Timing for main: time 2026-12-09_09:41:36 on domain   1:    6.46202 elapsed seconds
+Timing for main: time 2026-12-09_09:42:00 on domain   1:    6.41011 elapsed seconds
+Timing for main: time 2026-12-09_09:42:24 on domain   1:    6.47844 elapsed seconds
+Timing for main: time 2026-12-09_09:42:48 on domain   1:    6.45252 elapsed seconds
+Timing for main: time 2026-12-09_09:43:12 on domain   1:    6.48804 elapsed seconds
+Timing for main: time 2026-12-09_09:43:36 on domain   1:    6.57024 elapsed seconds
+Timing for main: time 2026-12-09_09:44:00 on domain   1:    6.52175 elapsed seconds
+Timing for main: time 2026-12-09_09:44:24 on domain   1:    6.48627 elapsed seconds
+Timing for main: time 2026-12-09_09:44:48 on domain   1:    6.52623 elapsed seconds
+Timing for main: time 2026-12-09_09:45:12 on domain   1:    6.55535 elapsed seconds
+Timing for main: time 2026-12-09_09:45:36 on domain   1:    6.49884 elapsed seconds
+Timing for main: time 2026-12-09_09:46:00 on domain   1:    6.56509 elapsed seconds
+Timing for main: time 2026-12-09_09:46:24 on domain   1:    6.46322 elapsed seconds
+Timing for main: time 2026-12-09_09:46:48 on domain   1:    6.43049 elapsed seconds
+Timing for main: time 2026-12-09_09:47:12 on domain   1:    6.38173 elapsed seconds
+Timing for main: time 2026-12-09_09:47:36 on domain   1:    6.50791 elapsed seconds
+Timing for main: time 2026-12-09_09:48:00 on domain   1:    6.48152 elapsed seconds
+Timing for main: time 2026-12-09_09:48:24 on domain   1:    6.52306 elapsed seconds
+Timing for main: time 2026-12-09_09:48:48 on domain   1:    6.66500 elapsed seconds
+Timing for main: time 2026-12-09_09:49:12 on domain   1:    6.36819 elapsed seconds
+Timing for main: time 2026-12-09_09:49:36 on domain   1:    6.45210 elapsed seconds
+Timing for main: time 2026-12-09_09:50:00 on domain   1:    6.49497 elapsed seconds
+Timing for main: time 2026-12-09_09:50:24 on domain   1:   49.42843 elapsed seconds
+Timing for main: time 2026-12-09_09:50:48 on domain   1:    6.42188 elapsed seconds
+Timing for main: time 2026-12-09_09:51:12 on domain   1:    6.36647 elapsed seconds
+Timing for main: time 2026-12-09_09:51:36 on domain   1:    6.49726 elapsed seconds
+Timing for main: time 2026-12-09_09:52:00 on domain   1:    6.38177 elapsed seconds
+Timing for main: time 2026-12-09_09:52:24 on domain   1:    6.49348 elapsed seconds
+Timing for main: time 2026-12-09_09:52:48 on domain   1:    6.48895 elapsed seconds
+Timing for main: time 2026-12-09_09:53:12 on domain   1:    6.51709 elapsed seconds
+Timing for main: time 2026-12-09_09:53:36 on domain   1:    6.41322 elapsed seconds
+Timing for main: time 2026-12-09_09:54:00 on domain   1:    6.48502 elapsed seconds
+Timing for main: time 2026-12-09_09:54:24 on domain   1:    6.52348 elapsed seconds
+Timing for main: time 2026-12-09_09:54:48 on domain   1:    6.44099 elapsed seconds
+Timing for main: time 2026-12-09_09:55:12 on domain   1:    6.59590 elapsed seconds
+Timing for main: time 2026-12-09_09:55:36 on domain   1:    6.45011 elapsed seconds
+Timing for main: time 2026-12-09_09:56:00 on domain   1:    6.46513 elapsed seconds
+Timing for main: time 2026-12-09_09:56:24 on domain   1:    6.53447 elapsed seconds
+Timing for main: time 2026-12-09_09:56:48 on domain   1:    6.60637 elapsed seconds
+Timing for main: time 2026-12-09_09:57:12 on domain   1:    6.46812 elapsed seconds
+Timing for main: time 2026-12-09_09:57:36 on domain   1:    6.41538 elapsed seconds
+Timing for main: time 2026-12-09_09:58:00 on domain   1:    6.41749 elapsed seconds
+Timing for main: time 2026-12-09_09:58:24 on domain   1:    6.32746 elapsed seconds
+Timing for main: time 2026-12-09_09:58:48 on domain   1:    6.46375 elapsed seconds
+Timing for main: time 2026-12-09_09:59:12 on domain   1:    6.46895 elapsed seconds
+Timing for main: time 2026-12-09_09:59:36 on domain   1:    6.43021 elapsed seconds
+Timing for main: time 2026-12-09_10:00:00 on domain   1:    6.41288 elapsed seconds
+Timing for Writing wrfout_d01_2026-12-09_10:00:00 for domain        1:    8.65356 elapsed seconds
+d01 2026-12-09_10:00:00 wrf: SUCCESS COMPLETE WRF
