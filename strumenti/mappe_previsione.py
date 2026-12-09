@@ -25,7 +25,17 @@ VMAX = 40.0  # nodi, scala fissa per tutte le ore e tutti i modelli
 FINESTRE = {
     "eolie": {"riq": (38.06, 39.03, 14.16, 15.54), "ris": "1km", "nome": "Phoenician 1 km", "px_km": 8.0, "freccia_km": 5.0},
     "tirreno-sud": {"riq": (37.65, 39.05, 11.75, 15.6), "ris": "3km", "nome": "Phoenician 3 km", "px_km": 3.0, "freccia_km": 9.0},
+    # 9/12/2026: il 1 km sul golfo di Palermo, innestato nel 3 km largo (area di calcolo tirreno-sud-palermo)
+    "golfo-palermo": {"riq": (37.97, 38.44, 12.99, 13.70), "ris": "1km", "nome": "Phoenician 1 km", "px_km": 8.0, "freccia_km": 3.0,
+                      "dati": "tirreno-sud-palermo", "pezzi": 6},
+    # Kothon a 333 m sul golfo (area di calcolo palermo, terzo dominio), per la regata del 13/12
+    "kothon-palermo": {"riq": (38.045, 38.228, 13.295, 13.585), "ris": "333m", "nome": "Kothon 333 m", "px_km": 24.0, "freccia_km": 1.0,
+                       "dati": "palermo", "pezzi": 1},
 }
+# per il flusso: area dei file, maglia, pezzi minimi di una corsa intera
+for _k, _v in FINESTRE.items():
+    _v.setdefault("dati", _k)
+    _v.setdefault("pezzi", 6 if _k == "eolie" else 4)
 
 
 def merc(lat):
@@ -129,11 +139,11 @@ def main():
     LA, LO = np.meshgrid(lat, lon, indexing="ij")
     terra = globe.is_land(LA, LO)
     freccia_px = 0  # frecce nella pagina
-    passo_val = max(1, int(round(cfg["px_km"] * (1.0 if area == "eolie" else 3.0))))
+    passo_val = max(1, int(round(cfg["px_km"] * {"1km": 1.0, "3km": 3.0, "333m": 0.333}[cfg["ris"]])))
     c0 = dt.datetime.strptime(corsa, "%Y%m%d_%H")
     # Phoenician: dove due pezzi si toccano vale il pezzo dopo
     ore = {}
-    for inizio, f in pezzi_area(area, corsa, cartella, cfg["ris"]).items():
+    for inizio, f in pezzi_area(cfg["dati"], corsa, cartella, cfg["ris"]).items():
         ist = cr.istanti_grib(f)
         for t in sorted(ist):
             ore[t] = ist  # il pezzo dopo sovrascrive

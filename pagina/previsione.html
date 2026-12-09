@@ -66,6 +66,8 @@ input[type=range]{width:100%;margin:8px 0 2px;accent-color:#14171c}
 const BASE = "https://raw.githubusercontent.com/Phoenician-Meteo/shift-wrf/previsione/";
 const AREE = [
   { chiave: "tirreno-sud", nome: "Sicilia nord · 3 km" },
+  { chiave: "golfo-palermo", nome: "Golfo di Palermo · 1 km" },
+  { chiave: "kothon-palermo", nome: "Golfo di Palermo · Kothon 333 m" },
   { chiave: "eolie", nome: "Eolie · 1 km" },
 ];
 const ZONE = {
@@ -73,6 +75,10 @@ const ZONE = {
                   ["Ustica", [[38.55, 12.95], [38.85, 13.45]]], ["Eolie", [[38.3, 14.2], [38.9, 15.35]]]],
   "eolie": [["Tutto", null], ["Salina e Lipari", [[38.4, 14.75], [38.65, 15.05]]], ["Stromboli", [[38.55, 15.0], [38.85, 15.3]]],
             ["Alicudi e Filicudi", [[38.45, 14.25], [38.65, 14.65]]]],
+  "golfo-palermo": [["Tutto", null], ["Mondello", [[38.17, 13.27], [38.25, 13.4]]], ["Porto", [[38.08, 13.33], [38.18, 13.45]]],
+                    ["Isola delle Femmine", [[38.16, 13.14], [38.26, 13.3]]], ["Golfo di Carini", [[38.12, 13.0], [38.27, 13.25]]]],
+  "kothon-palermo": [["Tutto", null], ["Mondello", [[38.17, 13.3], [38.225, 13.4]]], ["Porto", [[38.1, 13.34], [38.17, 13.43]]],
+                     ["Capo Zafferano", [[38.06, 13.48], [38.14, 13.58]]]],
 };
 // la stessa scala delle immagini (turbo, 0-40 nodi)
 const SCALA = [[0,"#30123b"],[5,"#4662d7"],[10,"#36aaf9"],[15,"#1ae4b6"],[20,"#72fe5e"],[25,"#c8ef34"],[30,"#faba39"],[35,"#f66b19"],[40,"#ca2a04"]];
@@ -251,15 +257,17 @@ Q("play").onclick = () => {
   Q("play").classList.add("on"); Q("play").textContent = "❚❚";
   giro = setInterval(() => mostra(h + 1 >= indice.ore.length ? 0 : h + 1), 900);
 };
-Q("area").innerHTML = AREE.map(a => `<option value="${a.chiave}">${a.nome}</option>`).join("");
 Q("area").onchange = e => caricaArea(e.target.value);
 addEventListener("resize", () => { cassetto(); posa(); });
 (async () => {
-  for (const a of AREE) {
-    const r = await fetch(BASE + a.chiave + "/indice.json", { cache: "no-store" }).catch(() => null);
-    if (r && r.ok) { Q("area").value = a.chiave; return caricaArea(a.chiave); }
-  }
-  caricaArea(AREE[1].chiave);
+  // nell'elenco solo le aree che hanno già una corsa
+  const ci = await Promise.all(AREE.map(a => fetch(BASE + a.chiave + "/indice.json", { cache: "no-store" }).then(r => r.ok).catch(() => false)));
+  const pronte = AREE.filter((a, k) => ci[k]);
+  const elenco = pronte.length ? pronte : AREE;
+  Q("area").innerHTML = elenco.map(a => `<option value="${a.chiave}">${a.nome}</option>`).join("");
+  const voluta = new URLSearchParams(location.search).get("area");
+  const prima = elenco.find(a => a.chiave === voluta) || elenco[0];
+  Q("area").value = prima.chiave; caricaArea(prima.chiave);
 })();
 </script>
 </body>
