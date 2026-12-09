@@ -1,0 +1,122 @@
+{
+ "rumore": 0.03468913805896476,
+ "coppie": [
+  {
+   "scena": "2025-03-26 05:05",
+   "isola": "ombra Filicudi",
+   "radar": 0.697,
+   "kothon": 0.891,
+   "km": 0.871,
+   "contata": false,
+   "kothon_piu_vicino": false
+  },
+  {
+   "scena": "2025-03-26 05:05",
+   "isola": "ombra Salina",
+   "radar": 1.265,
+   "kothon": 0.832,
+   "km": 0.813,
+   "contata": false,
+   "kothon_piu_vicino": true
+  },
+  {
+   "scena": "2025-04-07 05:05",
+   "isola": "ombra Filicudi",
+   "radar": 0.971,
+   "kothon": 0.897,
+   "km": 0.911,
+   "contata": false,
+   "kothon_piu_vicino": false
+  },
+  {
+   "scena": "2025-04-07 05:05",
+   "isola": "ombra Salina",
+   "radar": 0.969,
+   "kothon": 0.966,
+   "km": 0.913,
+   "contata": true,
+   "kothon_piu_vicino": true
+  },
+  {
+   "scena": "2025-04-07 05:05",
+   "isola": "ombra Panarea",
+   "radar": 0.986,
+   "kothon": 0.915,
+   "km": 0.924,
+   "contata": false,
+   "kothon_piu_vicino": false
+  },
+  {
+   "scena": "2025-04-07 05:05",
+   "isola": "ombra Stromboli",
+   "radar": 0.996,
+   "kothon": 0.986,
+   "km": 0.993,
+   "contata": false,
+   "kothon_piu_vicino": false
+  },
+  {
+   "scena": "2025-11-21 05:05",
+   "isola": "ombra Salina",
+   "radar": 0.908,
+   "kothon": 1.0,
+   "km": 1.013,
+   "contata": false,
+   "kothon_piu_vicino": true
+  },
+  {
+   "scena": "2025-11-21 05:05",
+   "isola": "ombra Panarea",
+   "radar": 0.917,
+   "kothon": 0.98,
+   "km": 0.979,
+   "contata": false,
+   "kothon_piu_vicino": false
+  },
+  {
+   "scena": "2026-02-19 05:03",
+   "isola": "ombra Filicudi",
+   "radar": 0.903,
+   "kothon": 1.024,
+   "km": 0.996,
+   "contata": false,
+   "kothon_piu_vicino": false
+  },
+  {
+   "scena": "2026-02-19 05:03",
+   "isola": "ombra Panarea",
+   "radar": 0.996,
+   "kothon": 1.02,
+   "km": 1.017,
+   "contata": false,
+   "kothon_piu_vicino": false
+  },
+  {
+   "scena": "2026-02-19 05:03",
+   "isola": "ombra Stromboli",
+   "radar": 0.837,
+   "kothon": 0.903,
+   "km": 0.828,
+   "contata": true,
+   "kothon_piu_vicino": false
+  },
+  {
+   "scena": "2026-05-07 17:05",
+   "isola": "ombra Filicudi",
+   "radar": 1.067,
+   "kothon": 1.136,
+   "km": 1.127,
+   "contata": false,
+   "kothon_piu_vicino": false
+  },
+  {
+   "scena": "2026-05-13 17:03",
+   "isola": "ombra Alicudi",
+   "radar": 0.979,
+   "kothon": 0.999,
+   "km": 0.996,
+   "contata": false,
+   "kothon_piu_vicino": false
+  }
+ ]
+}
