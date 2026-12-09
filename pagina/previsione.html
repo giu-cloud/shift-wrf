@@ -139,6 +139,8 @@ Q("sc").innerHTML = `<div class="bar" style="background:linear-gradient(90deg,${
 function cassetto() { document.documentElement.style.setProperty("--cassetto", (Q("cas").offsetHeight + 4) + "px"); }
 
 async function caricaArea(chiave) {
+  // Giano 9/12: cambiando area la carta resta dov'è (e all'ora che guardavi), se la nuova area la copre
+  const primaVolta = !indice, oraPrima = indice ? indice.ore[h].ora : null;
   area = chiave; sel = null; bolla();
   try {
     const r = await fetch(BASE + chiave + "/indice.json", { cache: "no-store" });
@@ -173,11 +175,12 @@ async function caricaArea(chiave) {
   }).catch(() => {});
   if (strato) { map.removeLayer(strato); strato = null; }
   cassetto(); map.invalidateSize();
-  inquadra(indice.confini);
+  if (primaVolta || !L.latLngBounds(indice.confini).contains(map.getCenter())) inquadra(indice.confini);
+  const stessa = oraPrima ? indice.ore.findIndex(o => o.ora === oraPrima) : -1;
   const adesso = Date.now();
   let k0 = 0;
   indice.ore.forEach((o, k) => { if (Math.abs(new Date(o.ora) - adesso) < Math.abs(new Date(indice.ore[k0].ora) - adesso)) k0 = k; });
-  mostra(k0);
+  mostra(stessa >= 0 ? stessa : k0);
 }
 function inquadra(b) {
   map.fitBounds(b, { paddingTopLeft: [4, 60], paddingBottomRight: [4, Q("cas").offsetHeight + 4] });
