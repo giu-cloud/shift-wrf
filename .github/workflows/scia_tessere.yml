@@ -7,6 +7,10 @@ run-name: "Rapporto di scia sulle tessere · k12"
 
 on:
   workflow_dispatch:
+    inputs:
+      solo_avvio:
+        description: "si = solo la prova dell'avvio corto"
+        default: "no"
 
 permissions:
   contents: write
@@ -37,7 +41,7 @@ jobs:
           ls grib | wc -l
       - name: Scia
         run: |
-          python strumenti/scia_rapporto.py k12.json radar_costa grib b1_12 /tmp/tessere/scia_k12 --ecmwf --bordo 10 --tessere k12_tessere,tessere_prova
+          [ "${{ inputs.solo_avvio }}" = "si" ] || python strumenti/scia_rapporto.py k12.json radar_costa grib b1_12 /tmp/tessere/scia_k12 --ecmwf --bordo 10 --tessere k12_tessere,tessere_prova
           cat /tmp/tessere/scia_k12/*.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Avvio corto
         run: |

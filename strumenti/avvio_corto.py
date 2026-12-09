@@ -34,6 +34,8 @@ def main():
     for nome, (tipo, b) in box.items():
         if tipo != "ombra":
             continue
+        # la tessera copre solo pezzi dei riquadri: si confrontano i due avvii sulle stesse celle dentro la tessera
+        b = {k: v & mare for k, v in b.items()}
         rl, rc, rr = rapporto(fl, b), rapporto(fc, b), rapporto(rad["ws"], b)
         if rl and rc:
             d = abs(rc["rapporto"] - rl["rapporto"])
@@ -52,7 +54,7 @@ def main():
           f"Ora del radar {t:%Y-%m-%d %H:%M}. Celle di mare confrontate: {int(mare.sum())}.", "",
           f"- **Differenza media della forza** (valore assoluto): **{diff:.2f} m/s** (con il segno, corto meno lungo: {diff_seg:+.2f})",
           f"- **Scarto massimo del rapporto di scia:** {max(scarti) if scarti else float('nan'):.3f} su {len(scarti)} isole", "",
-          "| isola | rapporto, avvio lungo | rapporto, avvio corto | scarto | radar |", "|---|---|---|---|---|", *righe, "",
+          "Riquadri delle ombre tagliati alla tessera (stesse celle per i due avvii; almeno 5 celle per parte).", "", "| isola | rapporto, avvio lungo | rapporto, avvio corto | scarto | radar (stesse celle) |", "|---|---|---|---|---|", *righe, "",
           f"**Esito: {esito}.**"]
     open(uscita, "w").write("\n".join(md) + "\n")
     json.dump({"diff_media": diff, "scarti": scarti, "esito": esito}, open(uscita.replace(".md", ".json"), "w"))
