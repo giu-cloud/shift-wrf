@@ -1,0 +1,101 @@
+[
+ {
+  "file": "20250326_0505.png",
+  "ora_utc": "2025-03-26 05:05",
+  "corsa": "20250325_12",
+  "tessere": [
+   "ovest"
+  ],
+  "nota": "tessere: ovest + riquadro centrale; non calcolate: est, nord, sud"
+ },
+ {
+  "file": "20250407_0505.png",
+  "ora_utc": "2025-04-07 05:05",
+  "corsa": "20250406_12",
+  "tessere": [
+   "est",
+   "ovest"
+  ],
+  "nota": "tessere: est, ovest + riquadro centrale; non calcolate: nord, sud"
+ },
+ {
+  "file": "20250512_1705.png",
+  "ora_utc": "2025-05-12 17:05",
+  "corsa": "20250512_00",
+  "tessere": [],
+  "nota": "tessere: nessuna + riquadro centrale; non calcolate: est, nord, ovest, sud"
+ },
+ {
+  "file": "20250804_1705.png",
+  "ora_utc": "2025-08-04 17:05",
+  "corsa": "20250804_00",
+  "tessere": [],
+  "nota": "tessere: nessuna + riquadro centrale; non calcolate: est, nord, ovest, sud"
+ },
+ {
+  "file": "20251003_1705.png",
+  "ora_utc": "2025-10-03 17:05",
+  "corsa": "20251003_00",
+  "tessere": [],
+  "nota": "tessere: nessuna + riquadro centrale; non calcolate: est, nord, ovest, sud"
+ },
+ {
+  "file": "20251121_0505.png",
+  "ora_utc": "2025-11-21 05:05",
+  "corsa": "20251120_12",
+  "tessere": [
+   "est"
+  ],
+  "nota": "tessere: est + riquadro centrale; non calcolate: nord, ovest, sud"
+ },
+ {
+  "file": "20251220_1703.png",
+  "ora_utc": "2025-12-20 17:03",
+  "corsa": "20251220_00",
+  "tessere": [],
+  "nota": "tessere: nessuna + riquadro centrale; non calcolate: est, nord, ovest, sud"
+ },
+ {
+  "file": "20260120_1656.png",
+  "ora_utc": "2026-01-20 16:56",
+  "corsa": "20260120_00",
+  "tessere": [],
+  "nota": "tessere: nessuna + riquadro centrale; non calcolate: est, nord, ovest, sud"
+ },
+ {
+  "file": "20260219_0503.png",
+  "ora_utc": "2026-02-19 05:03",
+  "corsa": "20260218_12",
+  "tessere": [
+   "est",
+   "nord",
+   "ovest"
+  ],
+  "nota": "tessere: est, nord, ovest + riquadro centrale; non calcolate: sud"
+ },
+ {
+  "file": "20260224_1705.png",
+  "ora_utc": "2026-02-24 17:05",
+  "corsa": "20260224_00",
+  "tessere": [],
+  "nota": "tessere: nessuna + riquadro centrale; non calcolate: est, nord, ovest, sud"
+ },
+ {
+  "file": "20260507_1705.png",
+  "ora_utc": "2026-05-07 17:05",
+  "corsa": "20260507_00",
+  "tessere": [
+   "ovest"
+  ],
+  "nota": "tessere: ovest + riquadro centrale; non calcolate: est, nord, sud"
+ },
+ {
+  "file": "20260513_1703.png",
+  "ora_utc": "2026-05-13 17:03",
+  "corsa": "20260513_00",
+  "tessere": [
+   "ovest"
+  ],
+  "nota": "tessere: ovest + riquadro centrale; non calcolate: est, nord, sud"
+ }
+]
