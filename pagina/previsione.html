@@ -106,7 +106,10 @@ const Frecce = L.Layer.extend({
     const lat0 = Math.min(g.lat[0], g.lat[g.lat.length - 1]), lat1 = Math.max(g.lat[0], g.lat[g.lat.length - 1]);
     const dlat = (g.lat[g.lat.length - 1] - g.lat[0]) / (g.lat.length - 1), dlon = (g.lon[g.lon.length - 1] - g.lon[0]) / (g.lon.length - 1);
     x.strokeStyle = "rgba(20,23,28,.78)"; x.fillStyle = "rgba(20,23,28,.78)"; x.lineWidth = 1.3;
-    for (let py = PASSO_FRECCE / 2; py < sz.y; py += PASSO_FRECCE) for (let px = PASSO_FRECCE / 2; px < sz.x; px += PASSO_FRECCE) {
+    // mai più fitte della maglia del modello: oltre, due frecce vicine direbbero la stessa cosa
+    const p0 = m.latLngToContainerPoint([g.lat[0], g.lon[0]]), p1 = m.latLngToContainerPoint([g.lat[0] + dlat, g.lon[0] + dlon]);
+    const passo = Math.max(PASSO_FRECCE, Math.abs(p1.x - p0.x), Math.abs(p1.y - p0.y));
+    for (let py = passo / 2; py < sz.y; py += passo) for (let px = passo / 2; px < sz.x; px += passo) {
       const ll = m.containerPointToLatLng([px, py]);
       if (ll.lat < lat0 || ll.lat > lat1 || ll.lng < g.lon[0] || ll.lng > g.lon[g.lon.length - 1]) continue;
       const j = Math.round((ll.lat - g.lat[0]) / dlat), i = Math.round((ll.lng - g.lon[0]) / dlon);
