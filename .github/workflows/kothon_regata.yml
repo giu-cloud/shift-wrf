@@ -4,18 +4,18 @@ name: Kothon per la regata del 13/12
 # Gira da solo su GitHub, senza nessuna chat (Giano, 9/12 20:18: "senza bisogno di interagire").
 # Due pezzi per corsa, come M51: domenica 02-11 UTC (333 m dalle 05) e 08-17 UTC (333 m dalle 09).
 # - Partito da solo quando questo file entra in main (9/12 sera): la corsa ECMWF delle 12 di oggi, se è pronta entro 2 ore e mezza; se no quella delle 00.
-# - Ogni giorno alle 10:47 UTC fino al 12/12: la corsa delle 00 del giorno.
+# - Ogni giorno alle 10:47 UTC fino al 12/12: la corsa delle 00 del giorno; e alle 19:47 UTC la corsa delle 12 (dal 10/12, chat del modello).
+# - L'area è in AREA_K: palermo (333 m su 13,26-13,58 E, 38,02-38,23 N) o palermo-largo (333 m su 13,17-13,62 E, 38,02-38,32 N,
+#   Giano 9/12 20:27: "tutta quella zona lì, con un po' di intorno"), quando la prova corta passa.
 # - Dopo le 08 UTC del 13/12 non lancia più niente: si può lasciare com'è.
 # Le mappe le fa da solo "Mappe della previsione" (finestra kothon-palermo); Murex no (sta nel deposito del banco).
 
 run-name: "Kothon per la regata · ${{ inputs.corsa || 'corsa più recente' }}"
 
 on:
-  push:
-    branches: [main]
-    paths: [.github/workflows/kothon_regata.yml]
   schedule:
-    - cron: "47 10 * * *"
+    - cron: "47 10 * * *"   # corsa delle 00
+    - cron: "47 19 * * *"   # corsa delle 12 (Giano 9/12 20:27: "a ogni aggiornamento ECMWF")
   workflow_dispatch:
     inputs:
       corsa:
@@ -36,6 +36,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       CORSA: ${{ inputs.corsa }}
+      AREA_K: palermo
     steps:
       - name: Due pezzi di Kothon
         run: |
@@ -64,7 +65,7 @@ jobs:
           echo "corsa $corsa: pezzi da +$a e +$b"
           # niente doppioni
           if gh run list -R "$GITHUB_REPOSITORY" --workflow prova_wrf.yml --limit 80 --json displayTitle -q '.[].displayTitle' \
-               | grep -q "Prova WRF · palermo · corsa $corsa +$a "; then
+               | grep -q "Prova WRF · $AREA_K · corsa $corsa +$a "; then
             echo "### Kothon, corsa $corsa: già lanciata, salto" >> "$GITHUB_STEP_SUMMARY"; exit 0
           fi
           # posti: si aspetta finché ci sono almeno 2 posti liberi su 20 (al più 90 minuti)
@@ -74,10 +75,10 @@ jobs:
             echo "$(date -u +%H:%M) $occ lavori in corso: aspetto 10 minuti"; sleep 600
           done
           gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
-            -f area=palermo -f corsa="$corsa" -f inizio=$a -f ore=9 -f max_dom=3 -f tardi=3:3 \
+            -f area=$AREA_K -f corsa="$corsa" -f inizio=$a -f ore=9 -f max_dom=3 -f tardi=3:3 \
             -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2,3
           sleep 3
           gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
-            -f area=palermo -f corsa="$corsa" -f inizio=$b -f ore=9 -f max_dom=3 -f tardi=3:1 \
+            -f area=$AREA_K -f corsa="$corsa" -f inizio=$b -f ore=9 -f max_dom=3 -f tardi=3:1 \
             -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2,3
           echo "### Kothon per la regata, corsa $corsa: due pezzi lanciati (+$a e +$b; domenica 02-11 e 08-17 UTC)" >> "$GITHUB_STEP_SUMMARY"
