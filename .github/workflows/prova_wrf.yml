@@ -87,8 +87,11 @@ jobs:
           d="${CORSA%_*}"
           ultimo=$(( INIZIO + (ORE + 2) / 3 * 3 ))
           passi=$(seq -s, $INIZIO 3 $ultimo)
-          # dall'archivio; se la corsa non c'è, dalla copia Google (lo 0,1° c'è dal 21/10/2026)
-          gh release download "ecmwf-${d:0:4}-${d:4:2}" -p "ecmwf_0p1_${CORSA}z.grib2" -D lavoro || \
+          # dall'archivio; se la corsa non c'è, dalla copia Google (lo 0,1° c'è dal 21/10/2026).
+          # Un'area più grande del Tirreno dice il suo riquadro in aree/<area>/riquadro_ecmwf ("sud nord ovest est"):
+          # allora l'archivio (ritagliato sul Tirreno) non basta e si scarica tutto da Google.
+          if [ -f "aree/$AREA/riquadro_ecmwf" ]; then export RIQUADRO_ECMWF="$(cat aree/$AREA/riquadro_ecmwf)"; ARCHIVIO=no; else ARCHIVIO=si; fi
+          { [ "$ARCHIVIO" = si ] && gh release download "ecmwf-${d:0:4}-${d:4:2}" -p "ecmwf_0p1_${CORSA}z.grib2" -D lavoro; } || \
             for n in 1 2 3 4 5 6 7 8 9; do
               python strumenti/archivio_ecmwf.py corsa "$CORSA" lavoro --risoluzione 0p1 --passi "0,$passi" --fonte google && break
               echo "ECMWF $CORSA non ancora completo: riprovo tra 10 minuti ($n di 9)"; sleep 600

@@ -38,6 +38,8 @@ GOOGLE = "https://storage.googleapis.com/ecmwf-open-data"  # dal runner AWS risp
 UA = {"User-Agent": "giu-cloud-shift-wrf-archivio"}
 
 RIQUADRO = (35.0, 45.0, 7.0, 19.5)  # sud, nord, ovest, est: tutto il Tirreno
+if os.environ.get("RIQUADRO_ECMWF"):  # un'area più grande (l'Italia intera, F91) lo chiede: "sud nord ovest est"
+    RIQUADRO = tuple(float(x) for x in os.environ["RIQUADRO_ECMWF"].split())
 PASSI = list(range(0, 85, 3))       # 0-84 ore ogni 3 ore (72 h di previsione più avvio)
 PARAMETRI_PL = {"gh", "t", "u", "v", "r", "q"}
 LIVELLI_PL = 14
