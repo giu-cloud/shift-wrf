@@ -1,0 +1,60 @@
+name: Ultima previsione
+
+# F78 (9/12/2026): ultima.json nella release prove-grib, l'indice dell'ultima previsione quotidiana intera delle Eolie
+# per Shift (strumenti/ultima.py). Non tocca la previsione: legge soltanto i GRIB già pubblicati.
+# Indirizzo fisso: https://github.com/Phoenician-Meteo/shift-wrf/releases/download/prove-grib/ultima.json
+
+run-name: "Ultima previsione · ultima.json"
+
+on:
+  schedule:
+    - cron: "47 11-20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ultima
+  cancel-in-progress: false
+
+jobs:
+  ultima:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q eccodes
+      - name: Asset
+        run: |
+          id=$(gh api repos/${{ github.repository }}/releases/tags/prove-grib --jq .id)
+          gh api --paginate "repos/${{ github.repository }}/releases/$id/assets?per_page=100" \
+            --jq '.[] | {name, browser_download_url, size, updated_at}' | python -c "import sys,json; json.dump([json.loads(l) for l in sys.stdin if l.strip()], open('asset.json','w'))"
+          corsa=$(python - <<'P'
+          import json, re
+          n = re.compile(r"^phoenician_eolie_(\d{8}_\d{2})_h(\d+)_inv-no_2dom_(1km|3km)\.grb2$")
+          c = {}
+          for a in json.load(open("asset.json")):
+              m = n.match(a["name"])
+              if m: c.setdefault(m.group(1), set()).add((m.group(2), m.group(3)))
+          intere = sorted(k for k, v in c.items() if len(v) >= 12)
+          print(intere[-1] if intere else "")
+          P
+          )
+          echo "corsa intera più recente: $corsa"
+          [ -n "$corsa" ] || exit 1
+          mkdir -p g && gh release download prove-grib -p "phoenician_eolie_${corsa}_h*_inv-no_2dom_*.grb2" -D g
+      - name: Indice
+        run: |
+          python strumenti/ultima.py asset.json g ultima.json
+          vecchio=$(curl -sSLf "https://github.com/${{ github.repository }}/releases/download/prove-grib/ultima.json" | python -c "import sys,json; print(json.load(sys.stdin).get('corsa_id',''))" || true)
+          nuovo=$(python -c "import json; print(json.load(open('ultima.json'))['corsa_id'])")
+          echo "pubblicato: ${vecchio:-nessuno}; adesso: $nuovo" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$vecchio" != "$nuovo" ] || [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            gh release upload prove-grib ultima.json --clobber
+          fi
