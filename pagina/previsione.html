@@ -2,161 +2,220 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Phoenician · previsione del vento</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#cfe3ec">
+<title>Phoenician · vento</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-  :root { --fondo:#0f1720; --testo:#e8eef4; --tenue:#9fb0c0; --accento:#4cc3ff; }
-  * { box-sizing:border-box; }
-  html, body { margin:0; height:100%; background:var(--fondo); color:var(--testo); font:15px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  #app { display:flex; flex-direction:column; height:100%; }
-  header { padding:8px 10px 4px; }
-  h1 { font-size:16px; margin:0; font-weight:650; }
-  .sotto { color:var(--tenue); font-size:12.5px; }
-  #mappa { flex:none; height:62vh; min-height:320px; }
-  .barra { padding:6px 10px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
-  button, select { background:#1c2a38; color:var(--testo); border:1px solid #2e4356; border-radius:8px; padding:8px 11px; font-size:15px; }
-  button.attivo { background:var(--accento); color:#04121c; border-color:var(--accento); font-weight:650; }
-  #ora { font-weight:650; font-size:16px; min-width:11em; }
-  input[type=range] { flex:1; min-width:140px; height:32px; }
-  .scala { height:12px; border-radius:4px; flex:none; width:100%;
-    background:linear-gradient(90deg,#30123b,#4662d7,#36aaf9,#1ae4b6,#72fe5e,#c8ef34,#faba39,#f66b19,#ca2a04,#7a0403); }
-  .numeri { display:flex; justify-content:space-between; font-size:11px; color:var(--tenue); width:100%; }
-  #punto { font-size:14px; color:var(--testo); }
-  .nota { color:var(--tenue); font-size:12px; padding:0 10px 8px; }
-  .leaflet-container { background:#c9d6e0; }
+html,body{margin:0;height:100%;overflow:hidden;background:#cfe3ec;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#14171c;-webkit-tap-highlight-color:transparent}
+#map{position:fixed;inset:0;height:100dvh;background:#cfe3ec}
+.leaflet-container{background:#cfe3ec;font:inherit}
+.leaflet-control-attribution{font-size:9px!important;background:rgba(255,255,255,.6)!important;margin-bottom:var(--cassetto,150px)!important}
+.leaflet-control-zoom{display:none}
+.brand{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;z-index:800;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:14px;padding:6px 11px;box-shadow:0 2px 10px rgba(0,0,0,.18);max-width:58vw}
+.brand b{display:block;font-size:15px;line-height:1.1;letter-spacing:.2px}
+.brand small{display:block;font-size:10.5px;color:#9c1a24;letter-spacing:1.4px;text-transform:uppercase;font-weight:700}
+.brand em{display:block;font-style:normal;font-size:10.5px;color:#55585e;line-height:1.25}
+.strati{position:fixed;top:calc(8px + env(safe-area-inset-top));right:8px;z-index:800;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.strati button,.strati select{font:inherit;font-size:12px;font-weight:650;border:0;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#14171c;border-radius:12px;padding:7px 10px;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer;min-width:86px;text-align:center}
+.strati button[aria-pressed=true]{background:#14171c;color:#fff}
+#bl{position:fixed;left:0;top:0;z-index:850;display:none;pointer-events:none}
+.bolla{position:absolute;bottom:14px;background:rgba(20,23,28,.93);color:#fff;border-radius:12px;padding:6px 8px;display:flex;gap:10px;box-shadow:0 4px 14px rgba(0,0,0,.35);white-space:nowrap;transform:translateX(-50%)}
+.bolla div{text-align:center;min-width:46px}
+.bolla em{display:block;font-style:normal;font-size:9.5px;opacity:.75;letter-spacing:.4px;text-transform:uppercase}
+.bolla b{display:block;font-size:18px;line-height:1.1}
+.bolla small{display:flex;align-items:center;justify-content:center;gap:2px;font-size:10.5px;opacity:.9;font-variant-numeric:tabular-nums}
+.bolla svg{width:12px;height:12px}
+.bolla .nome{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:10px;color:#14171c;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.pt{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border:2px solid #14171c;border-radius:50%;background:rgba(255,255,255,.5)}
+#cas{position:fixed;left:0;right:0;bottom:0;z-index:900;background:rgba(253,253,251,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:18px 18px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.18);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.riga{display:flex;align-items:center;gap:8px}
+.tb{width:36px;height:36px;border-radius:50%;border:1px solid #e2e0d8;background:#fff;font:inherit;font-size:15px;display:grid;place-items:center;padding:0;flex:none;cursor:pointer;color:#14171c}
+#play{width:42px;height:42px;background:#14171c;color:#fff;border-color:#14171c}#play.on{background:#9c1a24;border-color:#9c1a24}
+.ora{flex:1;min-width:0}.ora b{display:block;font-size:16px;font-variant-numeric:tabular-nums;text-transform:capitalize}.ora span{font-size:11.5px;color:#6b6e74}
+input[type=range]{width:100%;margin:8px 0 2px;accent-color:#14171c}
+.scala{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;margin:4px 0 0;text-align:center;font-size:10.5px;color:#55585e;font-variant-numeric:tabular-nums}
+.scala i{display:block;height:7px;border-radius:2px;margin-bottom:1px}
+.zone{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.zone button{font:inherit;font-size:12px;border:1px solid #e2e0d8;background:#fff;border-radius:10px;padding:5px 9px;cursor:pointer}
+.nota{font-size:11px;color:#6b6e74;margin-top:6px}
 </style>
 </head>
 <body>
-<div id="app">
-  <header>
-    <h1>Phoenician · vento a 10 m</h1>
-    <div class="sotto" id="testata">carico…</div>
-  </header>
-  <div class="barra">
-    <select id="area" aria-label="Area"></select>
-    <span id="modelli"></span>
+<div id="map"></div>
+<div class="brand"><small>Phoenician</small><b id="titolo">Vento a 10 m</b><em id="testata">carico…</em></div>
+<div class="strati">
+  <select id="area" aria-label="Area"></select>
+  <span id="modelli" style="display:flex;flex-direction:column;gap:6px;align-items:flex-end"></span>
+</div>
+<div id="bl"></div>
+<div id="cas">
+  <div class="riga">
+    <button class="tb" id="prima" aria-label="Ora prima">◀</button>
+    <div class="ora"><b id="ora">—</b><span id="sotto"></span></div>
+    <button class="tb" id="dopo" aria-label="Ora dopo">▶</button>
+    <button class="tb" id="play" aria-label="Scorri le ore">▶</button>
   </div>
-  <div id="mappa"></div>
-  <div class="barra">
-    <button id="indietro" aria-label="Ora prima">◀</button>
-    <span id="ora">—</span>
-    <button id="avanti" aria-label="Ora dopo">▶</button>
-    <button id="gioca" aria-label="Scorri le ore">▶▶</button>
-  </div>
-  <div class="barra"><input type="range" id="cursore" min="0" max="0" value="0" aria-label="Ora"></div>
-  <div class="barra" id="zone"></div>
-  <div class="barra" style="flex-direction:column; align-items:stretch; gap:2px">
-    <div class="scala"></div>
-    <div class="numeri"><span>0</span><span>10</span><span>20</span><span>30</span><span>40 nodi</span></div>
-  </div>
-  <div class="barra"><span id="punto">Tocca il mare per leggere nodi e direzione.</span></div>
-  <div class="nota" id="nota">Modello sperimentale, non verificato. ECMWF ha un'uscita ogni 3 ore: le ore in mezzo sono interpolate. Le frecce indicano dove va il vento.</div>
+  <input type="range" id="cur" min="0" max="0" value="0" aria-label="Ora">
+  <div class="scala" id="sc"></div>
+  <div class="zone" id="zone"></div>
+  <div class="nota">Modello sperimentale, non verificato. Tocca il mare: vedi adesso, tra 1 e tra 2 ore, in nodi. ECMWF ha un'uscita ogni 3 ore: le ore in mezzo sono interpolate.</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const BASE = "https://raw.githubusercontent.com/Phoenician-Meteo/shift-wrf/previsione/";
 const AREE = [
-  { chiave: "tirreno-sud", nome: "Sicilia nord e Tirreno (3 km)" },
-  { chiave: "eolie", nome: "Eolie (1 km)" },
+  { chiave: "tirreno-sud", nome: "Sicilia nord · 3 km" },
+  { chiave: "eolie", nome: "Eolie · 1 km" },
 ];
 const ZONE = {
   "tirreno-sud": [["Tutto", null], ["Egadi", [[37.8, 11.85], [38.2, 12.55]]], ["Palermo", [[38.05, 13.0], [38.35, 13.55]]],
                   ["Ustica", [[38.55, 12.95], [38.85, 13.45]]], ["Eolie", [[38.3, 14.2], [38.9, 15.35]]]],
-  "eolie": [["Tutto", null], ["Salina e Lipari", [[38.4, 14.75], [38.65, 15.05]]], ["Stromboli e Panarea", [[38.55, 15.0], [38.85, 15.3]]],
+  "eolie": [["Tutto", null], ["Salina e Lipari", [[38.4, 14.75], [38.65, 15.05]]], ["Stromboli", [[38.55, 15.0], [38.85, 15.3]]],
             ["Alicudi e Filicudi", [[38.45, 14.25], [38.65, 14.65]]]],
 };
-const $ = id => document.getElementById(id);
-const fmt = new Intl.DateTimeFormat("it-IT", { weekday: "short", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
-let mappa, strato, indice = null, area = null, modello = "phoenician", i = 0, valori = {}, giocando = null, segno = null;
+// la stessa scala delle immagini (turbo, 0-40 nodi)
+const SCALA = [[0,"#30123b"],[5,"#4662d7"],[10,"#36aaf9"],[15,"#1ae4b6"],[20,"#72fe5e"],[25,"#c8ef34"],[30,"#faba39"],[35,"#f66b19"],[40,"#ca2a04"]];
+const Q = id => document.getElementById(id);
+const fmt = new Intl.DateTimeFormat("it-IT", { weekday: "long", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
+const fmtOra = new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
+let indice = null, area = null, modello = "phoenician", h = 0, strato = null, costa = null, sel = null, giro = null;
+const cache = {};
 
-mappa = L.map("mappa", { zoomControl: true, attributionControl: true, zoomSnap: 0.25 });
-L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-  { maxZoom: 13, attribution: "© OpenStreetMap, © CARTO" }).addTo(mappa);
-mappa.setView([38.5, 13.6], 8);
+const map = L.map("map", { zoomControl: false, attributionControl: true, zoomSnap: 0.25 });
+L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", { maxZoom: 13, attribution: "© OpenStreetMap, © CARTO" }).addTo(map);
+map.createPane("campo").style.zIndex = 420;
+map.createPane("costa").style.zIndex = 430;
+map.setView([38.5, 13.6], 8);
 
-function nomeOra(o) { return fmt.format(new Date(o)); }
+Q("sc").innerHTML = SCALA.map(s => `<div><i style="background:${s[1]}"></i>${s[0]}</div>`).join("");
+function cassetto() { document.documentElement.style.setProperty("--cassetto", (Q("cas").offsetHeight + 4) + "px"); }
 
 async function caricaArea(chiave) {
-  area = chiave;
+  area = chiave; sel = null; bolla();
   try {
     const r = await fetch(BASE + chiave + "/indice.json", { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
     indice = await r.json();
   } catch (e) {
     indice = null;
-    $("testata").textContent = "Per quest'area non c'è ancora una previsione.";
-    if (strato) { mappa.removeLayer(strato); strato = null; }
+    Q("testata").textContent = "Per quest'area la previsione non c'è ancora.";
+    if (strato) { map.removeLayer(strato); strato = null; }
     return;
   }
   const c = new Date(indice.corsa);
-  $("testata").textContent = `${indice.nome} · partito dai dati ECMWF del ${c.getUTCDate()}/${c.getUTCMonth() + 1} ore ${String(c.getUTCHours()).padStart(2, "0")} UTC · ${indice.ore.length} ore`;
-  $("modelli").innerHTML = indice.modelli.map(m =>
-    `<button data-m="${m.chiave}" class="${m.chiave === modello ? "attivo" : ""}">${m.nome.replace(/ \(.*\)$/, "").replace(" 0,1°", "")}</button>`).join(" ");
-  document.querySelectorAll("#modelli button").forEach(b => b.onclick = () => { modello = b.dataset.m; caricaArea(area); });
-  $("zone").innerHTML = (ZONE[chiave] || []).map((z, k) => `<button data-z="${k}">${z[0]}</button>`).join(" ");
-  document.querySelectorAll("#zone button").forEach(b => b.onclick = () => {
-    const z = ZONE[chiave][+b.dataset.z][1]; mappa.fitBounds(z || indice.confini);
+  Q("titolo").textContent = indice.nome;
+  Q("testata").textContent = `dai dati ECMWF del ${c.getUTCDate()}/${c.getUTCMonth() + 1} ore ${String(c.getUTCHours()).padStart(2, "0")} UTC`;
+  Q("modelli").innerHTML = indice.modelli.map(m =>
+    `<button data-m="${m.chiave}" aria-pressed="${m.chiave === modello}">${m.chiave === "ecmwf" ? "ECMWF" : m.nome}</button>`).join("");
+  document.querySelectorAll("#modelli button").forEach(b => b.onclick = () => {
+    modello = b.dataset.m;
+    document.querySelectorAll("#modelli button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    mostra(h);
   });
-  $("cursore").max = indice.ore.length - 1;
-  // si parte dall'ora più vicina ad adesso
+  Q("zone").innerHTML = (ZONE[chiave] || []).map((z, k) => `<button data-z="${k}">${z[0]}</button>`).join("");
+  document.querySelectorAll("#zone button").forEach(b => b.onclick = () => {
+    const z = ZONE[chiave][+b.dataset.z][1]; inquadra(z || indice.confini);
+  });
+  Q("cur").max = indice.ore.length - 1;
+  if (costa) { map.removeLayer(costa); costa = null; }
+  fetch("costa_" + chiave + ".json").then(r => r.json()).then(l => {
+    costa = L.polyline(l, { pane: "costa", color: "#2c3e50", weight: 1.3, opacity: .9, interactive: false, smoothFactor: 1 }).addTo(map);
+  }).catch(() => {});
+  if (strato) { map.removeLayer(strato); strato = null; }
+  cassetto(); map.invalidateSize();
+  inquadra(indice.confini);
   const adesso = Date.now();
-  let migliore = 0;
-  indice.ore.forEach((o, k) => { if (Math.abs(new Date(o.ora) - adesso) < Math.abs(new Date(indice.ore[migliore].ora) - adesso)) migliore = k; });
-  if (!strato) { mappa.invalidateSize(); mappa.fitBounds(indice.confini, { padding: [4, 4] }); }
-  mostra(Math.min(i || migliore, indice.ore.length - 1));
+  let k0 = 0;
+  indice.ore.forEach((o, k) => { if (Math.abs(new Date(o.ora) - adesso) < Math.abs(new Date(indice.ore[k0].ora) - adesso)) k0 = k; });
+  mostra(k0);
+}
+function inquadra(b) {
+  map.fitBounds(b, { paddingTopLeft: [4, 60], paddingBottomRight: [4, Q("cas").offsetHeight + 4] });
 }
 
-function mostra(k) {
+function modelloOra(n) {
+  const o = indice.ore[n];
+  return (modello === "ecmwf" && o.ecmwf) ? "ecmwf" : "phoenician";
+}
+
+function mostra(n) {
   if (!indice) return;
-  i = Math.max(0, Math.min(k, indice.ore.length - 1));
-  const o = indice.ore[i];
-  $("cursore").value = i;
-  let testo = nomeOra(o.ora);
-  let m = modello;
-  if (m === "ecmwf" && !o.ecmwf) { testo += " · ECMWF non c'è"; m = "phoenician"; }
-  else if (m === "ecmwf" && o.ecmwf_interpolato) testo += " · interpolato";
-  $("ora").textContent = testo;
+  h = Math.max(0, Math.min(n, indice.ore.length - 1));
+  const o = indice.ore[h];
+  Q("cur").value = h;
+  Q("ora").textContent = fmt.format(new Date(o.ora));
+  const m = modelloOra(h);
+  Q("sotto").textContent = (m === "ecmwf" ? "ECMWF 0,1°" + (o.ecmwf_interpolato ? " · interpolato" : "") : indice.nome)
+    + (modello === "ecmwf" && m !== "ecmwf" ? " · ECMWF qui non c'è" : "");
   const url = `${BASE}${area}/${m}/${o.file}.png`;
   if (strato) strato.setUrl(url);
-  else strato = L.imageOverlay(url, indice.confini, { opacity: 1, interactive: false }).addTo(mappa);
-  if (segno) leggi(segno.getLatLng());
+  else strato = L.imageOverlay(url, indice.confini, { pane: "campo", interactive: false }).addTo(map);
+  if (sel) bolla();
 }
 
-async function leggi(p) {
-  if (!indice) return;
-  const o = indice.ore[i];
-  const m = (modello === "ecmwf" && o.ecmwf) ? "ecmwf" : "phoenician";
-  const chiave = `${area}/${m}/${o.file}`;
-  if (!valori[chiave]) {
-    try { valori[chiave] = await (await fetch(BASE + chiave + ".json")).json(); } catch (e) { return; }
+async function griglia(n) {
+  const m = modelloOra(n), o = indice.ore[n], k = `${area}/${m}/${o.file}`;
+  if (!cache[k]) cache[k] = fetch(BASE + k + ".json").then(r => r.json()).catch(() => null);
+  return cache[k];
+}
+function valore(g, ll) {
+  if (!g) return null;
+  const vicino = (a, x) => { let b = 0; for (let k = 1; k < a.length; k++) if (Math.abs(a[k] - x) < Math.abs(a[b] - x)) b = k; return b; };
+  if (ll.lat < Math.min(g.lat[0], g.lat[g.lat.length - 1]) || ll.lat > Math.max(g.lat[0], g.lat[g.lat.length - 1])) return null;
+  if (ll.lng < g.lon[0] || ll.lng > g.lon[g.lon.length - 1]) return null;
+  const j = vicino(g.lat, ll.lat), i = vicino(g.lon, ll.lng), nd = g.nodi[j][i];
+  return nd == null ? null : { n: nd, d: g.da[j][i] };
+}
+const freccia = d => `<svg viewBox="0 0 20 20"><path d="M10 2 L15 16 L10 13 L5 16 Z" fill="#fff" transform="rotate(${(d + 180) % 360} 10 10)"/></svg>`;
+const quarto = d => ["N","NE","E","SE","S","SO","O","NO"][Math.round(d / 45) % 8];
+
+async function bolla() {
+  const BL = Q("bl");
+  if (!sel || !indice) { BL.style.display = "none"; BL.innerHTML = ""; return; }
+  const col = [];
+  for (const [dh, et] of [[0, null], [1, "+1 h"], [2, "+2 h"]]) {
+    const n = Math.min(indice.ore.length - 1, h + dh);
+    if (dh && n === h) continue;
+    const v = valore(await griglia(n), sel);
+    if (!v) continue;
+    col.push(`<div><em>${et || fmtOra.format(new Date(indice.ore[n].ora))}</em><b>${v.n}</b><small>${freccia(v.d)}${String(v.d).padStart(3, "0")}° ${quarto(v.d)}</small></div>`);
   }
-  const g = valori[chiave];
-  const vicino = (arr, x) => arr.reduce((b, v, k) => Math.abs(v - x) < Math.abs(arr[b] - x) ? k : b, 0);
-  const jj = vicino(g.lat, p.lat), ii = vicino(g.lon, p.lng);
-  const n = g.nodi[jj][ii], d = g.da[jj][ii];
-  if (segno) segno.setLatLng(p); else segno = L.circleMarker(p, { radius: 6, color: "#000", weight: 2, fillOpacity: 0 }).addTo(mappa);
-  const nome = indice.modelli.find(x => x.chiave === m).nome;
-  $("punto").textContent = n == null ? "Lì non c'è il dato (terra o fuori dall'area)." :
-    `${nome}: ${n} nodi da ${d}° (${["N","NE","E","SE","S","SO","O","NO"][Math.round(d / 45) % 8]})`;
+  if (!col.length) { sel = null; BL.style.display = "none"; return; }
+  const nome = modelloOra(h) === "ecmwf" ? "ECMWF · nodi" : indice.nome + " · nodi";
+  BL.innerHTML = `<div class="pt"></div><div class="bolla"><span class="nome">${nome}</span>${col.join("")}</div>`;
+  BL.style.display = "block";
+  posa();
 }
+function posa() {
+  if (!sel) return;
+  const p = map.latLngToContainerPoint(sel), BL = Q("bl"), b = BL.querySelector(".bolla");
+  BL.style.transform = `translate(${p.x}px,${p.y}px)`;
+  if (b) {
+    const w = b.offsetWidth;
+    b.style.left = Math.max(8 - p.x + w / 2, Math.min(innerWidth - 8 - p.x - w / 2, 0)) + "px";
+    b.style.bottom = (p.y < 130 ? -b.offsetHeight - 22 : 14) + "px";
+  }
+}
+map.on("move", posa);
+map.on("zoomend", posa);
+map.on("click", e => { sel = sel ? null : e.latlng; bolla(); });
 
-mappa.on("click", e => leggi(e.latlng));
-$("indietro").onclick = () => mostra(i - 1);
-$("avanti").onclick = () => mostra(i + 1);
-$("cursore").oninput = e => mostra(+e.target.value);
-$("gioca").onclick = () => {
-  if (giocando) { clearInterval(giocando); giocando = null; $("gioca").classList.remove("attivo"); return; }
-  $("gioca").classList.add("attivo");
-  giocando = setInterval(() => mostra(i + 1 >= indice.ore.length ? 0 : i + 1), 900);
+const vai = d => mostra(h + d);
+Q("prima").onclick = () => vai(-1); Q("dopo").onclick = () => vai(1);
+Q("cur").oninput = e => mostra(+e.target.value);
+Q("play").onclick = () => {
+  if (giro) { clearInterval(giro); giro = null; Q("play").classList.remove("on"); Q("play").textContent = "▶"; return; }
+  Q("play").classList.add("on"); Q("play").textContent = "❚❚";
+  giro = setInterval(() => mostra(h + 1 >= indice.ore.length ? 0 : h + 1), 900);
 };
-$("area").innerHTML = AREE.map(a => `<option value="${a.chiave}">${a.nome}</option>`).join("");
-$("area").onchange = e => { i = 0; if (strato) { mappa.removeLayer(strato); strato = null; } caricaArea(e.target.value); };
+Q("area").innerHTML = AREE.map(a => `<option value="${a.chiave}">${a.nome}</option>`).join("");
+Q("area").onchange = e => caricaArea(e.target.value);
+addEventListener("resize", () => { cassetto(); posa(); });
 (async () => {
-  // si parte dalla prima area che ha una previsione
   for (const a of AREE) {
     const r = await fetch(BASE + a.chiave + "/indice.json", { cache: "no-store" }).catch(() => null);
-    if (r && r.ok) { $("area").value = a.chiave; return caricaArea(a.chiave); }
+    if (r && r.ok) { Q("area").value = a.chiave; return caricaArea(a.chiave); }
   }
   caricaArea(AREE[1].chiave);
 })();
