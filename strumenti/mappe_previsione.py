@@ -72,27 +72,58 @@ def uv(istanti, t, lat, lon):
     return out
 
 
+# La scala di Shift (MapColors.wind, Giano 9/12: "come quando su Shift uso Compare"): nodi e colori
+SCALA_SHIFT = [(0, (0x7F, 0xB2, 0xE5)), (5, (0x4C, 0xAF, 0x50)), (10, (0xC0, 0xCA, 0x33)), (15, (0xFF, 0xB3, 0x00)),
+               (20, (0xFF, 0x70, 0x43)), (25, (0xE5, 0x39, 0x35)), (32, (0x8E, 0x24, 0xAA))]
+ALFA_MARE, ALFA_TERRA = 150, 40  # come Shift sul mare (0,55-0,6); sulla terra appena un velo, il rilievo si vede
+
+
+def terra_fine(lat, lon):
+    """Quanto di ogni pixel è terra (0-1), da WorldCover e dal rilievo Copernicus a 30 m, così il velo sul mare segue
+    la costa vera (file in DATI_COSTA: copdem.npz,worldcover.npz). Senza i file, la maschera grossa di global_land_mask."""
+    file = os.environ.get("DATI_COSTA", "")
+    if file:
+        try:
+            from scipy.ndimage import gaussian_filter, map_coordinates
+            dem_p, wc_p = file.split(",")
+            d, w = np.load(dem_p), np.load(wc_p)
+            s0, o0, p = float(d["sud"]), float(d["ovest"]), float(d["passo"])
+            r0, r1 = max(int((lat.min() - 0.05 - s0) / p), 0), int((lat.max() + 0.05 - s0) / p)
+            c0, c1 = max(int((lon.min() - 0.05 - o0) / p), 0), int((lon.max() + 0.05 - o0) / p)
+            q = d["quota"][r0:r1, c0:c1]
+            cl = w["classe"][r0:r1, c0:c1]
+            acqua = (((cl == 80) | (cl == 0)) & (q <= 1)).astype(np.float32)
+            passo_px = (lon[-1] - lon[0]) / (len(lon) - 1) / p
+            fa = gaussian_filter(acqua, max(0.5, passo_px / 2.0))
+            RR, CC = np.meshgrid((lat - (s0 + r0 * p)) / p - 0.5, (lon - (o0 + c0 * p)) / p - 0.5, indexing="ij")
+            return 1.0 - np.clip(map_coordinates(fa, [RR, CC], order=1, mode="nearest"), 0, 1)
+        except Exception as e:  # noqa: BLE001
+            print("costa fine non riuscita:", e, flush=True)
+    from global_land_mask import globe
+    LA, LO = np.meshgrid(lat, lon, indexing="ij")
+    return globe.is_land(LA, LO).astype(np.float32)
+
+
 def immagine(u, v, terra, lat, lon, freccia_px, percorso):
+    from PIL import Image
+    f = np.hypot(u, v) * NODI
+    ok = np.isfinite(f)
+    nodi = np.array([k for k, _ in SCALA_SHIFT], float)
+    rgba = np.zeros(f.shape + (4,), np.uint8)
+    for c in range(3):
+        rgba[..., c] = np.interp(np.where(ok, f, 0), nodi, [col[c] for _, col in SCALA_SHIFT]).astype(np.uint8)
+    rgba[..., 3] = np.where(ok, ALFA_MARE + (ALFA_TERRA - ALFA_MARE) * terra, 0).astype(np.uint8)
+    # riga 0 dell'immagine = nord
+    Image.fromarray(rgba[::-1] if lat[0] < lat[-1] else rgba, "RGBA").save(percorso, optimize=True)
+    if not freccia_px:  # le frecce le disegna la pagina, più fitte quando si ingrandisce (Giano, 9/12)
+        return
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from PIL import Image
-    f = np.hypot(u, v) * NODI
     ny, nx = f.shape
     fig = plt.figure(figsize=(nx / 100, ny / 100), dpi=100)
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_axis_off()
-    cmap = plt.get_cmap("turbo").copy()
-    cmap.set_bad(alpha=0)
-    # anche sulla terra (Giano, 9/12): la pagina mette sotto il rilievo e fonde i colori con "moltiplica"
-    ax.imshow(np.ma.masked_invalid(f), cmap=cmap, vmin=0, vmax=VMAX, interpolation="bilinear", extent=(0, nx, ny, 0), alpha=0.9)
-    if not freccia_px:  # le frecce le disegna la pagina, più fitte quando si ingrandisce (Giano, 9/12)
-        ax.set_xlim(0, nx); ax.set_ylim(ny, 0)
-        fig.savefig(percorso, transparent=True)
-        plt.close(fig)
-        im = Image.open(percorso).convert("RGBA")
-        im.quantize(colors=128, method=Image.Quantize.FASTOCTREE).save(percorso, optimize=True)
-        return
     s = max(4, int(freccia_px))
     jj, ii = np.mgrid[s // 2:ny:s, s // 2:nx:s]
     uu, vv = u[jj, ii], v[jj, ii]
@@ -135,9 +166,7 @@ def main():
     area, corsa, cartella, uscita = sys.argv[1:5]
     cfg = FINESTRE[area]
     lat, lon = griglia(cfg["riq"], cfg["px_km"])
-    from global_land_mask import globe
-    LA, LO = np.meshgrid(lat, lon, indexing="ij")
-    terra = globe.is_land(LA, LO)
+    terra = terra_fine(lat, lon)
     freccia_px = 0  # frecce nella pagina
     passo_val = max(1, int(round(cfg["px_km"] * {"1km": 1.0, "3km": 3.0, "333m": 0.333}[cfg["ris"]])))
     c0 = dt.datetime.strptime(corsa, "%Y%m%d_%H")

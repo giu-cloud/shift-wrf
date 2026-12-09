@@ -56,7 +56,11 @@ jobs:
           ls -l g
       - name: Immagini
         if: env.SALTA != '1'
-        run: python strumenti/mappe_previsione.py "$AREA" "$CORSA" g /tmp/previsione
+        run: |
+          # la costa fine per il velo dei colori (rilievo e WorldCover a 30 m, coprono tutte le finestre)
+          mkdir -p dati && gh release download dati-fissi -p "copdem_sicilia-eolie.npz" -p "worldcover_sicilia-eolie.npz" -D dati || true
+          [ -f dati/worldcover_sicilia-eolie.npz ] && export DATI_COSTA=dati/copdem_sicilia-eolie.npz,dati/worldcover_sicilia-eolie.npz
+          python strumenti/mappe_previsione.py "$AREA" "$CORSA" g /tmp/previsione
       - name: Nel ramo previsione
         if: env.SALTA != '1'
         run: |

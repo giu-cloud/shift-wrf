@@ -34,7 +34,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#cfe3ec;font:15px/1.4 
 #play{width:42px;height:42px;background:#14171c;color:#fff;border-color:#14171c}#play.on{background:#9c1a24;border-color:#9c1a24}
 .ora{flex:1;min-width:0}.ora b{display:block;font-size:16px;font-variant-numeric:tabular-nums;text-transform:capitalize}.ora span{font-size:11.5px;color:#6b6e74}
 input[type=range]{width:100%;margin:8px 0 2px;accent-color:#14171c}
-.scala{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;margin:4px 0 0;text-align:center;font-size:10.5px;color:#55585e;font-variant-numeric:tabular-nums}
+.scala{position:relative;margin:4px 0 0;height:24px;font-size:10.5px;color:#55585e;font-variant-numeric:tabular-nums}
+.scala .bar{height:8px;border-radius:4px}
+.scala span{position:absolute;top:10px;transform:translateX(-50%)}
 .scala i{display:block;height:7px;border-radius:2px;margin-bottom:1px}
 .zone{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .zone button{font:inherit;font-size:12px;border:1px solid #e2e0d8;background:#fff;border-radius:10px;padding:5px 9px;cursor:pointer}
@@ -80,8 +82,8 @@ const ZONE = {
   "kothon-palermo": [["Tutto", null], ["Mondello", [[38.17, 13.3], [38.225, 13.4]]], ["Porto", [[38.1, 13.34], [38.17, 13.43]]],
                      ["Capo Zafferano", [[38.06, 13.48], [38.14, 13.58]]]],
 };
-// la stessa scala delle immagini (turbo, 0-40 nodi)
-const SCALA = [[0,"#30123b"],[5,"#4662d7"],[10,"#36aaf9"],[15,"#1ae4b6"],[20,"#72fe5e"],[25,"#c8ef34"],[30,"#faba39"],[35,"#f66b19"],[40,"#ca2a04"]];
+// la stessa scala delle immagini: quella di Shift (MapColors.wind), nodi
+const SCALA = [[0,"#7FB2E5"],[5,"#4CAF50"],[10,"#C0CA33"],[15,"#FFB300"],[20,"#FF7043"],[25,"#E53935"],[32,"#8E24AA"]];
 const Q = id => document.getElementById(id);
 const fmt = new Intl.DateTimeFormat("it-IT", { weekday: "long", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
 const fmtOra = new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
@@ -92,7 +94,6 @@ const map = L.map("map", { zoomControl: false, attributionControl: true, zoomSna
 L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", { maxZoom: 13, attribution: "© OpenStreetMap, © CARTO" }).addTo(map);
 map.createPane("fondo").style.zIndex = 410;
 map.createPane("campo").style.zIndex = 420;
-map.getPane("campo").style.mixBlendMode = "multiply";
 map.createPane("costa").style.zIndex = 430;
 map.createPane("frecce").style.zIndex = 440;
 map.getPane("frecce").style.pointerEvents = "none";
@@ -133,7 +134,8 @@ const Frecce = L.Layer.extend({
 const frecce = new Frecce().addTo(map);
 map.setView([38.5, 13.6], 8);
 
-Q("sc").innerHTML = SCALA.map(s => `<div><i style="background:${s[1]}"></i>${s[0]}</div>`).join("");
+Q("sc").innerHTML = `<div class="bar" style="background:linear-gradient(90deg,${SCALA.map(s => `${s[1]} ${s[0] / 32 * 100}%`).join(",")})"></div>` +
+  SCALA.map(s => `<span style="left:${Math.min(97, Math.max(3, s[0] / 32 * 100))}%">${s[0]}${s[0] === 32 ? "+" : ""}</span>`).join("");
 function cassetto() { document.documentElement.style.setProperty("--cassetto", (Q("cas").offsetHeight + 4) + "px"); }
 
 async function caricaArea(chiave) {
