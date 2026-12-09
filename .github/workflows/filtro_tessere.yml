@@ -3,10 +3,14 @@ name: Filtro delle tessere
 # F75.1 (8/12/2026): le coppie scena-tessera di k12 da lanciare (radar sul 30 % del mare della tessera, fondo 4 m/s).
 # strumenti/filtro_tessere.py. Ramo sonde: tessere/filtro_k12.json.
 
-run-name: "Filtro delle tessere · k12"
+run-name: "Filtro delle tessere · ${{ inputs.serie }}"
 
 on:
   workflow_dispatch:
+    inputs:
+      serie:
+        description: "k12 oppure veri (i 5 passaggi veri della versione 0)"
+        default: "k12"
 
 permissions:
   contents: write
@@ -32,13 +36,21 @@ jobs:
             curl -sSLf -o "radar_costa/costa_eolie_nrt_l3-$t.npz" "https://github.com/giu-cloud/shift-grib/releases/download/costa-sar/costa_eolie_nrt_l3-$t.npz"
           done
           gh release download passo-a -p "phoenician_tessere_prova_20260218_12_333m-*_333m.grb2" -D grib
+          mkdir -p radar_nostro && gh release download radar-eolie -p "radar_eolie_2026-1[12]_*.npz" -D radar_nostro
+          cat > veri.json <<'J'
+          [{"ora": "2026-11-04 17:04", "corsa": "2026-11-04 00z"}, {"ora": "2026-11-05 05:03", "corsa": "2026-11-04 00z"},
+           {"ora": "2026-11-28 17:04", "corsa": "2026-11-28 00z"}, {"ora": "2026-11-29 05:03", "corsa": "2026-11-28 00z"},
+           {"ora": "2026-12-05 16:55", "corsa": "2026-12-05 00z"}]
+          J
           ls grib
       - name: Filtro
-        run: python strumenti/filtro_tessere.py k12.json radar_costa grib /tmp/filtro_k12.json | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          if [ "${{ inputs.serie }}" = veri ]; then python strumenti/filtro_tessere.py veri.json radar_nostro grib /tmp/filtro_veri.json | tee -a "$GITHUB_STEP_SUMMARY"
+          else python strumenti/filtro_tessere.py k12.json radar_costa grib /tmp/filtro_k12.json | tee -a "$GITHUB_STEP_SUMMARY"; fi
       - name: Nel ramo sonde
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q -B sonde FETCH_HEAD
-          mkdir -p tessere && cp /tmp/filtro_k12.json tessere/
+          mkdir -p tessere && cp /tmp/filtro_*.json tessere/
           git add tessere && git commit -q -m "Filtro delle tessere k12 (F75.1)" || exit 0
           for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep 10; git pull -q --rebase origin sonde; done
