@@ -1,0 +1,44 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo dei domini fini: copdem+default; partenza ritardata: nessuna
+geogrid: codice 0 in 3 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+geo_em.d02.nc
+# Costa e uso del suolo da WorldCover
+
+| File | Maglia | Celle coperte | Cambiate in terra | Cambiate in mare | Terra falsa prima → dopo | Mare falso prima → dopo |
+|---|---|---|---|---|---|---|
+| geo_em.d01.nc | 3000 m | – | saltato (maglia larga) | | | |
+| geo_em.d02.nc | 1000 m | 15840 di 15840 | 25 | 232 | 113 → 0 | 2 → 0 |
+
+Terra falsa: celle segnate terra con il centro in mare vero a più di mezza maglia dalla costa (la prova di Fable chiede 0 dopo). Mare falso: il contrario.
+metgrid: codice 0 in 5 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2026-12-10_21:00:00.nc
+met_em.d01.2026-12-11_00:00:00.nc
+met_em.d01.2026-12-11_03:00:00.nc
+met_em.d01.2026-12-11_06:00:00.nc
+met_em.d01.2026-12-11_09:00:00.nc
+met_em.d01.2026-12-11_12:00:00.nc
+met_em.d02.2026-12-10_21:00:00.nc
+met_em.d02.2026-12-11_00:00:00.nc
+met_em.d02.2026-12-11_03:00:00.nc
+met_em.d02.2026-12-11_06:00:00.nc
+met_em.d02.2026-12-11_09:00:00.nc
+met_em.d02.2026-12-11_12:00:00.nc
+livelli di metgrid: 15
+processori: 4
+ulimit -s non cambiato
+/lavoro/repo/strumenti/catena.sh: line 47: ulimit: stack size: cannot modify limit: Operation not permitted
+real: codice 0 in 5 s
+d02 2026-12-10_21:00:00 Timing for loop #    1 =          1 s.
+d01 2026-12-11_12:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+wrf: codice 0 in 14831 s
+Timing for Writing wrfout_d02_2026-12-11_12:00:00 for domain        2:    1.44937 elapsed seconds
+Timing for main: time 2026-12-11_12:00:00 on domain   1:    6.22053 elapsed seconds
+Timing for Writing wrfout_d01_2026-12-11_12:00:00 for domain        1:    1.11510 elapsed seconds
+d01 2026-12-11_12:00:00 wrf: SUCCESS COMPLETE WRF
+403028113 wrfout_d01_2026-12-10_21_00_00
+509756781 wrfout_d02_2026-12-10_21_00_00
+fine: 14852 s
