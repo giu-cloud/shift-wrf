@@ -1,0 +1,89 @@
+name: Previsione Palermo e Tirreno
+
+# Previsione quotidiana del 3 km largo (Sardegna-Calabria) con il 1 km sul golfo di Palermo (F90; Giano 9/12). Copia di previsione_eolie.yml.
+# Area aree/tirreno-sud-palermo (3 km 263 × 176 + 1 km 73 × 64 sul golfo), costa da WorldCover, senza inviluppo. Versione 0, non verificata.
+# I pezzi durano 3 h 20-4 h 05 (misura del 9/12 sul 5/12): 6 macchine per circa 4 ore.
+# Ogni giorno dalla corsa ECMWF delle 00: 72 ore dalle 12 UTC (dal 7/12, F40: prima 48), in 6 pezzi da 12 ore
+# più 3 di avvio, che girano insieme. Le ore di avvio non entrano nei GRIB (avvio_grib 3). Ogni pezzo è una corsa "Prova WRF" con il GRIB del 3 km e del 1 km nella release prove-grib.
+#
+# Guasti (piano senza Fable, sezione 10; dal 7/12):
+# - ECMWF in ritardo: si aspetta lo 0,1° delle 00 fino a circa 3 ore (fino alle 13:15 UTC); se non c'è, si parte
+#   dalla corsa delle 12 del giorno prima, sulle stesse ore (pezzi da +21, +33, +45, +57). La corsa è nel nome
+#   di ogni pezzo e nel nome del GRIB.
+# - Un pezzo che fallisce si rilancia da solo una volta: flusso "Ripeti pezzo".
+
+run-name: "Previsione Palermo e Tirreno · corsa ${{ inputs.corsa || 'del giorno, 00 UTC' }}${{ inputs.prova == 'si' && ' · prova senza lancio' || '' }}"
+
+on:
+  schedule:
+    - cron: "27 10 * * *"  # 0,1° delle 00 verso le 09:30-10:30 UTC; al minuto 17 GitHub è meno affollato (il 7/12 il lancio delle :05 è partito alle 11:07)
+  workflow_dispatch:
+    inputs:
+      corsa:
+        description: "Corsa ECMWF (AAAAMMGG_HH); vuoto = oggi alle 00, con l'attesa e il ripiego"
+        default: ""
+      prova:
+        description: "si = guarda soltanto e scrive che cosa lancerebbe, senza aspettare e senza lanciare"
+        default: "no"
+
+permissions:
+  actions: write
+
+# un lanciatore alla volta: il secondo aspetta il primo e poi trova i pezzi già partiti
+concurrency:
+  group: previsione-palermo
+  cancel-in-progress: false
+
+jobs:
+  lancia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CORSA: ${{ inputs.corsa }}
+      PROVA: ${{ inputs.prova || 'no' }}
+    steps:
+      - name: Quattro pezzi
+        run: |
+          G=https://storage.googleapis.com/ecmwf-open-data
+          # una corsa è pronta se nella copia Google c'è il passo che serve all'ultimo pezzo
+          pronta() { local d=${1%_*} h=${1#*_}
+            for t in sfc pl; do curl -sfI -o /dev/null "$G/$d/${h}z/ifs/0p1/oper/${d}${h}0000-${2}h-oper-fc-$t.index" || return 1; done; }
+          corsa="$CORSA"; nota=""
+          if [ -z "$corsa" ]; then
+            corsa="$(date -u +%Y%m%d)_00"
+            n=0
+            until pronta "$corsa" 84; do
+              n=$((n+1))
+              if [ "$PROVA" = si ] || [ $n -gt 18 ]; then break; fi
+              echo "$(date -u +%H:%M) ECMWF $corsa non ancora completo: riprovo tra 10 minuti ($n di 18)"; sleep 600
+            done
+            if ! pronta "$corsa" 84; then
+              nota="ripiego: la corsa $corsa non era completa alle $(date -u +%H:%M) UTC"
+              corsa="$(date -u -d yesterday +%Y%m%d)_12"
+            fi
+          fi
+          # le stesse ore di validità (dalle 12 UTC del giorno per 72 ore), qualunque sia la corsa
+          d="${corsa%_*}"; h="${corsa#*_}"
+          primo=$(( ( $(date -u -d "$(date -u +%Y-%m-%d) 09:00" +%s) - $(date -u -d "${d:0:4}-${d:4:2}-${d:6:2} $h:00" +%s) ) / 3600 ))
+          [ -n "$CORSA" ] && primo=$(( h == 0 ? 9 : 21 ))
+          inizi="$primo $((primo+12)) $((primo+24)) $((primo+36)) $((primo+48)) $((primo+60))"
+          ultimo=$((primo+60+15))
+          echo "corsa $corsa, pezzi da +${inizi// /, +}, ultimo passo $ultimo${nota:+ ($nota)}"
+          pronta "$corsa" "$ultimo" && echo "ECMWF $corsa completa fino a +$ultimo" || echo "ECMWF $corsa NON completa fino a +$ultimo: i pezzi aspetteranno fino a 90 minuti"
+          if [ "$PROVA" = si ]; then
+            echo "### Previsione Palermo e Tirreno, prova senza lancio: corsa $corsa, pezzi da +${inizi// /, +}${nota:+. $nota}" >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          # niente doppioni: se i pezzi di questa corsa sono già partiti (a mano o da un'altra corsa), si salta
+          if gh run list -R "$GITHUB_REPOSITORY" --workflow prova_wrf.yml --limit 60 --json displayTitle -q '.[].displayTitle' \
+               | grep -q "tirreno-sud-palermo · corsa $corsa +$primo "; then
+            echo "### Previsione Palermo e Tirreno, corsa $corsa: già lanciata, salto" >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          for inizio in $inizi; do
+            gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
+              -f area=tirreno-sud-palermo -f corsa="$corsa" -f inizio=$inizio -f ore=15 -f max_dom=2 \
+              -f inviluppo=no -f costa=si -f grib=si -f domini_grib=1,2 -f avvio_grib=3
+            echo "lanciato pezzo da +$inizio ore della corsa $corsa"
+            sleep 3
+          done
+          echo "### Previsione Palermo e Tirreno, versione 0, corsa $corsa: 6 pezzi lanciati (72 ore)${nota:+. $nota}" >> "$GITHUB_STEP_SUMMARY"
