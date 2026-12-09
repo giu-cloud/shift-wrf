@@ -102,11 +102,13 @@ jobs:
         run: |
           # F59.5 (8/12/2026): le tessere di Kothon (aree/eolie-tessera-*) usano i dati fissi dell'area eolie
           AREA_DATI="${AREA%%-tessera-*}"; echo "AREA_DATI=$AREA_DATI" >> "$GITHUB_ENV"
-          gh release download dati-fissi -p wps_geog_tirreno.tar.gz -p "copdem_${AREA_DATI}.tar.gz" -p "copdem_${AREA_DATI}.npz" -D lavoro
+          gh release download dati-fissi -p wps_geog_tirreno.tar.gz -D lavoro
+          # F90 (9/12/2026): un'area a un solo dominio a 3 km (tirreno-sud) non usa il rilievo Copernicus
+          gh release download dati-fissi -p "copdem_${AREA_DATI}.tar.gz" -p "copdem_${AREA_DATI}.npz" -D lavoro || echo "Rilievo Copernicus per ${AREA_DATI} non c'è: solo il rilievo di WPS"
           gh release download dati-fissi -p "worldcover_${AREA_DATI}.npz" -D lavoro || echo "WorldCover per ${AREA_DATI} non c'è: costa di WPS"
           mkdir -p lavoro/geog && tar xzf lavoro/wps_geog_tirreno.tar.gz -C lavoro/geog && rm lavoro/wps_geog_tirreno.tar.gz
           g=$(dirname "$(find lavoro/geog -maxdepth 3 -type d -name topo_gmted2010_30s | head -1)")
-          tar xzf "lavoro/copdem_${AREA_DATI}.tar.gz" -C "$g" && rm "lavoro/copdem_${AREA_DATI}.tar.gz"
+          [ -f "lavoro/copdem_${AREA_DATI}.tar.gz" ] && { tar xzf "lavoro/copdem_${AREA_DATI}.tar.gz" -C "$g" && rm "lavoro/copdem_${AREA_DATI}.tar.gz"; }
           ls "$g" | tr '\n' ' '; echo; du -sh lavoro/geog
       - name: Catena
         run: |
