@@ -76,6 +76,13 @@ def immagine(u, v, terra, lat, lon, freccia_px, percorso):
     cmap.set_bad(alpha=0)
     # anche sulla terra (Giano, 9/12): la pagina mette sotto il rilievo e fonde i colori con "moltiplica"
     ax.imshow(np.ma.masked_invalid(f), cmap=cmap, vmin=0, vmax=VMAX, interpolation="bilinear", extent=(0, nx, ny, 0), alpha=0.9)
+    if not freccia_px:  # le frecce le disegna la pagina, più fitte quando si ingrandisce (Giano, 9/12)
+        ax.set_xlim(0, nx); ax.set_ylim(ny, 0)
+        fig.savefig(percorso, transparent=True)
+        plt.close(fig)
+        im = Image.open(percorso).convert("RGBA")
+        im.quantize(colors=128, method=Image.Quantize.FASTOCTREE).save(percorso, optimize=True)
+        return
     s = max(4, int(freccia_px))
     jj, ii = np.mgrid[s // 2:ny:s, s // 2:nx:s]
     uu, vv = u[jj, ii], v[jj, ii]
@@ -121,7 +128,7 @@ def main():
     from global_land_mask import globe
     LA, LO = np.meshgrid(lat, lon, indexing="ij")
     terra = globe.is_land(LA, LO)
-    freccia_px = cfg["freccia_km"] * cfg["px_km"]
+    freccia_px = 0  # frecce nella pagina
     passo_val = max(1, int(round(cfg["px_km"] * (1.0 if area == "eolie" else 3.0))))
     c0 = dt.datetime.strptime(corsa, "%Y%m%d_%H")
     # Phoenician: dove due pezzi si toccano vale il pezzo dopo
