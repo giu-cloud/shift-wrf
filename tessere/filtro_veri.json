@@ -1,0 +1,122 @@
+[
+ {
+  "scena": "2026-11-05 05:03",
+  "corsa": "20261104_00",
+  "tessera": "ovest",
+  "copertura": 0.94,
+  "fondo_ms": 5.6,
+  "va": true
+ },
+ {
+  "scena": "2026-11-29 05:03",
+  "corsa": "20261128_00",
+  "tessera": "ovest",
+  "copertura": 0.94,
+  "fondo_ms": 8.4,
+  "va": true
+ },
+ {
+  "scena": "2026-12-05 16:55",
+  "corsa": "20261205_00",
+  "tessera": "ovest",
+  "copertura": 0.94,
+  "fondo_ms": 5.3,
+  "va": true
+ },
+ {
+  "scena": "2026-11-05 05:03",
+  "corsa": "20261104_00",
+  "tessera": "est",
+  "copertura": 0.92,
+  "fondo_ms": 5.6,
+  "va": true
+ },
+ {
+  "scena": "2026-11-29 05:03",
+  "corsa": "20261128_00",
+  "tessera": "est",
+  "copertura": 0.92,
+  "fondo_ms": 8.4,
+  "va": true
+ },
+ {
+  "scena": "2026-12-05 16:55",
+  "corsa": "20261205_00",
+  "tessera": "est",
+  "copertura": 0.91,
+  "fondo_ms": 5.3,
+  "va": true
+ },
+ {
+  "scena": "2026-11-05 05:03",
+  "corsa": "20261104_00",
+  "tessera": "nord",
+  "copertura": 0.84,
+  "fondo_ms": 5.6,
+  "va": true
+ },
+ {
+  "scena": "2026-11-29 05:03",
+  "corsa": "20261128_00",
+  "tessera": "nord",
+  "copertura": 0.84,
+  "fondo_ms": 8.4,
+  "va": true
+ },
+ {
+  "scena": "2026-12-05 16:55",
+  "corsa": "20261205_00",
+  "tessera": "nord",
+  "copertura": 0.84,
+  "fondo_ms": 5.3,
+  "va": true
+ },
+ {
+  "scena": "2026-11-04 17:04",
+  "corsa": "20261104_00",
+  "tessera": "ovest",
+  "copertura": 0.62,
+  "fondo_ms": 5.7,
+  "va": true
+ },
+ {
+  "scena": "2026-11-28 17:04",
+  "corsa": "20261128_00",
+  "tessera": "ovest",
+  "copertura": 0.61,
+  "fondo_ms": 6.4,
+  "va": true
+ },
+ {
+  "scena": "2026-11-04 17:04",
+  "corsa": "20261104_00",
+  "tessera": "est",
+  "copertura": 0.0,
+  "fondo_ms": 5.7,
+  "va": false
+ },
+ {
+  "scena": "2026-11-04 17:04",
+  "corsa": "20261104_00",
+  "tessera": "nord",
+  "copertura": 0.0,
+  "fondo_ms": 5.7,
+  "va": false
+ },
+ {
+  "scena": "2026-11-28 17:04",
+  "corsa": "20261128_00",
+  "tessera": "est",
+  "copertura": 0.0,
+  "fondo_ms": 6.4,
+  "va": false
+ },
+ {
+  "scena": "2026-11-28 17:04",
+  "corsa": "20261128_00",
+  "tessera": "nord",
+  "copertura": 0.0,
+  "fondo_ms": 6.4,
+  "va": false
+ }
+]
