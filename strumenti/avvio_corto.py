@@ -35,7 +35,7 @@ def main():
         if tipo != "ombra":
             continue
         # la tessera copre solo pezzi dei riquadri: si confrontano i due avvii sulle stesse celle dentro la tessera
-        b = {k: v & mare for k, v in b.items()}
+        b = {k: b[k] & mare for k in ("scia", "sx", "dx")}
         rl, rc, rr = rapporto(fl, b), rapporto(fc, b), rapporto(rad["ws"], b)
         if rl and rc:
             d = abs(rc["rapporto"] - rl["rapporto"])
