@@ -1,0 +1,45 @@
+name: Mappe di Kothon
+
+# Decisione di Giano (9/12/2026, radar_confronto_giano_09_12.md; F88.1): le mappe di Kothon con i nomi, sulle Eolie
+# intere: Kothon (tessere unite), Phoenician 1 km, ECMWF della corsa, il radar come confronto. strumenti/mappe_kothon.py.
+# Ramo sonde: mappe/kothon_k12/.
+
+run-name: "Mappe di Kothon · k12"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mappe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q eccodes numpy scipy global-land-mask matplotlib
+      - name: Dati
+        run: |
+          git fetch -q --depth 1 origin sonde
+          git show "FETCH_HEAD:scene/liste_sviluppo_20261206.json" | python -c "import json,sys; json.dump(json.load(sys.stdin)['dodici'], open('k12.json','w'))"
+          mkdir -p radar_costa grib
+          for t in s1a-sar-asc s1a-sar-desc s1c-sar-asc s1c-sar-desc; do
+            curl -sSLf -o "radar_costa/costa_eolie_nrt_l3-$t.npz" "https://github.com/giu-cloud/shift-grib/releases/download/costa-sar/costa_eolie_nrt_l3-$t.npz"
+          done
+          gh release download passo-a -p "phoenician_b1_12_*_normale_1km.grb2" -p "phoenician_k12_*_333m_333m.grb2" \
+            -p "phoenician_k12_tessere_*_333m.grb2" -p "phoenician_tessere_prova_*_333m.grb2" -D grib
+      - name: Mappe
+        run: python strumenti/mappe_kothon.py k12.json radar_costa grib /tmp/mappe/kothon_k12
+      - name: Nel ramo sonde
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -B sonde FETCH_HEAD
+          rm -rf mappe/kothon_k12 && mkdir -p mappe && cp -r /tmp/mappe/kothon_k12 mappe/
+          git add mappe && git commit -q -m "Mappe di Kothon, k12 (F88.1)" || exit 0
+          for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep 10; git pull -q --rebase origin sonde; done
