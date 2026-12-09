@@ -74,12 +74,12 @@ def immagine(u, v, terra, lat, lon, freccia_px, percorso):
     ax.set_axis_off()
     cmap = plt.get_cmap("turbo").copy()
     cmap.set_bad(alpha=0)
-    ax.imshow(np.ma.masked_where(terra | ~np.isfinite(f), f), cmap=cmap, vmin=0, vmax=VMAX, interpolation="bilinear",
-              extent=(0, nx, ny, 0), alpha=0.82)
+    # anche sulla terra (Giano, 9/12): la pagina mette sotto il rilievo e fonde i colori con "moltiplica"
+    ax.imshow(np.ma.masked_invalid(f), cmap=cmap, vmin=0, vmax=VMAX, interpolation="bilinear", extent=(0, nx, ny, 0), alpha=0.9)
     s = max(4, int(freccia_px))
     jj, ii = np.mgrid[s // 2:ny:s, s // 2:nx:s]
     uu, vv = u[jj, ii], v[jj, ii]
-    ok = ~terra[jj, ii] & np.isfinite(uu)
+    ok = np.isfinite(uu)
     ln = np.hypot(uu, vv)
     with np.errstate(all="ignore"):
         dx, dy = uu / ln, -vv / ln  # verso dove soffia; l'asse y dell'immagine va in giù

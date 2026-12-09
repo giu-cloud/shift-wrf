@@ -59,7 +59,7 @@ input[type=range]{width:100%;margin:8px 0 2px;accent-color:#14171c}
   <input type="range" id="cur" min="0" max="0" value="0" aria-label="Ora">
   <div class="scala" id="sc"></div>
   <div class="zone" id="zone"></div>
-  <div class="nota">Modello sperimentale, non verificato. Tocca il mare: vedi adesso, tra 1 e tra 2 ore, in nodi. ECMWF ha un'uscita ogni 3 ore: le ore in mezzo sono interpolate.</div>
+  <div class="nota">Modello sperimentale, non verificato. Tocca la carta: vedi adesso, tra 1 e tra 2 ore, in nodi. ECMWF ha un'uscita ogni 3 ore: le ore in mezzo sono interpolate.</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -79,12 +79,14 @@ const SCALA = [[0,"#30123b"],[5,"#4662d7"],[10,"#36aaf9"],[15,"#1ae4b6"],[20,"#7
 const Q = id => document.getElementById(id);
 const fmt = new Intl.DateTimeFormat("it-IT", { weekday: "long", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
 const fmtOra = new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
-let indice = null, area = null, modello = "phoenician", h = 0, strato = null, costa = null, sel = null, giro = null;
+let indice = null, area = null, modello = "phoenician", h = 0, strato = null, costa = null, fondo = null, sel = null, giro = null;
 const cache = {};
 
 const map = L.map("map", { zoomControl: false, attributionControl: true, zoomSnap: 0.25 });
 L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", { maxZoom: 13, attribution: "© OpenStreetMap, © CARTO" }).addTo(map);
+map.createPane("fondo").style.zIndex = 410;
 map.createPane("campo").style.zIndex = 420;
+map.getPane("campo").style.mixBlendMode = "multiply";
 map.createPane("costa").style.zIndex = 430;
 map.setView([38.5, 13.6], 8);
 
@@ -119,6 +121,8 @@ async function caricaArea(chiave) {
   });
   Q("cur").max = indice.ore.length - 1;
   if (costa) { map.removeLayer(costa); costa = null; }
+  if (fondo) { map.removeLayer(fondo); fondo = null; }
+  fondo = L.imageOverlay("rilievo_" + chiave + ".webp", indice.confini, { pane: "fondo", interactive: false }).addTo(map);
   fetch("costa_" + chiave + ".json").then(r => r.json()).then(l => {
     costa = L.polyline(l, { pane: "costa", color: "#2c3e50", weight: 1.3, opacity: .9, interactive: false, smoothFactor: 1 }).addTo(map);
   }).catch(() => {});
