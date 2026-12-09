@@ -56,6 +56,7 @@ def main():
           f"- **Scarto massimo del rapporto di scia:** {max(scarti) if scarti else float('nan'):.3f} su {len(scarti)} isole", "",
           "Riquadri delle ombre tagliati alla tessera (stesse celle per i due avvii; almeno 5 celle per parte).", "", "| isola | rapporto, avvio lungo | rapporto, avvio corto | scarto | radar (stesse celle) |", "|---|---|---|---|---|", *righe, "",
           f"**Esito: {esito}.**"]
+    os.makedirs(os.path.dirname(uscita) or ".", exist_ok=True)
     open(uscita, "w").write("\n".join(md) + "\n")
     json.dump({"diff_media": diff, "scarti": scarti, "esito": esito}, open(uscita.replace(".md", ".json"), "w"))
     print("\n".join(md))
