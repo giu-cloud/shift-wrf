@@ -1,0 +1,30 @@
+dati fissi in /lavoro/geog/WPS_GEOG/; risoluzione del rilievo dei domini fini: copdem+default; partenza ritardata: nessuna
+geogrid: codice 0 in 2 s
+!  Successful completion of geogrid.        !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+geo_em.d01.nc
+metgrid: codice 0 in 5 s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+met_em.d01.2026-12-06_21:00:00.nc
+met_em.d01.2026-12-07_00:00:00.nc
+met_em.d01.2026-12-07_03:00:00.nc
+met_em.d01.2026-12-07_06:00:00.nc
+met_em.d01.2026-12-07_09:00:00.nc
+met_em.d01.2026-12-07_12:00:00.nc
+met_em.d01.2026-12-07_15:00:00.nc
+met_em.d01.2026-12-07_18:00:00.nc
+livelli di metgrid: 15
+processori: 4
+ulimit -s non cambiato
+/lavoro/repo/strumenti/catena.sh: line 47: ulimit: stack size: cannot modify limit: Operation not permitted
+real: codice 0 in 7 s
+d01 2026-12-07_18:00:00 Timing for loop #    8 =          0 s.
+d01 2026-12-07_18:00:00 real_em: SUCCESS COMPLETE REAL_EM INIT
+wrf: codice 0 in 9063 s
+Timing for main: time 2026-12-07_17:59:42 on domain   1:    1.71518 elapsed seconds
+Timing for main: time 2026-12-07_18:00:00 on domain   1:    1.74352 elapsed seconds
+Timing for Writing wrfout_d01_2026-12-07_18:00:00 for domain        1:    2.55980 elapsed seconds
+d01 2026-12-07_18:00:00 wrf: SUCCESS COMPLETE WRF
+2199273841 wrfout_d01_2026-12-06_21_00_00
+fine: 9081 s
