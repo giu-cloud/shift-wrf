@@ -197,7 +197,7 @@ function mostra(n) {
   const m = modelloOra(h);
   Q("sotto").textContent = (m === "ecmwf" ? "ECMWF 0,1°" + (o.ecmwf_interpolato ? " · interpolato" : "") : indice.nome)
     + (modello === "ecmwf" && m !== "ecmwf" ? " · ECMWF qui non c'è" : "");
-  const url = `${BASE}${area}/${m}/${o.file}.png`;
+  const url = `${BASE}${area}/${m}/${o.file}.png?v=${encodeURIComponent(indice.fatto || "")}`;  // nuova a ogni ridisegno: niente immagini vecchie in memoria
   if (strato) strato.setUrl(url);
   else strato = L.imageOverlay(url, indice.confini, { pane: "campo", interactive: false }).addTo(map);
   if (sel) bolla();
@@ -206,7 +206,7 @@ function mostra(n) {
 
 async function griglia(n) {
   const m = modelloOra(n), o = indice.ore[n], k = `${area}/${m}/${o.file}`;
-  if (!cache[k]) cache[k] = fetch(BASE + k + ".json").then(r => r.json()).catch(() => null);
+  if (!cache[k]) cache[k] = fetch(BASE + k + ".json?v=" + encodeURIComponent(indice.fatto || "")).then(r => r.json()).catch(() => null);
   return cache[k];
 }
 function valore(g, ll) {
