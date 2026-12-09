@@ -13,15 +13,15 @@
   header { padding:8px 10px 4px; }
   h1 { font-size:16px; margin:0; font-weight:650; }
   .sotto { color:var(--tenue); font-size:12.5px; }
-  #mappa { flex:1; min-height:300px; }
+  #mappa { flex:none; height:62vh; min-height:320px; }
   .barra { padding:6px 10px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
-  button, select { background:#1c2a38; color:var(--testo); border:1px solid #2e4356; border-radius:8px; padding:9px 12px; font-size:15px; }
+  button, select { background:#1c2a38; color:var(--testo); border:1px solid #2e4356; border-radius:8px; padding:8px 11px; font-size:15px; }
   button.attivo { background:var(--accento); color:#04121c; border-color:var(--accento); font-weight:650; }
   #ora { font-weight:650; font-size:16px; min-width:11em; }
   input[type=range] { flex:1; min-width:140px; height:32px; }
-  .scala { height:10px; border-radius:4px; flex:1; min-width:120px;
+  .scala { height:12px; border-radius:4px; flex:none; width:100%;
     background:linear-gradient(90deg,#30123b,#4662d7,#36aaf9,#1ae4b6,#72fe5e,#c8ef34,#faba39,#f66b19,#ca2a04,#7a0403); }
-  .numeri { display:flex; justify-content:space-between; font-size:11px; color:var(--tenue); flex:1; min-width:120px; }
+  .numeri { display:flex; justify-content:space-between; font-size:11px; color:var(--tenue); width:100%; }
   #punto { font-size:14px; color:var(--testo); }
   .nota { color:var(--tenue); font-size:12px; padding:0 10px 8px; }
   .leaflet-container { background:#c9d6e0; }
@@ -70,7 +70,7 @@ const $ = id => document.getElementById(id);
 const fmt = new Intl.DateTimeFormat("it-IT", { weekday: "short", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
 let mappa, strato, indice = null, area = null, modello = "phoenician", i = 0, valori = {}, giocando = null, segno = null;
 
-mappa = L.map("mappa", { zoomControl: true, attributionControl: true });
+mappa = L.map("mappa", { zoomControl: true, attributionControl: true, zoomSnap: 0.25 });
 L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
   { maxZoom: 13, attribution: "© OpenStreetMap, © CARTO" }).addTo(mappa);
 mappa.setView([38.5, 13.6], 8);
@@ -89,9 +89,10 @@ async function caricaArea(chiave) {
     if (strato) { mappa.removeLayer(strato); strato = null; }
     return;
   }
-  $("testata").textContent = `${indice.nome} · corsa ECMWF ${nomeOra(indice.corsa)} · ${indice.ore.length} ore`;
+  const c = new Date(indice.corsa);
+  $("testata").textContent = `${indice.nome} · partito dai dati ECMWF del ${c.getUTCDate()}/${c.getUTCMonth() + 1} ore ${String(c.getUTCHours()).padStart(2, "0")} UTC · ${indice.ore.length} ore`;
   $("modelli").innerHTML = indice.modelli.map(m =>
-    `<button data-m="${m.chiave}" class="${m.chiave === modello ? "attivo" : ""}">${m.nome}</button>`).join(" ");
+    `<button data-m="${m.chiave}" class="${m.chiave === modello ? "attivo" : ""}">${m.nome.replace(/ \(.*\)$/, "").replace(" 0,1°", "")}</button>`).join(" ");
   document.querySelectorAll("#modelli button").forEach(b => b.onclick = () => { modello = b.dataset.m; caricaArea(area); });
   $("zone").innerHTML = (ZONE[chiave] || []).map((z, k) => `<button data-z="${k}">${z[0]}</button>`).join(" ");
   document.querySelectorAll("#zone button").forEach(b => b.onclick = () => {
@@ -102,7 +103,7 @@ async function caricaArea(chiave) {
   const adesso = Date.now();
   let migliore = 0;
   indice.ore.forEach((o, k) => { if (Math.abs(new Date(o.ora) - adesso) < Math.abs(new Date(indice.ore[migliore].ora) - adesso)) migliore = k; });
-  if (!strato) mappa.fitBounds(indice.confini);
+  if (!strato) { mappa.invalidateSize(); mappa.fitBounds(indice.confini, { padding: [4, 4] }); }
   mostra(Math.min(i || migliore, indice.ore.length - 1));
 }
 
