@@ -193,7 +193,7 @@ async function caricaArea(chiave) {
   emessa();
   cassetto(); map.invalidateSize();
   if (primaVolta || !L.latLngBounds(indice.confini).contains(map.getCenter())) inquadra(indice.confini);
-  const stessa = oraPrima ? indice.ore.findIndex(o => o.ora === oraPrima) : -1;
+  const stessa = oraPrima ? indice.ore.findIndex(o => new Date(o.ora).getTime() === new Date(oraPrima).getTime()) : -1;
   const adesso = Date.now();
   let k0 = 0;
   indice.ore.forEach((o, k) => { if (Math.abs(new Date(o.ora) - adesso) < Math.abs(new Date(indice.ore[k0].ora) - adesso)) k0 = k; });
