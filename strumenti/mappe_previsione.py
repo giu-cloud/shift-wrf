@@ -35,7 +35,7 @@ FINESTRE = {
                        "dati": "palermo", "pezzi": 2},
     # Kothon più largo (Giano 9/12 20:27: "con un po' di intorno"): da Isola delle Femmine a Capo Zafferano, fino a 38,31 N
     "kothon-golfo": {"riq": (38.03, 38.31, 13.185, 13.605), "ris": "333m", "nome": "Kothon 333 m", "px_km": 24.0, "freccia_km": 1.0,
-                     "dati": "palermo-largo", "pezzi": 2},
+                     "dati": "palermo-largo", "pezzi": 4},
 }
 # per il flusso: area dei file, maglia, pezzi minimi di una corsa intera
 for _k, _v in FINESTRE.items():
