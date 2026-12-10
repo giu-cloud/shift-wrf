@@ -245,8 +245,10 @@ async function bolla() {
   if (!sel || !indice) { BL.style.display = "none"; BL.innerHTML = ""; return; }
   const col = [];
   for (const [dh, et] of [[0, null], [1, "+1 h"], [2, "+2 h"]]) {
-    const n = Math.min(indice.ore.length - 1, h + dh);
-    if (dh && n === h) continue;
+    // +1 h e +2 h per orario, non per posizione (Kothon ha un'immagine ogni 15 minuti)
+    const t = new Date(indice.ore[h].ora).getTime() + dh * 3600e3;
+    const n = dh ? indice.ore.findIndex(o => new Date(o.ora).getTime() === t) : h;
+    if (dh && n < 0) continue;
     const v = valore(await griglia(n), sel);
     if (!v) continue;
     col.push(`<div><em>${et || fmtOra.format(new Date(indice.ore[n].ora))}</em><b>${v.n}</b><small>${freccia(v.d)}${String(v.d).padStart(3, "0")}° ${quarto(v.d)}</small></div>`);

@@ -197,14 +197,15 @@ def main():
     for m in ("phoenician", "ecmwf"):
         os.makedirs(os.path.join(base, m), exist_ok=True)
     fatte = []
+    quarti = any(t.minute for t in tempi)  # Kothon esce ogni 15 minuti: un'immagine per ogni istante, con i minuti nel nome
     for t in tempi:
-        nome = t.strftime("%Y%m%d%H")
+        nome = t.strftime("%Y%m%d%H%M" if quarti else "%Y%m%d%H")
         r = uv({t: ore[t][t]}, t, lat, lon)
         if r is None:
             continue
         immagine(r[0], r[1], terra, lat, lon, freccia_px, os.path.join(base, "phoenician", nome + ".png"))
         valori(r[0], r[1], lat, lon, passo_val, os.path.join(base, "phoenician", nome + ".json"))
-        voce = {"ora": t.strftime("%Y-%m-%dT%H:00Z"), "file": nome, "ecmwf": False, "ecmwf_interpolato": False}
+        voce = {"ora": t.strftime("%Y-%m-%dT%H:%M:00Z"), "file": nome, "ecmwf": False, "ecmwf_interpolato": False}
         if ec:
             re_ = uv(ec, t, lat, lon)
             if re_ is not None:
