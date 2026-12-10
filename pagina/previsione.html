@@ -42,6 +42,11 @@ input[type=range]{width:100%;margin:8px 0 2px;accent-color:#14171c}
 .zone button{font:inherit;font-size:12px;border:1px solid #e2e0d8;background:#fff;border-radius:10px;padding:5px 9px;cursor:pointer}
 .nota{font-size:11px;color:#6b6e74;margin-top:6px}
 .emessa{font-size:11.5px;color:#3d4046;margin:2px 0 0}
+#corsa{display:block;margin:4px 0 2px;font:inherit;font-size:12.5px;padding:5px 8px;border:1px solid #c9ccd1;border-radius:8px;background:#fff;max-width:100%}
+#giorni{position:relative;height:18px;margin:0 9px;font-size:10.5px;color:#55585e}
+#giorni i{position:absolute;top:0;width:1px;height:7px;background:#9aa0a6}
+#giorni span{position:absolute;top:5px;transform:translateX(-50%);white-space:nowrap;text-transform:capitalize}
+#giorni b{position:absolute;top:-3px;width:2px;height:11px;background:#c0392b;border-radius:1px}
 .emessa.vecchia{color:#b3261e;font-weight:600}
 </style>
 </head>
@@ -61,6 +66,8 @@ input[type=range]{width:100%;margin:8px 0 2px;accent-color:#14171c}
     <button class="tb" id="play" aria-label="Scorri le ore">▶</button>
   </div>
   <input type="range" id="cur" min="0" max="0" value="0" aria-label="Ora">
+  <div id="giorni"></div>
+  <select id="corsa" aria-label="Quale emissione" style="display:none"></select>
   <div class="emessa" id="emessa"></div>
   <div class="scala" id="sc"></div>
   <div class="zone" id="zone"></div>
@@ -93,6 +100,7 @@ const SCALA = [[0,"#7FB2E5"],[5,"#4CAF50"],[10,"#C0CA33"],[15,"#FFB300"],[20,"#F
 const Q = id => document.getElementById(id);
 const fmt = new Intl.DateTimeFormat("it-IT", { weekday: "long", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
 const fmtOra = new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
+let cartella = "", corse = [];
 let indice = null, area = null, modello = "phoenician", h = 0, strato = null, costa = null, fondo = null, sel = null, giro = null;
 const cache = {};
 
@@ -168,6 +176,63 @@ async function caricaArea(chiave) {
     if (strato) { map.removeLayer(strato); strato = null; }
     return;
   }
+  // Giano 10/12: si sceglie anche l'emissione (le corse tenute sono in corse.json)
+  cartella = indice.cartella ? indice.cartella + "/" : "";
+  corse = [];
+  if (indice.cartella) {
+    try { corse = await (await fetch(BASE + chiave + "/corse.json", { cache: "no-store" })).json(); } catch (e) { corse = []; }
+  }
+  const itC = { timeZone: "UTC", weekday: "short", day: "numeric", month: "numeric" };
+  const durata = x => Math.round((new Date(x.a) - new Date(x.da)) / 3600e3);
+  Q("corsa").innerHTML = corse.map((x, k) => `<option value="${x.corsa_id}">${k ? "Precedente" : "Ultima"}: ECMWF ${new Date(x.corsa).toLocaleString("it-IT", itC)} ore ${x.corsa_id.slice(9)} UTC · ${durata(x)} ore</option>`).join("");
+  Q("corsa").style.display = corse.length > 1 ? "" : "none";
+  if (indice.cartella) Q("corsa").value = indice.cartella;
+  Q("zone").innerHTML = (ZONE[chiave] || []).map((z, k) => `<button data-z="${k}">${z[0]}</button>`).join("");
+  document.querySelectorAll("#zone button").forEach(b => b.onclick = () => {
+    const z = ZONE[chiave][+b.dataset.z][1]; inquadra(z || indice.confini);
+  });
+  if (costa) { map.removeLayer(costa); costa = null; }
+  if (fondo) { map.removeLayer(fondo); fondo = null; }
+  fondo = L.imageOverlay("rilievo_" + chiave + ".webp", indice.confini, { pane: "fondo", interactive: false }).addTo(map);
+  fetch("costa_" + chiave + ".json").then(r => r.json()).then(l => {
+    costa = L.polyline(l, { pane: "costa", color: "#2c3e50", weight: 1.3, opacity: .9, interactive: false, smoothFactor: 1 }).addTo(map);
+  }).catch(() => {});
+  impostaCorsa(oraPrima, primaVolta);
+}
+
+async function cambiaCorsa(id) {
+  const oraPrima = indice ? indice.ore[h].ora : null;
+  try {
+    const r = await fetch(`${BASE}${area}/${id}/indice.json`, { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    indice = await r.json();
+  } catch (e) { return; }
+  cartella = id + "/";
+  impostaCorsa(oraPrima, false);
+}
+
+function giorni() {
+  const n = indice.ore.length, G = Q("giorni"); if (n < 2) { G.innerHTML = ""; return; }
+  const dfmt = new Intl.DateTimeFormat("it-IT", { weekday: "short", day: "numeric", month: "numeric", timeZone: "Europe/Rome" });
+  const chiave = o => dfmt.format(new Date(o.ora));
+  const pz = k => (k / (n - 1) * 100) + "%";
+  let html = "", inizio = 0;
+  for (let k = 1; k <= n; k++) {
+    if (k === n || chiave(indice.ore[k]) !== chiave(indice.ore[k - 1])) {
+      if (inizio) html += `<i style="left:${pz(inizio - 0.5)}"></i>`;
+      if (k - inizio >= Math.max(2, n / 12)) html += `<span style="left:${pz((inizio + k - 1) / 2)}">${chiave(indice.ore[inizio])}</span>`;
+      inizio = k;
+    }
+  }
+  const t0 = new Date(indice.ore[0].ora).getTime(), t1 = new Date(indice.ore[n - 1].ora).getTime(), adesso = Date.now();
+  if (adesso >= t0 && adesso <= t1) {
+    let k0 = 0; indice.ore.forEach((o, k) => { if (new Date(o.ora).getTime() <= adesso) k0 = k; });
+    html += `<b style="left:${pz(k0)}" title="adesso"></b>`;
+  }
+  G.innerHTML = html;
+}
+
+function impostaCorsa(oraPrima, primaVolta) {
   const c = new Date(indice.corsa);
   Q("titolo").textContent = indice.nome;
   Q("testata").textContent = `dai dati ECMWF del ${c.getUTCDate()}/${c.getUTCMonth() + 1} ore ${String(c.getUTCHours()).padStart(2, "0")} UTC`;
@@ -178,19 +243,9 @@ async function caricaArea(chiave) {
     document.querySelectorAll("#modelli button").forEach(x => x.setAttribute("aria-pressed", x === b));
     mostra(h);
   });
-  Q("zone").innerHTML = (ZONE[chiave] || []).map((z, k) => `<button data-z="${k}">${z[0]}</button>`).join("");
-  document.querySelectorAll("#zone button").forEach(b => b.onclick = () => {
-    const z = ZONE[chiave][+b.dataset.z][1]; inquadra(z || indice.confini);
-  });
   Q("cur").max = indice.ore.length - 1;
-  if (costa) { map.removeLayer(costa); costa = null; }
-  if (fondo) { map.removeLayer(fondo); fondo = null; }
-  fondo = L.imageOverlay("rilievo_" + chiave + ".webp", indice.confini, { pane: "fondo", interactive: false }).addTo(map);
-  fetch("costa_" + chiave + ".json").then(r => r.json()).then(l => {
-    costa = L.polyline(l, { pane: "costa", color: "#2c3e50", weight: 1.3, opacity: .9, interactive: false, smoothFactor: 1 }).addTo(map);
-  }).catch(() => {});
   if (strato) { map.removeLayer(strato); strato = null; }
-  emessa();
+  emessa(); giorni();
   cassetto(); map.invalidateSize();
   if (primaVolta || !L.latLngBounds(indice.confini).contains(map.getCenter())) inquadra(indice.confini);
   const stessa = oraPrima ? indice.ore.findIndex(o => new Date(o.ora).getTime() === new Date(oraPrima).getTime()) : -1;
@@ -217,7 +272,7 @@ function mostra(n) {
   const m = modelloOra(h);
   Q("sotto").textContent = (m === "ecmwf" ? "ECMWF 0,1°" + (o.ecmwf_interpolato ? " · interpolato" : "") : indice.nome)
     + (modello === "ecmwf" && m !== "ecmwf" ? " · ECMWF qui non c'è" : "");
-  const url = `${BASE}${area}/${m}/${o.file}.png?v=${encodeURIComponent(indice.fatto || "")}`;  // nuova a ogni ridisegno: niente immagini vecchie in memoria
+  const url = `${BASE}${area}/${cartella}${m}/${o.file}.png?v=${encodeURIComponent(indice.fatto || "")}`;  // nuova a ogni ridisegno: niente immagini vecchie in memoria
   if (strato) strato.setUrl(url);
   else strato = L.imageOverlay(url, indice.confini, { pane: "campo", interactive: false }).addTo(map);
   if (sel) bolla();
@@ -225,7 +280,7 @@ function mostra(n) {
 }
 
 async function griglia(n) {
-  const m = modelloOra(n), o = indice.ore[n], k = `${area}/${m}/${o.file}`;
+  const m = modelloOra(n), o = indice.ore[n], k = `${area}/${cartella}${m}/${o.file}`;
   if (!cache[k]) cache[k] = fetch(BASE + k + ".json?v=" + encodeURIComponent(indice.fatto || "")).then(r => r.json()).catch(() => null);
   return cache[k];
 }
@@ -282,6 +337,7 @@ Q("play").onclick = () => {
   giro = setInterval(() => mostra(h + 1 >= indice.ore.length ? 0 : h + 1), 900);
 };
 Q("area").onchange = e => caricaArea(e.target.value);
+Q("corsa").onchange = e => cambiaCorsa(e.target.value);
 addEventListener("resize", () => { cassetto(); posa(); });
 (async () => {
   // nell'elenco solo le aree che hanno già una corsa

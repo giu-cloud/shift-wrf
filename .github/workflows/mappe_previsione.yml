@@ -59,7 +59,7 @@ jobs:
             [ -n "$corsa" ] || continue
             # già fatta = stessa corsa e stessi pezzi (Kothon: un pezzo in più per sabato arriva dopo, e si ridisegna)
             npz=$(grep -cE "^phoenician_${DATI}_${corsa}_h[0-9]+_.*_${ris}\.grb2$" nomi.txt)
-            fatta=$(curl -sSLf "https://raw.githubusercontent.com/${{ github.repository }}/previsione/${A}/indice.json" | python -c "import sys,json; d=json.load(sys.stdin); print(d.get('corsa_id',''), d.get('pezzi',''))" || true)
+            fatta=$(curl -sSLf "https://raw.githubusercontent.com/${{ github.repository }}/previsione/${A}/${corsa}/indice.json" | python -c "import sys,json; d=json.load(sys.stdin); print(d.get('corsa_id',''), d.get('pezzi',''))" || true)
             if [ "${{ github.event_name }}" != workflow_dispatch ] && [ "$fatta" = "$corsa $npz" ]; then echo "già fatta"; continue; fi
             if [ ! -f dati/worldcover_sicilia-eolie.npz ]; then  # la costa fine per il velo dei colori, solo quando serve
               mkdir -p dati && gh release download dati-fissi -p "copdem_sicilia-eolie.npz" -p "worldcover_sicilia-eolie.npz" -D dati || true
@@ -76,6 +76,31 @@ jobs:
           git init -q && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           if git fetch -q --depth 1 origin previsione 2>/dev/null; then git checkout -q FETCH_HEAD -- . 2>/dev/null || true; fi
-          while read A C; do rm -rf "$A" && cp -r "/tmp/previsione/$A" .; du -sh "$A"; done < "$GITHUB_WORKSPACE/fatte.txt"
+          # Giano 10/12: si tengono le ultime corse di ogni area, ognuna nella sua cartella <area>/<corsa>/,
+          # così sulla pagina sceglie quale emissione guardare; <area>/indice.json = la più recente, corse.json = l'elenco
+          while read A C; do
+            rm -rf "$A/phoenician" "$A/ecmwf"   # la vecchia disposizione, senza cartella per corsa
+            rm -rf "$A/$C" && mkdir -p "$A/$C" && cp -r "/tmp/previsione/$A/." "$A/$C/"
+          done < "$GITHUB_WORKSPACE/fatte.txt"
+          for A in $(cut -d' ' -f1 "$GITHUB_WORKSPACE/fatte.txt" | sort -u); do
+            case "$A" in kothon-*) TIENI=6 ;; *) TIENI=4 ;; esac
+            python - "$A" "$TIENI" <<'PY'
+          import json, os, re, shutil, sys
+          A, tieni = sys.argv[1], int(sys.argv[2])
+          ids = sorted((d for d in os.listdir(A) if re.fullmatch(r"\d{8}_\d{2}", d) and os.path.isfile(f"{A}/{d}/indice.json")), reverse=True)
+          for d in ids[tieni:]:
+              shutil.rmtree(f"{A}/{d}")
+          ids = ids[:tieni]
+          corse = []
+          for d in ids:
+              i = json.load(open(f"{A}/{d}/indice.json"))
+              corse.append({"corsa_id": d, "corsa": i["corsa"], "fatto": i.get("fatto", ""), "da": i["ore"][0]["ora"], "a": i["ore"][-1]["ora"]})
+          json.dump(corse, open(f"{A}/corse.json", "w"))
+          i = json.load(open(f"{A}/{ids[0]}/indice.json")); i["cartella"] = ids[0]
+          json.dump(i, open(f"{A}/indice.json", "w"))
+          print(A, "corse tenute:", " ".join(ids))
+          PY
+            du -sh "$A"
+          done
           git checkout -q --orphan nuovo && git add -A && git commit -q -m "Previsione: $(tr '\n' ' ' < "$GITHUB_WORKSPACE/fatte.txt")"
           git push -q -f origin nuovo:previsione
