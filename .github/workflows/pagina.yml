@@ -35,5 +35,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: sito
+      - name: Un attimo (10/12: il deploy a volte non trova subito l'artefatto appena caricato)
+        run: sleep 30
       - id: deploy
         uses: actions/deploy-pages@v4
