@@ -13,6 +13,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mappe_previsione import FINESTRE  # noqa: E402
+from rilievo_pagina import FONDI  # noqa: E402
 
 
 def semplifica(pt, tol):
@@ -38,7 +39,7 @@ def main():
     import contourpy
     d, w = np.load(dem_p), np.load(wc_p)
     s0, o0, p = float(d["sud"]), float(d["ovest"]), float(d["passo"])
-    riq = FINESTRE[area]["riq"]
+    riq = FONDI[area] if area in FONDI else FINESTRE[area]["riq"]
     m = 0.03
     r0, r1 = max(int((riq[0] - m - s0) / p), 0), int((riq[1] + m - s0) / p)
     c0, c1 = max(int((riq[2] - m - o0) / p), 0), int((riq[3] + m - o0) / p)

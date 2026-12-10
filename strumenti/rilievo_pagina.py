@@ -13,7 +13,9 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mappe_previsione import FINESTRE, griglia  # noqa: E402
 
-PX_KM = {"eolie": 12.0, "tirreno-sud": 6.0, "golfo-palermo": 16.0, "kothon-palermo": 40.0, "kothon-golfo": 32.0}
+# il fondo fisso di tutta la pagina (Giano 10/12: la carta resta tutta col rilievo, i modelli si accendono sopra)
+FONDI = {"fondo-nord": (37.2, 39.05, 11.75, 15.75), "fondo-sud": (36.55, 37.25, 12.2, 15.75)}
+PX_KM = {"fondo-nord": 10.0, "fondo-sud": 10.0, "eolie": 12.0, "tirreno-sud": 6.0, "golfo-palermo": 16.0, "kothon-palermo": 40.0, "kothon-golfo": 32.0}
 
 
 def main():
@@ -23,7 +25,7 @@ def main():
     from scipy.ndimage import gaussian_filter, map_coordinates
     d, w = np.load(dem_p), np.load(wc_p)
     s0, o0, p = float(d["sud"]), float(d["ovest"]), float(d["passo"])
-    riq = FINESTRE[area]["riq"]
+    riq = FONDI[area] if area in FONDI else FINESTRE[area]["riq"]
     # solo la finestra, con un margine (il rilievo intero non sta in memoria comodo)
     r0, r1 = int((riq[0] - 0.05 - s0) / p), int((riq[1] + 0.05 - s0) / p)
     c0, c1 = int((riq[2] - 0.05 - o0) / p), int((riq[3] + 0.05 - o0) / p)

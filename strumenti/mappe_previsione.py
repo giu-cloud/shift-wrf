@@ -25,7 +25,7 @@ VMAX = 40.0  # nodi, scala fissa per tutte le ore e tutti i modelli
 FINESTRE = {
     "eolie": {"riq": (38.06, 39.03, 14.16, 15.54), "ris": "1km", "nome": "Phoenician 1 km", "px_km": 8.0, "freccia_km": 5.0},
     # dal 10/12 il 3 km di ogni giorno è quello che gira insieme al 1 km del golfo (area di calcolo tirreno-sud-palermo)
-    "tirreno-sud": {"riq": (37.65, 39.05, 11.75, 15.6), "ris": "3km", "nome": "Phoenician 3 km", "px_km": 3.0, "freccia_km": 9.0,
+    "tirreno-sud": {"riq": (36.6, 39.05, 11.75, 15.75), "ris": "3km", "nome": "Phoenician 3 km", "px_km": 3.0, "freccia_km": 9.0,
                     "dati": "tirreno-sud-palermo", "pezzi": 6},
     # 9/12/2026: il 1 km sul golfo di Palermo, innestato nel 3 km largo (area di calcolo tirreno-sud-palermo)
     "golfo-palermo": {"riq": (37.97, 38.44, 12.99, 13.70), "ris": "1km", "nome": "Phoenician 1 km", "px_km": 8.0, "freccia_km": 3.0,
@@ -34,7 +34,8 @@ FINESTRE = {
     "kothon-palermo": {"riq": (38.045, 38.228, 13.295, 13.585), "ris": "333m", "nome": "Kothon 333 m", "px_km": 24.0, "freccia_km": 1.0,
                        "dati": "palermo", "pezzi": 2},
     # Kothon più largo (Giano 9/12 20:27: "con un po' di intorno"): da Isola delle Femmine a Capo Zafferano, fino a 38,31 N
-    "kothon-golfo": {"riq": (38.03, 38.31, 13.185, 13.605), "ris": "333m", "nome": "Kothon 333 m", "px_km": 24.0, "freccia_km": 1.0,
+    # 10/12 sera (Giano): più largo a ovest e a sud, per le montagne; l'area di calcolo passa a palermo-ampio
+    "kothon-golfo": {"riq": (37.925, 38.32, 13.025, 13.62), "ris": "333m", "nome": "Kothon 333 m", "px_km": 24.0, "freccia_km": 1.0,
                      "dati": "palermo-largo", "pezzi": 4},
 }
 # per il flusso: area dei file, maglia, pezzi minimi di una corsa intera
@@ -198,12 +199,19 @@ def main():
     for m in ("phoenician", "ecmwf"):
         os.makedirs(os.path.join(base, m), exist_ok=True)
     fatte = []
+    dentro = None  # dove i dati ci sono davvero (la pagina mette lì sopra questa finestra e sotto le altre)
     quarti = any(t.minute for t in tempi)  # Kothon esce ogni 15 minuti: un'immagine per ogni istante, con i minuti nel nome
     for t in tempi:
         nome = t.strftime("%Y%m%d%H%M" if quarti else "%Y%m%d%H")
         r = uv({t: ore[t][t]}, t, lat, lon)
         if r is None:
             continue
+        if dentro is None:
+            ok = np.isfinite(r[0])
+            if ok.any():
+                jj, ii = np.where(ok)
+                la = [float(lat[jj.min()]), float(lat[jj.max()])]
+                dentro = [[round(min(la), 4), round(float(lon[ii.min()]), 4)], [round(max(la), 4), round(float(lon[ii.max()]), 4)]]
         immagine(r[0], r[1], terra, lat, lon, freccia_px, os.path.join(base, "phoenician", nome + ".png"))
         valori(r[0], r[1], lat, lon, passo_val, os.path.join(base, "phoenician", nome + ".json"))
         voce = {"ora": t.strftime("%Y-%m-%dT%H:%M:00Z"), "file": nome, "ecmwf": False, "ecmwf_interpolato": False}
@@ -218,7 +226,7 @@ def main():
         print(nome, flush=True)
     s, n, w, e = cfg["riq"]
     json.dump({"area": area, "nome": cfg["nome"], "corsa": c0.strftime("%Y-%m-%dT%H:00Z"), "corsa_id": corsa, "pezzi": len(pezzi),
-               "confini": [[s, w], [n, e]], "nodi_max_scala": VMAX, "ore": fatte,
+               "confini": [[s, w], [n, e]], "dati": dentro or [[s, w], [n, e]], "nodi_max_scala": VMAX, "ore": fatte,
                "modelli": [{"chiave": "phoenician", "nome": cfg["nome"]}, {"chiave": "ecmwf", "nome": "ECMWF 0,1° (la stessa corsa)"}],
                "fatto": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")},
               open(os.path.join(base, "indice.json"), "w"), indent=1, ensure_ascii=False)
