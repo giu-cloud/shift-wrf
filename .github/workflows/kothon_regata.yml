@@ -89,5 +89,6 @@ jobs:
           sleep 3
           gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
             -f area=$AREA_K -f corsa="$corsa" -f inizio=$b -f ore=$ore_pb -f max_dom=3 -f tardi=3:$tardi_b \
-            -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2,3
+            -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2,3 -f avvio_grib=$(( h08 + 3 - b ))
+          # il pezzo B scrive i GRIB dalle 11 UTC: prima vale il pezzo A, che ha il 333 m già avviato
           echo "### Kothon per la regata, corsa $corsa: due pezzi lanciati (+$a e +$b; domenica 02-11 e 08-17 UTC)" >> "$GITHUB_STEP_SUMMARY"
