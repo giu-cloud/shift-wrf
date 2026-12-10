@@ -7,6 +7,9 @@ name: Ultima previsione
 run-name: "Ultima previsione · ultima.json"
 
 on:
+  workflow_run:   # 10/12: GitHub salta molti lanci a orario
+    workflows: ["Prova WRF"]
+    types: [completed]
   schedule:
     - cron: "47 11-20 * * *"
   workflow_dispatch:

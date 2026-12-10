@@ -7,6 +7,10 @@ name: Mappe della previsione
 run-name: "Mappe della previsione · ${{ inputs.area || 'tutte le aree' }} · ${{ inputs.corsa || 'ultima corsa intera' }}"
 
 on:
+  # 10/12: GitHub salta molti lanci a orario; ogni Prova WRF finita fa ridisegnare le aree che hanno una corsa nuova
+  workflow_run:
+    workflows: ["Prova WRF"]
+    types: [completed]
   schedule:
     - cron: "55 0-20 * * *"   # tutte le aree: quella che ha una corsa intera nuova si ridisegna (se no si ferma subito); di notte per Kothon
   workflow_dispatch:
@@ -41,20 +45,20 @@ jobs:
       - name: Immagini, area per area
         run: |
           # con il lancio a orario: tutte le aree, ognuna solo se ha una corsa intera nuova; a mano: l'area scelta
-          if [ "${{ github.event_name }}" = schedule ]; then LISTA="eolie tirreno-sud golfo-palermo kothon-palermo kothon-golfo"; else LISTA="$AREA"; fi
+          if [ "${{ github.event_name }}" != workflow_dispatch ]; then LISTA="eolie tirreno-sud golfo-palermo kothon-palermo kothon-golfo"; else LISTA="$AREA"; fi
           id=$(gh api repos/${{ github.repository }}/releases/tags/prove-grib --jq .id)
           gh api --paginate "repos/${{ github.repository }}/releases/$id/assets?per_page=100" --jq '.[].name' > nomi.txt
           : > fatte.txt
           for A in $LISTA; do
             read DATI ris MINP < <(python -c "import sys; sys.path.insert(0,'strumenti'); from mappe_previsione import FINESTRE as F; c=F['$A']; print(c['dati'], c['ris'], c['pezzi'])")
             corsa="${{ inputs.corsa }}"
-            if [ -z "$corsa" ] || [ "${{ github.event_name }}" = schedule ]; then
+            if [ -z "$corsa" ] || [ "${{ github.event_name }}" != workflow_dispatch ]; then
               corsa=$(grep -oE "^phoenician_${DATI}_[0-9]{8}_[0-9]{2}_h[0-9]+_.*_${ris}\.grb2$" nomi.txt | sed -E "s/^phoenician_${DATI}_([0-9]{8}_[0-9]{2})_h([0-9]+)_.*/\1/" | sort | uniq -c | awk -v m=$MINP '$1>=m{print $2}' | sort | tail -1)
             fi
             echo "== $A: dati $DATI, maglia $ris, corsa ${corsa:-nessuna}"
             [ -n "$corsa" ] || continue
             fatta=$(curl -sSLf "https://raw.githubusercontent.com/${{ github.repository }}/previsione/${A}/indice.json" | python -c "import sys,json; print(json.load(sys.stdin).get('corsa_id',''))" || true)
-            if [ "${{ github.event_name }}" = schedule ] && [ "$fatta" = "$corsa" ]; then echo "già fatta"; continue; fi
+            if [ "${{ github.event_name }}" != workflow_dispatch ] && [ "$fatta" = "$corsa" ]; then echo "già fatta"; continue; fi
             if [ ! -f dati/worldcover_sicilia-eolie.npz ]; then  # la costa fine per il velo dei colori, solo quando serve
               mkdir -p dati && gh release download dati-fissi -p "copdem_sicilia-eolie.npz" -p "worldcover_sicilia-eolie.npz" -D dati || true
               [ -f dati/worldcover_sicilia-eolie.npz ] && export DATI_COSTA=dati/copdem_sicilia-eolie.npz,dati/worldcover_sicilia-eolie.npz

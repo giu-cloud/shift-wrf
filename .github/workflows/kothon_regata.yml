@@ -68,7 +68,7 @@ jobs:
           h02=$(ore_a "$corsa" 02); h08=$(ore_a "$corsa" 08)
           a=$(( h02 / 3 * 3 )); b=$(( h08 / 3 * 3 ))
           # anche il 333 m deve partire su un'ora multipla di 3 (metgrid ha i dati ECMWF solo lì: "TT not found" il 9/12)
-          ore_pa=$(( h02 + 9 - a )); tardi_a=$(( (h02 + 3 - a) / 3 * 3 ))   # pezzo A fino alle 11, 333 m dalle 03-05
+          ore_pa=$(( h02 + 9 - a )); tardi_a=$(( (h02 + 4 - a) / 3 * 3 ))   # pezzo A fino alle 11, 333 m dalle 06 (10/12: dalle 03 il pezzo largo passava le 5 h 30)
           ore_pb=$(( h08 + 9 - b )); tardi_b=$(( (h08 + 1 - b) / 3 * 3 ))   # pezzo B fino alle 17, 333 m dalle 09
           [ "$tardi_a" -ge 3 ] || tardi_a=3; [ "$tardi_b" -ge 3 ] || tardi_b=3
           echo "corsa $corsa: pezzi da +$a e +$b"
