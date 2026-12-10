@@ -12,10 +12,8 @@ name: Kothon per la regata del 13/12
 
 run-name: "Kothon per la regata · ${{ inputs.corsa || 'corsa più recente' }}"
 
+# 10/12 17:40: sostituito da kothon_palermo.yml (ogni giorno, ore di luce dei due giorni dopo la corsa). Resta solo a mano.
 on:
-  schedule:
-    - cron: "47 10 * * *"   # corsa delle 00
-    - cron: "47 19 * * *"   # corsa delle 12 (Giano 9/12 20:27: "a ogni aggiornamento ECMWF")
   workflow_dispatch:
     inputs:
       corsa:

@@ -1,0 +1,98 @@
+name: Kothon Palermo ogni giorno
+
+# Kothon a 333 m sul golfo di Palermo e Mondello (area palermo-largo: 333 m 118 x 100, da Isola delle Femmine a Capo Zafferano,
+# fino a 38,32 N, dentro il 1 km e il 3 km dell'area palermo). Giano, 10/12 17:28: "non mi dispiacerebbe avere questa
+# previsione ogni giorno su Palermo"; "il meteo per sabato e per domenica, più aggiornato possibile".
+# Prende il posto di kothon_regata.yml.
+#
+# A ogni corsa ECMWF (00 e 12 UTC) calcola le ore di luce, dalle 07 alle 17 UTC (08-18 italiane), dei due giorni dopo
+# quello della corsa. Per ogni giorno due pezzi:
+#   P1: dalle 03 alle 14 UTC, 333 m dalle 06, GRIB dalle 07 alle 14 (circa 4 h 20 di macchina);
+#   P2: dalle 09 alle 17 UTC, 333 m dalle 12, GRIB dalle 14 alle 17 (circa 3 h).
+# Inizi e accensione del 333 m su ore multiple di 3 (ECMWF oltre le 90 ore esce ogni 3 ore; metgrid vuole i dati all'ora
+# in cui si accende un dominio). 4 pezzi per corsa, 8 al giorno.
+#
+# GitHub salta spesso i lanci a orario (10/12): se manca, si lancia a mano da Actions → "Kothon Palermo ogni giorno" →
+# Run workflow (corsa vuota = la più recente pronta). Le mappe ("Golfo e Mondello · Kothon 333 m") le fa da solo
+# "Mappe della previsione" a ogni pezzo finito.
+
+run-name: "Kothon Palermo · ${{ inputs.corsa || 'corsa più recente' }}"
+
+on:
+  schedule:
+    - cron: "47 10 * * *"   # corsa delle 00 (la copia Google arriva verso le 09:30 UTC)
+    - cron: "47 19 * * *"   # corsa delle 12 (verso le 21:30 UTC)
+  workflow_dispatch:
+    inputs:
+      corsa:
+        description: "Corsa ECMWF (AAAAMMGG_HH); vuoto = la più recente pronta"
+        default: ""
+
+permissions:
+  actions: write
+
+concurrency:
+  group: kothon-palermo
+  cancel-in-progress: false
+
+jobs:
+  lancia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CORSA: ${{ inputs.corsa }}
+      AREA_K: palermo-largo
+    steps:
+      - name: Quattro pezzi di Kothon
+        run: |
+          set -u
+          G=https://storage.googleapis.com/ecmwf-open-data
+          pronta() { local d=${1%_*} h=${1#*_}
+            for t in sfc pl; do curl -sfI -o /dev/null "$G/$d/${h}z/ifs/0p1/oper/${d}${h}0000-${2}h-oper-fc-$t.index" || return 1; done; }
+          ts() { date -u -d "${1:0:4}-${1:4:2}-${1:6:2} ${1:9:2}:00" +%s; }
+          oggi=$(date -u +%Y%m%d); ieri=$(date -u -d yesterday +%Y%m%d)
+          if [ -n "$CORSA" ]; then corsa="$CORSA"; prima="$CORSA"; dopo="$CORSA"; attese=0
+          elif [ "$(date -u +%H)" -ge 17 ]; then prima="${oggi}_12"; dopo="${oggi}_00"; corsa=""; attese=21
+          else prima="${oggi}_00"; dopo="${ieri}_12"; corsa=""; attese=21; fi
+          # l'ultima ora che serve: le 17 UTC del secondo giorno dopo la corsa
+          ultima_ora() { echo $(( ( $(date -u -d "${1:0:4}-${1:4:2}-${1:6:2} 17:00" +%s) + 2*86400 - $(ts "$1") ) / 3600 )); }
+          if [ -z "$corsa" ]; then
+            n=0
+            until pronta "$prima" "$(ultima_ora "$prima")"; do
+              n=$((n+1)); [ $n -gt $attese ] && break
+              echo "$(date -u +%H:%M) ECMWF $prima non ancora pronta: riprovo tra 10 minuti ($n di $attese)"; sleep 600
+            done
+            if pronta "$prima" "$(ultima_ora "$prima")"; then corsa="$prima"; else corsa="$dopo"; echo "ripiego sulla corsa $dopo"; fi
+          fi
+          c0=$(ts "$corsa")
+          ore() { echo $(( ( $(date -u -d "$1" +%s) - c0 ) / 3600 )); }
+          d0=$(date -u -d "${corsa:0:4}-${corsa:4:2}-${corsa:6:2} 00:00" +%s)
+          giorno1=$(date -u -d "@$(( d0 + 86400 ))" +%F)
+          primo=$(ore "$giorno1 03:00")
+          # niente doppioni (i lanci falliti o fermati non contano)
+          if gh run list -R "$GITHUB_REPOSITORY" --workflow prova_wrf.yml --limit 100 --json displayTitle,conclusion \
+               -q '.[] | select(.conclusion != "failure" and .conclusion != "cancelled") | .displayTitle' \
+               | grep -q "Prova WRF · $AREA_K · corsa $corsa +$primo "; then
+            echo "### Kothon, corsa $corsa: già lanciata, salto" >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          # posti: almeno 4 liberi su 20 (al più due ore di attesa)
+          for i in $(seq 1 12); do
+            occ=$(gh run list -R "$GITHUB_REPOSITORY" --limit 100 --json status -q '[.[] | select(.status=="in_progress" or .status=="queued")] | length')
+            [ "$occ" -le 15 ] && break
+            echo "$(date -u +%H:%M) $occ lavori in corso: aspetto 10 minuti"; sleep 600
+          done
+          lancia() {  # inizio ore tardi avvio
+            gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
+              -f area=$AREA_K -f corsa="$corsa" -f inizio=$1 -f ore=$2 -f max_dom=3 -f tardi=3:$3 \
+              -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2,3 -f avvio_grib=$4
+            sleep 3
+          }
+          for k in 1 2; do
+            g=$(date -u -d "@$(( d0 + k*86400 ))" +%F)
+            p1=$(ore "$g 03:00"); p2=$(ore "$g 09:00")
+            lancia $p1 11 3 4    # 03-14 UTC, 333 m dalle 06, GRIB dalle 07
+            lancia $p2 8 3 5     # 09-17 UTC, 333 m dalle 12, GRIB dalle 14
+            echo "- $g: pezzi da +$p1 e +$p2" >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo "### Kothon Palermo, corsa $corsa: quattro pezzi lanciati" >> "$GITHUB_STEP_SUMMARY"
