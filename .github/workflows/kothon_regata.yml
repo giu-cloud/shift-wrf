@@ -21,6 +21,9 @@ on:
       corsa:
         description: "Corsa ECMWF (AAAAMMGG_HH); vuoto = la più recente pronta"
         default: ""
+      area:
+        description: "palermo o palermo-largo; vuoto = AREA_K"
+        default: ""
 
 permissions:
   actions: write
@@ -36,7 +39,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       CORSA: ${{ inputs.corsa }}
-      AREA_K: palermo
+      AREA_K: ${{ inputs.area || 'palermo' }}
     steps:
       - name: Due pezzi di Kothon
         run: |
@@ -60,8 +63,12 @@ jobs:
             done
             if pronta "$prima" "$ultimo"; then corsa="$prima"; else corsa="$dopo"; echo "ripiego sulla corsa $dopo"; fi
           fi
-          a=$(ore_a "$corsa" 02); b=$(ore_a "$corsa" 08)
-          if [ "$a" -lt 0 ]; then echo "### Corsa $corsa troppo tarda per la regata" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          # 10/12: gli inizi sono multipli di 3 (oltre le 90 ore ECMWF esce ogni 3 ore: con +86 e +92 la corsa delle 12 del 9/12
+          # non ha trovato i dati). Il 333 m parte comunque alle 05 e alle 09 UTC di domenica.
+          h02=$(ore_a "$corsa" 02); h08=$(ore_a "$corsa" 08)
+          a=$(( h02 / 3 * 3 )); b=$(( h08 / 3 * 3 ))
+          ore_pa=$(( h02 + 9 - a )); tardi_a=$(( h02 + 3 - a ))   # pezzo A fino alle 11, 333 m dalle 05
+          ore_pb=$(( h08 + 9 - b )); tardi_b=$(( h08 + 1 - b ))   # pezzo B fino alle 17, 333 m dalle 09
           echo "corsa $corsa: pezzi da +$a e +$b"
           # niente doppioni
           if gh run list -R "$GITHUB_REPOSITORY" --workflow prova_wrf.yml --limit 80 --json displayTitle -q '.[].displayTitle' \
@@ -75,10 +82,10 @@ jobs:
             echo "$(date -u +%H:%M) $occ lavori in corso: aspetto 10 minuti"; sleep 600
           done
           gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
-            -f area=$AREA_K -f corsa="$corsa" -f inizio=$a -f ore=9 -f max_dom=3 -f tardi=3:3 \
+            -f area=$AREA_K -f corsa="$corsa" -f inizio=$a -f ore=$ore_pa -f max_dom=3 -f tardi=3:$tardi_a \
             -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2,3
           sleep 3
           gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main \
-            -f area=$AREA_K -f corsa="$corsa" -f inizio=$b -f ore=9 -f max_dom=3 -f tardi=3:1 \
+            -f area=$AREA_K -f corsa="$corsa" -f inizio=$b -f ore=$ore_pb -f max_dom=3 -f tardi=3:$tardi_b \
             -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2,3
           echo "### Kothon per la regata, corsa $corsa: due pezzi lanciati (+$a e +$b; domenica 02-11 e 08-17 UTC)" >> "$GITHUB_STEP_SUMMARY"

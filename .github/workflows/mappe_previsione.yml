@@ -41,7 +41,7 @@ jobs:
       - name: Immagini, area per area
         run: |
           # con il lancio a orario: tutte le aree, ognuna solo se ha una corsa intera nuova; a mano: l'area scelta
-          if [ "${{ github.event_name }}" = schedule ]; then LISTA="eolie tirreno-sud golfo-palermo kothon-palermo"; else LISTA="$AREA"; fi
+          if [ "${{ github.event_name }}" = schedule ]; then LISTA="eolie tirreno-sud golfo-palermo kothon-palermo kothon-golfo"; else LISTA="$AREA"; fi
           id=$(gh api repos/${{ github.repository }}/releases/tags/prove-grib --jq .id)
           gh api --paginate "repos/${{ github.repository }}/releases/$id/assets?per_page=100" --jq '.[].name' > nomi.txt
           : > fatte.txt

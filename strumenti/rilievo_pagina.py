@@ -13,7 +13,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mappe_previsione import FINESTRE, griglia  # noqa: E402
 
-PX_KM = {"eolie": 12.0, "tirreno-sud": 6.0, "golfo-palermo": 16.0, "kothon-palermo": 40.0}
+PX_KM = {"eolie": 12.0, "tirreno-sud": 6.0, "golfo-palermo": 16.0, "kothon-palermo": 40.0, "kothon-golfo": 32.0}
 
 
 def main():
