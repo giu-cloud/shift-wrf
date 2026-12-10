@@ -29,7 +29,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: kothon-regata
+  group: kothon-regata-${{ inputs.area || 'palermo-largo' }}
   cancel-in-progress: false
 
 jobs:
@@ -39,7 +39,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       CORSA: ${{ inputs.corsa }}
-      AREA_K: ${{ inputs.area || 'palermo' }}
+      AREA_K: ${{ inputs.area || 'palermo-largo' }}
     steps:
       - name: Due pezzi di Kothon
         run: |
@@ -73,7 +73,9 @@ jobs:
           [ "$tardi_a" -ge 3 ] || tardi_a=3; [ "$tardi_b" -ge 3 ] || tardi_b=3
           echo "corsa $corsa: pezzi da +$a e +$b"
           # niente doppioni
-          if gh run list -R "$GITHUB_REPOSITORY" --workflow prova_wrf.yml --limit 80 --json displayTitle -q '.[].displayTitle' \
+          # (i lanci falliti o fermati non contano: si rilancia)
+          if gh run list -R "$GITHUB_REPOSITORY" --workflow prova_wrf.yml --limit 80 --json displayTitle,conclusion \
+               -q '.[] | select(.conclusion != "failure" and .conclusion != "cancelled") | .displayTitle' \
                | grep -q "Prova WRF · $AREA_K · corsa $corsa +$a "; then
             echo "### Kothon, corsa $corsa: già lanciata, salto" >> "$GITHUB_STEP_SUMMARY"; exit 0
           fi
