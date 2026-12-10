@@ -177,7 +177,8 @@ def main():
     c0 = dt.datetime.strptime(corsa, "%Y%m%d_%H")
     # Phoenician: dove due pezzi si toccano vale il pezzo dopo
     ore = {}
-    for inizio, f in pezzi_area(cfg["dati"], corsa, cartella, cfg["ris"]).items():
+    pezzi = pezzi_area(cfg["dati"], corsa, cartella, cfg["ris"])
+    for inizio, f in pezzi.items():
         ist = cr.istanti_grib(f)
         for t in sorted(ist):
             ore[t] = ist  # il pezzo dopo sovrascrive
@@ -216,7 +217,7 @@ def main():
         fatte.append(voce)
         print(nome, flush=True)
     s, n, w, e = cfg["riq"]
-    json.dump({"area": area, "nome": cfg["nome"], "corsa": c0.strftime("%Y-%m-%dT%H:00Z"), "corsa_id": corsa,
+    json.dump({"area": area, "nome": cfg["nome"], "corsa": c0.strftime("%Y-%m-%dT%H:00Z"), "corsa_id": corsa, "pezzi": len(pezzi),
                "confini": [[s, w], [n, e]], "nodi_max_scala": VMAX, "ore": fatte,
                "modelli": [{"chiave": "phoenician", "nome": cfg["nome"]}, {"chiave": "ecmwf", "nome": "ECMWF 0,1° (la stessa corsa)"}],
                "fatto": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")},

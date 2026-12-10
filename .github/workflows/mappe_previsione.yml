@@ -57,8 +57,10 @@ jobs:
             fi
             echo "== $A: dati $DATI, maglia $ris, corsa ${corsa:-nessuna}"
             [ -n "$corsa" ] || continue
-            fatta=$(curl -sSLf "https://raw.githubusercontent.com/${{ github.repository }}/previsione/${A}/indice.json" | python -c "import sys,json; print(json.load(sys.stdin).get('corsa_id',''))" || true)
-            if [ "${{ github.event_name }}" != workflow_dispatch ] && [ "$fatta" = "$corsa" ]; then echo "già fatta"; continue; fi
+            # già fatta = stessa corsa e stessi pezzi (Kothon: un pezzo in più per sabato arriva dopo, e si ridisegna)
+            npz=$(grep -cE "^phoenician_${DATI}_${corsa}_h[0-9]+_.*_${ris}\.grb2$" nomi.txt)
+            fatta=$(curl -sSLf "https://raw.githubusercontent.com/${{ github.repository }}/previsione/${A}/indice.json" | python -c "import sys,json; d=json.load(sys.stdin); print(d.get('corsa_id',''), d.get('pezzi',''))" || true)
+            if [ "${{ github.event_name }}" != workflow_dispatch ] && [ "$fatta" = "$corsa $npz" ]; then echo "già fatta"; continue; fi
             if [ ! -f dati/worldcover_sicilia-eolie.npz ]; then  # la costa fine per il velo dei colori, solo quando serve
               mkdir -p dati && gh release download dati-fissi -p "copdem_sicilia-eolie.npz" -p "worldcover_sicilia-eolie.npz" -D dati || true
               [ -f dati/worldcover_sicilia-eolie.npz ] && export DATI_COSTA=dati/copdem_sicilia-eolie.npz,dati/worldcover_sicilia-eolie.npz

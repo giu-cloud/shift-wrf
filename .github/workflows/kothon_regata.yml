@@ -71,6 +71,9 @@ jobs:
           ore_pa=$(( h02 + 9 - a )); tardi_a=$(( (h02 + 4 - a) / 3 * 3 ))   # pezzo A fino alle 11, 333 m dalle 06 (10/12: dalle 03 il pezzo largo passava le 5 h 30)
           ore_pb=$(( h08 + 9 - b )); tardi_b=$(( (h08 + 1 - b) / 3 * 3 ))   # pezzo B fino alle 17, 333 m dalle 09
           [ "$tardi_a" -ge 3 ] || tardi_a=3; [ "$tardi_b" -ge 3 ] || tardi_b=3
+          # pezzo S (Giano 10/12: "sabato pomeriggio vorrei averlo"): sabato 12/12, 333 m dalle 09, GRIB dalle 11 alle 17 UTC
+          hs06=$(( h02 - 20 )); s_=$(( hs06 / 3 * 3 ))
+          ore_ps=$(( hs06 + 11 - s_ )); tardi_s=$(( (hs06 + 3 - s_) / 3 * 3 )); [ "$tardi_s" -ge 3 ] || tardi_s=3; avvio_s=$(( hs06 + 5 - s_ ))
           echo "corsa $corsa: pezzi da +$a e +$b"
           # niente doppioni
           # (i lanci falliti o fermati non contano: si rilancia)
@@ -93,4 +96,9 @@ jobs:
             -f area=$AREA_K -f corsa="$corsa" -f inizio=$b -f ore=$ore_pb -f max_dom=3 -f tardi=3:$tardi_b \
             -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2,3 -f avvio_grib=$(( h08 + 3 - b ))
           # il pezzo B scrive i GRIB dalle 11 UTC: prima vale il pezzo A, che ha il 333 m già avviato
+          if [ "$hs06" -ge 0 ]; then
+            sleep 3; gh workflow run prova_wrf.yml -R "$GITHUB_REPOSITORY" --ref main -f area=$AREA_K -f corsa="$corsa" -f inizio=$s_ -f ore=$ore_ps -f max_dom=3 -f tardi=3:$tardi_s \
+              -f rilievo=copdem+default -f inviluppo=no -f costa=si -f grib=si -f domini_grib=2,3 -f avvio_grib=$avvio_s
+            echo "pezzo S (sabato pomeriggio) da +$s_" >> "$GITHUB_STEP_SUMMARY"
+          fi
           echo "### Kothon per la regata, corsa $corsa: due pezzi lanciati (+$a e +$b; domenica 02-11 e 08-17 UTC)" >> "$GITHUB_STEP_SUMMARY"
