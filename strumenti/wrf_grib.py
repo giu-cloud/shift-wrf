@@ -45,10 +45,11 @@ CAMPI = [
     ("v10", 0, 2, 3, 103, 10, 1),
     ("prmsl", 0, 3, 1, 101, 0, 0),
     ("t2m", 0, 0, 0, 103, 2, 1),
-    # raffica a 10 m (Giano 11/12): stima turbolenta come in ECMWF, |V10| + 7,71 u*  (u* = UST di WRF)
+    # raffica a 10 m (Giano 11/12: "un valore di raffica come quando lo leggo su ECMWF"): la formula di ECMWF,
+    # U10 + 7,71 u* f(z/L) + 0,6 max(0, U850 - U925), massima nell'ora prima dell'istante (come la 10fg di ECMWF)
     ("gust", 0, 2, 22, 103, 10, 1),
 ]
-K_RAFFICA = 7.71
+K_RAFFICA, CP, KARMAN = 7.71, 1004.0, 0.4
 
 
 def griglia_latlon(xlat, xlon, passo):
@@ -130,12 +131,56 @@ def leggi_wrfout(percorso):
         for k in range(nc.variables["Times"].shape[0]):
             t = "".join(c.decode() for c in nc.variables["Times"][k])
             d = {n: np.array(nc.variables[n][k], dtype=float) for n in ("U10", "V10", "T2", "PSFC", "HGT", "XLAT", "XLONG")}
-            for n in ("SINALPHA", "COSALPHA", "UST"):
+            for n in ("SINALPHA", "COSALPHA", "UST", "PBLH", "HFX"):
                 d[n] = np.array(nc.variables[n][k], dtype=float) if n in nc.variables else None
+            d["U850"] = d["U925"] = None
+            if all(n in nc.variables for n in ("U", "V", "P", "PB")):
+                d["U850"], d["U925"] = vento_pressione(nc, k, (85000.0, 92500.0))
             quando = datetime.strptime(t, "%Y-%m-%d_%H:%M:%S").replace(tzinfo=timezone.utc)
             d["DX"] = dx
             uscita.append((quando, rif, d))
     return uscita
+
+
+def vento_pressione(nc, k, livelli):
+    """Forza del vento sui livelli di pressione chiesti (Pa), interpolata in log p; NaN dove il livello è sotto terra."""
+    u = np.array(nc.variables["U"][k], dtype=np.float32)
+    v = np.array(nc.variables["V"][k], dtype=np.float32)
+    u = 0.5 * (u[:, :, :-1] + u[:, :, 1:])
+    v = 0.5 * (v[:, :-1, :] + v[:, 1:, :])
+    f = np.hypot(u, v)
+    lp = np.log(np.array(nc.variables["P"][k], dtype=np.float32) + np.array(nc.variables["PB"][k], dtype=np.float32))
+    out = []
+    for pl in livelli:
+        x = np.log(pl)
+        sotto = lp >= x                       # livelli con pressione maggiore (più in basso)
+        kk = sotto.sum(axis=0) - 1            # ultimo livello sotto il piano di pressione
+        ok = (kk >= 0) & (kk < lp.shape[0] - 1)
+        kk = np.clip(kk, 0, lp.shape[0] - 2)
+        j, i = np.indices(kk.shape)
+        a, b = lp[kk, j, i], lp[kk + 1, j, i]
+        w = np.clip((a - x) / np.where(a - b == 0, 1, a - b), 0, 1)
+        val = f[kk, j, i] * (1 - w) + f[kk + 1, j, i] * w
+        out.append(np.where(ok, val, np.nan).astype(float))
+    return out
+
+
+def raffica_ecmwf(d, u, v):
+    """Raffica a 10 m istantanea con la formula di ECMWF: turbolenza (Panofsky, con la stabilità) più parte convettiva."""
+    u10 = np.hypot(u, v)
+    ust = d["UST"]
+    f = np.ones_like(u10)
+    if d.get("HFX") is not None and d.get("PBLH") is not None:
+        rho = d["PSFC"] / (RD * d["T2"])
+        h = d["HFX"]
+        with np.errstate(all="ignore"):
+            L = -rho * CP * d["T2"] * np.maximum(ust, 0.01) ** 3 / (KARMAN * G * h)
+            inst = (h > 0) & (L < 0)
+            f = np.where(inst, np.cbrt(1 - 0.5 * d["PBLH"] / (12.0 * L)), 1.0)
+    conv = 0.0
+    if d.get("U850") is not None:
+        conv = 0.6 * np.nan_to_num(np.maximum(0.0, d["U850"] - d["U925"]), nan=0.0)
+    return u10 + K_RAFFICA * ust * f + conv
 
 
 def campi_terra(d):
@@ -148,7 +193,7 @@ def campi_terra(d):
     prmsl = d["PSFC"] * np.exp(G * z / (RD * tm))
     out = {"u10": u, "v10": v, "prmsl": prmsl, "t2m": d["T2"]}
     if d.get("UST") is not None:
-        out["gust"] = np.hypot(u, v) + K_RAFFICA * d["UST"]
+        out["gust"] = raffica_ecmwf(d, u, v)
     return out
 
 
@@ -160,7 +205,7 @@ def scrivi_dominio(files, uscita, nome, dom, avvio=0.0):
     nome_maglia, passo = maglia(istanti[0][2]["DX"])
     percorso = os.path.join(uscita, f"phoenician_{nome}_{nome_maglia}.grb2")
     attesi, w, lats_u, lons_u, rif0 = [], None, None, None, None
-    vento = []
+    vento, passate = [], []
     with open(percorso, "wb") as fo:
         visti = set()
         for quando, rif, d in istanti:
@@ -173,6 +218,11 @@ def scrivi_dominio(files, uscita, nome, dom, avvio=0.0):
                 rif0 = rif
             minuti = round((quando - rif0).total_seconds() / 60)
             fisici = campi_terra(d)
+            if "gust" in fisici:
+                # come la 10fg di ECMWF: la massima dell'ora che finisce in questo istante (con le uscite che ci sono)
+                passate.append((minuti, fisici["gust"]))
+                passate[:] = [(m, g) for m, g in passate if minuti - m < 60]
+                fisici["gust"] = np.nanmax(np.stack([g for _, g in passate]), axis=0)
             for campo in CAMPI:
                 if campo[0] not in fisici:
                     continue
