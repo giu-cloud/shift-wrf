@@ -45,7 +45,10 @@ CAMPI = [
     ("v10", 0, 2, 3, 103, 10, 1),
     ("prmsl", 0, 3, 1, 101, 0, 0),
     ("t2m", 0, 0, 0, 103, 2, 1),
+    # raffica a 10 m (Giano 11/12): stima turbolenta come in ECMWF, |V10| + 7,71 u*  (u* = UST di WRF)
+    ("gust", 0, 2, 22, 103, 10, 1),
 ]
+K_RAFFICA = 7.71
 
 
 def griglia_latlon(xlat, xlon, passo):
@@ -127,7 +130,7 @@ def leggi_wrfout(percorso):
         for k in range(nc.variables["Times"].shape[0]):
             t = "".join(c.decode() for c in nc.variables["Times"][k])
             d = {n: np.array(nc.variables[n][k], dtype=float) for n in ("U10", "V10", "T2", "PSFC", "HGT", "XLAT", "XLONG")}
-            for n in ("SINALPHA", "COSALPHA"):
+            for n in ("SINALPHA", "COSALPHA", "UST"):
                 d[n] = np.array(nc.variables[n][k], dtype=float) if n in nc.variables else None
             quando = datetime.strptime(t, "%Y-%m-%d_%H:%M:%S").replace(tzinfo=timezone.utc)
             d["DX"] = dx
@@ -143,7 +146,10 @@ def campi_terra(d):
     z = d["HGT"]
     tm = d["T2"] + 0.0065 * z / 2.0
     prmsl = d["PSFC"] * np.exp(G * z / (RD * tm))
-    return {"u10": u, "v10": v, "prmsl": prmsl, "t2m": d["T2"]}
+    out = {"u10": u, "v10": v, "prmsl": prmsl, "t2m": d["T2"]}
+    if d.get("UST") is not None:
+        out["gust"] = np.hypot(u, v) + K_RAFFICA * d["UST"]
+    return out
 
 
 def scrivi_dominio(files, uscita, nome, dom, avvio=0.0):
@@ -168,6 +174,8 @@ def scrivi_dominio(files, uscita, nome, dom, avvio=0.0):
             minuti = round((quando - rif0).total_seconds() / 60)
             fisici = campi_terra(d)
             for campo in CAMPI:
+                if campo[0] not in fisici:
+                    continue
                 val = interpola(fisici[campo[0]], w)
                 h = messaggio(val, lats_u, lons_u, rif0, minuti, campo)
                 ec.codes_write(h, fo)

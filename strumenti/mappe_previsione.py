@@ -146,17 +146,58 @@ def immagine(u, v, terra, lat, lon, freccia_px, percorso):
     im.quantize(colors=128, method=Image.Quantize.FASTOCTREE).save(percorso, optimize=True)
 
 
-def valori(u, v, lat, lon, passo, percorso):
-    """Griglia rada per leggere un punto: nodi interi e direzione di provenienza in gradi."""
+def valori(u, v, lat, lon, passo, percorso, raffica=None):
+    """Griglia rada per leggere un punto: nodi interi e direzione di provenienza in gradi (e la raffica, se c'è)."""
     s = passo
     la, lo = lat[::s], lon[::s]
     uu, vv = u[::s, ::s], v[::s, ::s]
     n = np.round(np.hypot(uu, vv) * NODI)
     d = np.round((np.degrees(np.arctan2(-uu, -vv)) + 360) % 360)
-    json.dump({"lat": [round(float(x), 4) for x in la], "lon": [round(float(x), 4) for x in lo],
-               "nodi": [[None if not np.isfinite(x) else int(x) for x in r] for r in n],
-               "da": [[None if not np.isfinite(x) else int(x) for x in r] for r in d]},
-              open(percorso, "w"), separators=(",", ":"))
+    intero = lambda a: [[None if not np.isfinite(x) else int(x) for x in r] for r in a]  # noqa: E731
+    out = {"lat": [round(float(x), 4) for x in la], "lon": [round(float(x), 4) for x in lo], "nodi": intero(n), "da": intero(d)}
+    if raffica is not None:
+        out["raffica"] = intero(np.round(raffica[::s, ::s] * NODI))
+    json.dump(out, open(percorso, "w"), separators=(",", ":"))
+
+
+def raffiche_grib(percorso):
+    """{datetime: (glat, glon, raffica, zeri)} dalla raffica a 10 m (0/2/22) di un GRIB di Phoenician, se c'è."""
+    import eccodes as ecc
+    tutti = {}
+    with open(percorso, "rb") as f:
+        while True:
+            h = ecc.codes_grib_new_from_file(f)
+            if h is None:
+                break
+            if (ecc.codes_get(h, "parameterCategory"), ecc.codes_get(h, "parameterNumber")) == (2, 22):
+                rif = dt.datetime.strptime(f"{ecc.codes_get(h, 'dataDate')}{ecc.codes_get(h, 'dataTime'):04d}", "%Y%m%d%H%M")
+                t = rif + dt.timedelta(minutes=ecc.codes_get(h, "forecastTime"))
+                ni, nj = ecc.codes_get(h, "Ni"), ecc.codes_get(h, "Nj")
+                glat, glon = ecc.codes_get_array(h, "distinctLatitudes"), ecc.codes_get_array(h, "distinctLongitudes")
+                if ecc.codes_get(h, "jScansPositively") == 0:
+                    glat = np.sort(glat)[::-1]
+                g = ecc.codes_get_values(h).reshape(nj, ni)
+                tutti[t] = (glat, glon, g, np.zeros_like(g))
+            ecc.codes_release(h)
+    return tutti
+
+
+def raffica_ecmwf(corsa, passo):
+    """Raffica a 10 m di ECMWF 0,1° (massima nelle ore prima del passo), se la copia Google la ha. None se no."""
+    import eccodes as ecc
+    from deriva_pezzi import prendi, GOOGLE
+    d, hh = corsa.strftime("%Y%m%d"), corsa.strftime("%H")
+    base = f"{GOOGLE}/{d}/{hh}z/ifs/0p1/oper/{d}{hh}0000-{passo}h-oper-fc-sfc"
+    for v in (json.loads(x) for x in prendi(base + ".index").decode().splitlines() if x.strip()):
+        if v.get("param") in ("10fg", "fg10", "i10fg", "10fg3", "10fg6"):
+            h = ecc.codes_new_from_message(prendi(base + ".grib2", int(v["_offset"]), int(v["_length"])))
+            ni, nj = ecc.codes_get(h, "Ni"), ecc.codes_get(h, "Nj")
+            lat, lon = ecc.codes_get_array(h, "distinctLatitudes"), ecc.codes_get_array(h, "distinctLongitudes")
+            g = ecc.codes_get_values(h).reshape(nj, ni)
+            ecc.codes_release(h)
+            lon = np.where(lon > 180, lon - 360, lon)
+            return (lat, lon, g, np.zeros_like(g))
+    return None
 
 
 def pezzi_area(area, corsa, cartella, ris):
@@ -177,26 +218,37 @@ def main():
     passo_val = max(1, int(round(cfg["px_km"] * {"1km": 1.0, "3km": 3.0, "333m": 0.333}[cfg["ris"]])))
     c0 = dt.datetime.strptime(corsa, "%Y%m%d_%H")
     # Phoenician: dove due pezzi si toccano vale il pezzo dopo
-    ore = {}
+    ore, raff = {}, {}
     pezzi = pezzi_area(cfg["dati"], corsa, cartella, cfg["ris"])
     for inizio, f in pezzi.items():
         ist = cr.istanti_grib(f)
+        rg = raffiche_grib(f)
         for t in sorted(ist):
             ore[t] = ist  # il pezzo dopo sovrascrive
+            if t in rg:
+                raff[t] = rg
+            else:
+                raff.pop(t, None)
     tempi = sorted(ore)
     if not tempi:
         sys.exit("nessun pezzo")
     # ECMWF 0,1° della stessa corsa, ogni 3 ore
     p0 = int((tempi[0] - c0).total_seconds() // 3600 // 3 * 3)
     p1 = int(-(-(tempi[-1] - c0).total_seconds() // 3600 // 3) * 3)
-    ec = {}
+    ec, ecr = {}, {}
     for p in range(p0, p1 + 1, 3):
         try:
             ec.update(cr.ecmwf_istanti(c0, [p], "0p1"))
         except Exception as e:  # noqa: BLE001
             print("ECMWF", p, e, flush=True)
+        try:
+            g = raffica_ecmwf(c0, p)
+            if g is not None:
+                ecr[c0 + dt.timedelta(hours=p)] = g
+        except Exception as e:  # noqa: BLE001
+            print("ECMWF raffica", p, e, flush=True)
     base = os.path.join(uscita, area)
-    for m in ("phoenician", "ecmwf"):
+    for m in ("phoenician", "ecmwf", "raffica", "ecmwf_raffica"):
         os.makedirs(os.path.join(base, m), exist_ok=True)
     fatte = []
     dentro = None  # dove i dati ci sono davvero (la pagina mette lì sopra questa finestra e sotto le altre)
@@ -213,13 +265,25 @@ def main():
                 la = [float(lat[jj.min()]), float(lat[jj.max()])]
                 dentro = [[round(min(la), 4), round(float(lon[ii.min()]), 4)], [round(max(la), 4), round(float(lon[ii.max()]), 4)]]
         immagine(r[0], r[1], terra, lat, lon, freccia_px, os.path.join(base, "phoenician", nome + ".png"))
-        valori(r[0], r[1], lat, lon, passo_val, os.path.join(base, "phoenician", nome + ".json"))
-        voce = {"ora": t.strftime("%Y-%m-%dT%H:%M:00Z"), "file": nome, "ecmwf": False, "ecmwf_interpolato": False}
+        g = uv({t: raff[t][t]}, t, lat, lon) if t in raff else None
+        if g is not None:
+            immagine(g[0], g[1], terra, lat, lon, freccia_px, os.path.join(base, "raffica", nome + ".png"))
+        valori(r[0], r[1], lat, lon, passo_val, os.path.join(base, "phoenician", nome + ".json"), g[0] if g is not None else None)
+        voce = {"ora": t.strftime("%Y-%m-%dT%H:%M:00Z"), "file": nome, "ecmwf": False, "ecmwf_interpolato": False,
+                "raffica": g is not None, "ecmwf_raffica": False}
         if ec:
             re_ = uv(ec, t, lat, lon)
             if re_ is not None:
                 immagine(re_[0], re_[1], terra, lat, lon, freccia_px, os.path.join(base, "ecmwf", nome + ".png"))
-                valori(re_[0], re_[1], lat, lon, passo_val, os.path.join(base, "ecmwf", nome + ".json"))
+                # la raffica di ECMWF è la massima delle ore prima: per ogni istante si prende quella del passo dopo
+                ge = None
+                dopo = [x for x in sorted(ecr) if x >= t]
+                if dopo and (dopo[0] - t).total_seconds() < 3 * 3600:
+                    ge = uv({dopo[0]: ecr[dopo[0]]}, dopo[0], lat, lon)
+                if ge is not None:
+                    immagine(ge[0], ge[1], terra, lat, lon, freccia_px, os.path.join(base, "ecmwf_raffica", nome + ".png"))
+                    voce["ecmwf_raffica"] = True
+                valori(re_[0], re_[1], lat, lon, passo_val, os.path.join(base, "ecmwf", nome + ".json"), ge[0] if ge is not None else None)
                 voce["ecmwf"] = True
                 voce["ecmwf_interpolato"] = t not in ec
         fatte.append(voce)
