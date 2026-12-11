@@ -43,13 +43,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:#cfe3ec;font:15px/1.4 
 #vel{width:auto;min-width:40px;padding:0 8px;border-radius:12px;font-size:12.5px;font-weight:650;font-variant-numeric:tabular-nums}
 .ora{flex:1;min-width:0}.ora b{display:block;font-size:16px;font-variant-numeric:tabular-nums;text-transform:capitalize}.ora span{display:block;font-size:11.5px;color:#6b6e74;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 input[type=range]{width:100%;margin:8px 0 2px;accent-color:#14171c}
-#giorni{position:relative;height:18px;margin:0 9px;font-size:10.5px;color:#55585e}
-#giorni i{position:absolute;top:0;width:1px;height:7px;background:#9aa0a6}
-#giorni span{position:absolute;top:5px;transform:translateX(-50%);white-space:nowrap;text-transform:capitalize}
-#giorni b{position:absolute;top:-3px;width:2px;height:11px;background:#c0392b;border-radius:1px}
-.zone{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none}
-.zone::-webkit-scrollbar{display:none}
-.zone button{font:inherit;font-size:12px;border:1px solid #e2e0d8;background:#fff;border-radius:10px;padding:5px 9px;cursor:pointer;white-space:nowrap;flex:none}
+#griglia{position:relative;margin:0 9px 2px;font-size:10px;color:#55585e}
+#griglia .fila{position:relative;height:9px;margin-top:3px;background:#efeee9;border-radius:3px}
+#griglia .fila u{position:absolute;top:0;bottom:0;border-radius:3px}
+#griglia .fila em{position:absolute;left:3px;top:-1px;font-style:normal;font-size:8.5px;line-height:11px;font-weight:650;color:#14171c;opacity:.75;pointer-events:none}
+#griglia .fila.spento{opacity:.35}
+#griglia .dd{position:relative;height:15px}
+#griglia .dd i{position:absolute;top:0;width:1px;height:5px;background:#9aa0a6}
+#griglia .dd span{position:absolute;top:3px;transform:translateX(-50%);white-space:nowrap;text-transform:capitalize}
+#griglia .now{position:absolute;top:0;bottom:15px;width:2px;background:#c0392b;border-radius:1px;opacity:.8}
+#griglia .qui{position:absolute;top:0;bottom:15px;width:1.5px;background:#14171c}
+
 #em{margin-top:8px;border-top:1px solid #ecebe6;padding-top:6px}
 #em summary{font-size:12px;color:#3d4046;cursor:pointer;list-style:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #em summary::-webkit-details-marker{display:none}
@@ -77,8 +81,7 @@ input[type=range]{width:100%;margin:8px 0 2px;accent-color:#14171c}
     <button class="tb" id="play" aria-label="Scorri">▶</button>
   </div>
   <input type="range" id="cur" min="0" max="0" value="0" aria-label="Ora">
-  <div id="giorni"></div>
-  <div class="zone" id="zone"></div>
+  <div id="griglia"></div>
   <details id="em"><summary id="emsum">Emissioni</summary><div id="emlv"></div>
     <div class="nota">Si accendono e si spengono dai tasti in alto a destra: il più fine sta sopra, intorno resta il più largo. ECMWF, se acceso, va sopra tutto per il confronto (ogni 3 ore; le ore in mezzo sono interpolate). Tocca la carta: adesso, tra 1 e tra 2 ore, in nodi. Modello sperimentale, non verificato.</div>
   </details>
@@ -88,9 +91,9 @@ input[type=range]{width:100%;margin:8px 0 2px;accent-color:#14171c}
 const BASE = "https://raw.githubusercontent.com/Phoenician-Meteo/shift-wrf/previsione/";
 // dal più largo al più fine: il più fine si disegna sopra, gli altri restano intorno (Giano, 10/12)
 const LIVELLI = [
-  { k: "tirreno-sud", nome: "Phoenician 3 km", corto: "3 km" },
-  { k: "golfo-palermo", nome: "Phoenician 1 km", corto: "1 km" },
-  { k: "kothon-golfo", nome: "Kothon 333 m", corto: "333 m" },
+  { k: "tirreno-sud", nome: "Phoenician 3 km", corto: "3 km", colore: "#9cc3df" },
+  { k: "golfo-palermo", nome: "Phoenician 1 km", corto: "1 km", colore: "#7fbf8f" },
+  { k: "kothon-golfo", nome: "Kothon 333 m", corto: "333 m", colore: "#e8b04f" },
 ];
 // il fondo fisso: rilievo e curve di livello, sempre, anche dove i modelli non ci sono
 const FONDI = [
@@ -106,7 +109,8 @@ const ZONE = [
 ];
 // la scala di Shift (MapColors.wind), nodi
 const SCALA = [[0,"#7FB2E5"],[5,"#4CAF50"],[10,"#C0CA33"],[15,"#FFB300"],[20,"#FF7043"],[25,"#E53935"],[32,"#8E24AA"]];
-const VELOCITA = [[1, 800], [2, 400], [4, 200], [0.5, 1600]];
+// scorrimento continuo (Giano 11/12: "più morbido", senza scatti): minuti di previsione per secondo
+const VELOCITA = [[1, 60], [2, 120], [4, 240], [0.5, 30]];
 const Q = id => document.getElementById(id);
 const fmt = new Intl.DateTimeFormat("it-IT", { weekday: "short", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
 const fmtOra = new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
@@ -114,7 +118,7 @@ const fmtG = new Intl.DateTimeFormat("it-IT", { weekday: "short", day: "numeric"
 const fmtCalc = new Intl.DateTimeFormat("it-IT", { weekday: "short", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
 const ms = s => new Date(s).getTime();
 
-let tempi = [], t = null, ecmwf = false, raffica = false, sel = null, giro = null, vel = 0;
+let T0 = null, T1 = null, giroT = null, ultimoT = 0, tempi = [], t = null, ecmwf = false, raffica = false, sel = null, giro = null, vel = 0;
 for (const l of LIVELLI) Object.assign(l, { on: true, indice: null, cartella: "", corse: [], passo: 3600e3, mappa: new Map() });
 
 const map = L.map("map", { zoomControl: false, attributionControl: true, zoomSnap: 0.25 });
@@ -126,14 +130,18 @@ for (const [n, b] of FONDI) L.imageOverlay("rilievo_" + n + ".webp", b, { pane: 
 fetch("costa_fondo-nord.json").then(r => r.json()).then(l => L.polyline(l, { pane: "costa", color: "#2c3e50", weight: 1.1, opacity: .85, interactive: false }).addTo(map)).catch(() => {});
 fetch("costa_fondo-sud.json").then(r => r.json()).then(l => L.polyline(l, { pane: "costa", color: "#2c3e50", weight: 1.1, opacity: .85, interactive: false }).addTo(map)).catch(() => {});
 
-// ---- quale immagine di ogni livello all'istante t
-function frame(l, tt) {
-  const m = l.mappa.get(tt); if (m != null) return m;
-  if (!l.indice) return -1;
-  const o = l.indice.ore; if (!o.length || tt < ms(o[0].ora) || tt > ms(o[o.length - 1].ora)) return -1;
-  let k = -1; for (let i = 0; i < o.length; i++) { if (ms(o[i].ora) <= tt) k = i; else break; }
-  return (k >= 0 && tt - ms(o[k].ora) < l.passo) ? k : -1;
+// ---- le due immagini di ogni livello attorno all'istante t, e il peso fra le due (interpolazione lineare)
+function coppia(l, tt) {
+  if (!l.indice) return null;
+  const o = l.oreMs; if (!o || !o.length || tt < o[0] || tt > o[o.length - 1]) return null;
+  let lo = 0, hi = o.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (o[m] <= tt) lo = m; else hi = m; }
+  if (o[lo] === tt) return { a: lo, b: lo, w: 0 };
+  if (o[hi] === tt) return { a: hi, b: hi, w: 0 };
+  if (o[hi] - o[lo] > 1.5 * l.passo) return null;   // buco (la notte di Kothon): qui il livello non c'è
+  return { a: lo, b: hi, w: (tt - o[lo]) / (o[hi] - o[lo]) };
 }
+function frame(l, tt) { const c = coppia(l, tt); return c ? (c.w < 0.5 ? c.a : c.b) : -1; }
 const attivi = () => LIVELLI.filter(l => l.on && l.indice);
 const modelloDi = (l, k) => (ecmwf && l.indice.ore[k].ecmwf) ? "ecmwf" : "phoenician";
 // la cartella delle immagini: vento o raffica (Giano 11/12); i valori (json) stanno sempre con il vento
@@ -155,10 +163,10 @@ function griglia(u) {
 function visibili(tt = t) {
   const v = [];
   for (const l of attivi()) {
-    const k = frame(l, tt); if (k < 0) continue;
-    const m = modelloDi(l, k);
-    if (ecmwf && m !== "ecmwf") continue;
-    v.push({ l, k, m });
+    const c = coppia(l, tt); if (!c) continue;
+    const m = modelloDi(l, c.a);
+    if (ecmwf && (m !== "ecmwf" || modelloDi(l, c.b) !== "ecmwf")) continue;
+    v.push({ l, k: c.w < 0.5 ? c.a : c.b, a: c.a, b: c.b, w: c.w, m });
   }
   return v;  // dal più largo al più fine
 }
@@ -195,16 +203,36 @@ function maschera(l, im) {
   l._mk = { id: l.cartella + l.indice.fatto, c };
   return c;
 }
+// tela d'appoggio per la dissolvenza (non più grande dello schermo: oltre si usa l'immagine più vicina)
+let _fuori = null;
+function fuori(w, h) {
+  if (w > 4096 || h > 4096 || w < 1 || h < 1) return null;
+  if (!_fuori) _fuori = document.createElement("canvas");
+  if (_fuori.width !== w || _fuori.height !== h) { _fuori.width = w; _fuori.height = h; }
+  return _fuori;
+}
 const campo = new Tela("campo", (x) => {
   x.imageSmoothingEnabled = true;
-  for (const { l, k, m } of visibili()) {
-    const ci = cartellaImm(l, k, m);
-    if (!ci) continue;   // raffica non calcolata per questa emissione: qui si vede il livello sotto, se la ha
-    const im = immagine(url(l, k, ci, "png"));
+  for (const { l, a, b, w, m } of visibili()) {
+    const ca = cartellaImm(l, a, m), cb = cartellaImm(l, b, m);
+    if (!ca || !cb) continue;   // raffica non calcolata per questa emissione: qui si vede il livello sotto, se la ha
+    const ia = immagine(url(l, a, ca, "png")), ib = immagine(url(l, b, cb, "png"));
+    const okA = ia.complete && ia.naturalWidth, okB = ib.complete && ib.naturalWidth;
     // sotto questo livello si toglie il più largo esattamente dove questo ha i dati (la sua maschera)
-    const ma = maschera(l, im);
+    const ma = maschera(l, okA ? ia : ib);
     if (ma) { x.globalCompositeOperation = "destination-out"; x.drawImage(ma, ...rett(l.indice.confini)); x.globalCompositeOperation = "source-over"; }
-    if (im.complete && im.naturalWidth) x.drawImage(im, ...rett(l.indice.confini));
+    const r = rett(l.indice.confini);
+    if (okA && okB && w > 0) {
+      // dissolvenza fra le due ore, su una tela a parte perché i colori trasparenti non si sommino
+      const o = fuori(Math.ceil(Math.abs(r[2])), Math.ceil(Math.abs(r[3])));
+      if (o) {
+        const y = o.getContext("2d"); y.clearRect(0, 0, o.width, o.height);
+        y.globalAlpha = 1; y.drawImage(ia, 0, 0, o.width, o.height);
+        y.globalCompositeOperation = "source-atop"; y.globalAlpha = w; y.drawImage(ib, 0, 0, o.width, o.height);
+        y.globalCompositeOperation = "source-over"; y.globalAlpha = 1;
+        x.drawImage(o, r[0], r[1], r[2], r[3]);
+      } else x.drawImage(w < 0.5 ? ia : ib, ...r);
+    } else if (okA || okB) x.drawImage(okA ? ia : ib, ...r);
   }
 }).addTo(map);
 
@@ -214,8 +242,18 @@ let griglieOra = [];
 const frecce = new Tela("frecce", (x, sz) => {
   const vis = griglieOra;
   x.strokeStyle = x.fillStyle = "rgba(20,23,28,.78)"; x.lineWidth = 1.3;
-  vis.forEach(({ l, g }, n) => {
+  vis.forEach(({ l, g, g2, w }, n) => {
     if (!g) return;
+    const vento = (j, i) => {   // forza e direzione, fra le due ore se c'è la seconda griglia
+      const n1 = g.nodi[j] && g.nodi[j][i], d1 = g.da[j] && g.da[j][i];
+      if (n1 == null || d1 == null) return null;
+      if (!g2 || !w) return [n1, d1];
+      const n2 = g2.nodi[j] && g2.nodi[j][i], d2 = g2.da[j] && g2.da[j][i];
+      if (n2 == null || d2 == null) return [n1, d1];
+      const r1 = d1 * Math.PI / 180, r2 = d2 * Math.PI / 180;
+      const u = (1 - w) * n1 * Math.sin(r1) + w * n2 * Math.sin(r2), v = (1 - w) * n1 * Math.cos(r1) + w * n2 * Math.cos(r2);
+      return [Math.hypot(u, v), (Math.atan2(u, v) * 180 / Math.PI + 360) % 360];
+    };
     const fini = vis.slice(n + 1).map(v => scatola(v.l));
     const sopra = ll => fini.some(b => ll.lat >= b[0][0] && ll.lat <= b[1][0] && ll.lng >= b[0][1] && ll.lng <= b[1][1]);
     const dlat = (g.lat[g.lat.length - 1] - g.lat[0]) / (g.lat.length - 1), dlon = (g.lon[g.lon.length - 1] - g.lon[0]) / (g.lon.length - 1);
@@ -229,8 +267,8 @@ const frecce = new Tela("frecce", (x, sz) => {
         const ll = map.containerPointToLatLng([px, py]);
         if (sopra(ll)) continue;
         const j = Math.round((ll.lat - g.lat[0]) / dlat), i = Math.round((ll.lng - g.lon[0]) / dlon);
-        const nd = g.nodi[j] && g.nodi[j][i], d = g.da[j] && g.da[j][i];
-        if (nd == null || d == null) continue;
+        const vv = vento(j, i); if (!vv) continue;
+        const nd = vv[0], d = vv[1];
         const a = (d + 180) * Math.PI / 180, L2 = 7 + Math.min(nd, 30) * 0.25, ux = Math.sin(a), uy = -Math.cos(a);
         x.beginPath(); x.moveTo(px - ux * L2, py - uy * L2); x.lineTo(px + ux * L2, py + uy * L2); x.stroke();
         x.beginPath(); x.moveTo(px + ux * (L2 + 2), py + uy * (L2 + 2));
@@ -250,52 +288,73 @@ const frecce = new Tela("frecce", (x, sz) => {
     x.strokeStyle = x.fillStyle = "rgba(20,23,28,.78)"; x.lineWidth = 1.3;
   }
 }).addTo(map);
+let chiaveFrecce = "";
 async function aggiornaFrecce() {
   const tt = t, vis = visibili();
-  const g = await Promise.all(vis.map(v => griglia(url(v.l, v.k, v.m, "json"))));
+  const chiave = vis.map(v => v.l.k + v.a + "-" + v.b + v.m).join("|");
+  if (chiave === chiaveFrecce && griglieOra.length === vis.length) {   // stesse due ore: cambia solo il peso
+    vis.forEach((v, n) => griglieOra[n].w = v.w); frecce.disegna(); return;
+  }
+  const g = await Promise.all(vis.map(v => Promise.all([griglia(url(v.l, v.a, v.m, "json")), v.b !== v.a ? griglia(url(v.l, v.b, v.m, "json")) : null])));
   if (tt !== t) return;
-  griglieOra = vis.map((v, n) => ({ l: v.l, m: v.m, g: g[n] }));
+  chiaveFrecce = chiave;
+  griglieOra = vis.map((v, n) => ({ l: v.l, m: v.m, g: g[n][0], g2: g[n][1], w: v.w }));
   frecce.disegna();
 }
 
-// ---- tempo: l'unione degli istanti dei livelli accesi
+// ---- tempo continuo (Giano 11/12): la scala non cambia quando si accendono e spengono i modelli;
+// sotto il cursore la griglia dei modelli, come in Shift: dove ognuno copre e dove no
+const PASSO_CUR = 5 * 60e3;
 function rifaiTempi() {
-  const att = attivi().length ? attivi() : LIVELLI.filter(l => l.indice);
-  const s = new Set(); for (const l of att) for (const o of l.indice.ore) s.add(ms(o.ora));
-  tempi = [...s].sort((a, b) => a - b);
-  for (const l of LIVELLI) { l.mappa = new Map(); if (l.indice) l.indice.ore.forEach((o, k) => l.mappa.set(ms(o.ora), k)); }
-  Q("cur").max = Math.max(0, tempi.length - 1);
-  giorni();
-  const voluto = t != null ? t : Date.now();
-  let k0 = 0; tempi.forEach((x, k) => { if (Math.abs(x - voluto) < Math.abs(tempi[k0] - voluto)) k0 = k; });
-  vai(k0);
+  const tutti = LIVELLI.filter(l => l.indice);
+  for (const l of tutti) l.oreMs = l.indice.ore.map(o => ms(o.ora));
+  const s = new Set(); for (const l of (attivi().length ? attivi() : tutti)) for (const x of l.oreMs) s.add(x);
+  tempi = [...s].sort((a, b) => a - b);   // gli istanti veri dei modelli accesi, per ◀ ▶
+  if (!tutti.length) return;
+  T0 = Math.min(...tutti.map(l => l.oreMs[0])); T1 = Math.max(...tutti.map(l => l.oreMs[l.oreMs.length - 1]));
+  Q("cur").max = Math.round((T1 - T0) / PASSO_CUR);
+  griglia_();
+  vaiT(t != null ? t : Math.min(T1, Math.max(T0, Math.round(Date.now() / 3600e3) * 3600e3)));
 }
-function giorni() {
-  const n = tempi.length, G = Q("giorni"); if (n < 2) { G.innerHTML = ""; return; }
-  const pz = k => (k / (n - 1) * 100) + "%", gi = x => fmtG.format(new Date(x));
-  let html = "", inizio = 0;
-  for (let k = 1; k <= n; k++) if (k === n || gi(tempi[k]) !== gi(tempi[k - 1])) {
-    if (inizio) html += `<i style="left:${pz(inizio - 0.5)}"></i>`;
-    if (k - inizio >= Math.max(2, n / 12)) html += `<span style="left:${pz((inizio + k - 1) / 2)}">${gi(tempi[inizio])}</span>`;
-    inizio = k;
+function griglia_() {
+  const G = Q("griglia"); if (T0 == null || T1 <= T0) { G.innerHTML = ""; return; }
+  const pz = x => ((x - T0) / (T1 - T0) * 100) + "%", gi = x => fmtG.format(new Date(x));
+  let html = "";
+  for (const l of LIVELLI.slice().reverse()) {
+    if (!l.indice) continue;
+    const o = l.oreMs; let seg = "", i0 = 0;
+    for (let k = 1; k <= o.length; k++) if (k === o.length || o[k] - o[k - 1] > 1.5 * l.passo) {
+      seg += `<u style="left:${pz(o[i0])};width:calc(${pz(o[k - 1])} - ${pz(o[i0])} + 2px);background:${l.colore}"></u>`; i0 = k;
+    }
+    html += `<div class="fila${l.on ? "" : " spento"}" title="${l.nome}">${seg}<em>${l.corto}</em></div>`;
   }
-  const adesso = Date.now();
-  if (adesso >= tempi[0] && adesso <= tempi[n - 1]) { let k0 = 0; tempi.forEach((x, k) => { if (x <= adesso) k0 = k; }); html += `<b style="left:${pz(k0)}" title="adesso"></b>`; }
+  // i giorni (mezzanotte italiana) e il segno di adesso
+  let dd = "", g0 = gi(T0), x0 = T0;
+  for (let x = Math.ceil(T0 / 3600e3) * 3600e3; x <= T1 + 1; x += 3600e3) if (gi(x) !== g0) {
+    dd += `<i style="left:${pz(x)}"></i>`;
+    if (x - x0 > 6 * 3600e3) dd += `<span style="left:${pz((x0 + x) / 2)}">${g0}</span>`;
+    g0 = gi(x); x0 = x;
+  }
+  if (T1 - x0 > 6 * 3600e3) dd += `<span style="left:${pz((x0 + T1) / 2)}">${g0}</span>`;
+  html += `<div class="dd">${dd}</div>`;
+  const adesso = Date.now(); if (adesso >= T0 && adesso <= T1) html += `<b class="now" style="left:${pz(adesso)}" title="adesso"></b>`;
+  html += `<b class="qui" id="qui"></b>`;
   G.innerHTML = html;
 }
-function vai(i) {
-  if (!tempi.length) return;
-  i = Math.max(0, Math.min(i, tempi.length - 1));
-  t = tempi[i]; Q("cur").value = i;
+function vaiT(tt, leggero) {
+  if (T0 == null) return;
+  t = Math.max(T0, Math.min(T1, tt));
+  if (!leggero) Q("cur").value = Math.round((t - T0) / PASSO_CUR);
+  const q = Q("qui"); if (q) q.style.left = ((t - T0) / (T1 - T0) * 100) + "%";
   Q("ora").textContent = fmt.format(new Date(t));
   const vis = visibili();
   Q("sotto").textContent = vis.length ? (ecmwf ? "ECMWF 0,1°" + (vis.some(v => v.l.indice.ore[v.k].ecmwf_interpolato) ? " · interpolato" : "") + " · confronto"
     : vis.slice().reverse().map(v => v.l.corto).join(" · ")) + (raffica ? (vis.some(v => cartellaImm(v.l, v.k, v.m)) ? " · raffica" : " · raffica non calcolata per questa emissione") : "") : "nessun modello acceso a quest'ora";
-  campo.disegna(); aggiornaFrecce(); if (sel) bolla();
-  // le immagini dei prossimi istanti, perché lo scorrimento non salti
-  for (let d = 1; d <= 3; d++) if (tempi[i + d] != null) for (const v of visibili(tempi[i + d])) { const ci = cartellaImm(v.l, v.k, v.m); if (ci) immagine(url(v.l, v.k, ci, "png")); }
+  campo.disegna(); aggiornaFrecce(); if (sel && !giroT) bolla();
+  // le immagini delle prossime ore, perché lo scorrimento non salti
+  for (let d = 1; d <= 3; d++) for (const v of visibili(t + d * 3600e3 / 4)) for (const k of [v.a, v.b]) { const ci = cartellaImm(v.l, k, v.m); if (ci) immagine(url(v.l, k, ci, "png")); }
 }
-const indiceOra = () => Math.max(0, tempi.indexOf(t));
+const vai = i => vaiT(tempi[Math.max(0, Math.min(i, tempi.length - 1))]);
 
 // ---- tasti dei livelli ed emissioni
 function tasti() {
@@ -391,24 +450,28 @@ map.on("click", e => { sel = sel ? null : e.latlng; bolla(); });
 Q("sc").innerHTML = SCALA.map(s => `<span style="background:${s[1]}">${s[0]}${s[0] === 32 ? "+" : ""}</span>`).join("") + "<em>nodi</em>";
 function cassetto() { document.documentElement.style.setProperty("--cassetto", (Q("cas").offsetHeight + 4) + "px"); }
 function inquadra(b) { map.fitBounds(b, { paddingTopLeft: [4, 70], paddingBottomRight: [4, Q("cas").offsetHeight + 4] }); }
-Q("zone").innerHTML = ZONE.map((z, k) => `<button data-z="${k}">${z[0]}</button>`).join("");
-document.querySelectorAll("#zone button").forEach(b => b.onclick = () => inquadra(ZONE[+b.dataset.z][1]));
-Q("prima").onclick = () => vai(indiceOra() - 1); Q("dopo").onclick = () => vai(indiceOra() + 1);
-Q("cur").oninput = e => vai(+e.target.value);
-function avvia() {
-  clearInterval(giro);
-  giro = setInterval(() => { const i = indiceOra(); vai(i + 1 >= tempi.length ? 0 : i + 1); }, VELOCITA[vel][1]);
+// ◀ ▶: all'istante vero (di un modello acceso) prima e dopo
+Q("prima").onclick = () => { const p = tempi.filter(x => x < t - 1000).pop(); if (p != null) vaiT(p); };
+Q("dopo").onclick = () => { const p = tempi.find(x => x > t + 1000); if (p != null) vaiT(p); };
+Q("cur").oninput = e => vaiT(T0 + (+e.target.value) * PASSO_CUR, true);
+function passoGiro(ora) {
+  if (!giroT) return;
+  const dt = Math.min(0.25, (ora - ultimoT) / 1000); ultimoT = ora;
+  let tt = t + dt * VELOCITA[vel][1] * 60e3;
+  if (tt > T1) tt = T0;
+  vaiT(tt);
+  giroT = requestAnimationFrame(passoGiro);
 }
 Q("play").onclick = () => {
-  if (giro) { clearInterval(giro); giro = null; Q("play").classList.remove("on"); Q("play").textContent = "▶"; return; }
-  Q("play").classList.add("on"); Q("play").textContent = "❚❚"; avvia();
+  if (giroT) { cancelAnimationFrame(giroT); giroT = null; Q("play").classList.remove("on"); Q("play").textContent = "▶"; if (sel) bolla(); return; }
+  Q("play").classList.add("on"); Q("play").textContent = "❚❚"; ultimoT = performance.now(); giroT = requestAnimationFrame(passoGiro);
 };
-Q("vel").onclick = () => { vel = (vel + 1) % VELOCITA.length; Q("vel").textContent = (VELOCITA[vel][0] === 0.5 ? "½" : VELOCITA[vel][0]) + "×"; if (giro) avvia(); };
+Q("vel").onclick = () => { vel = (vel + 1) % VELOCITA.length; Q("vel").textContent = (VELOCITA[vel][0] === 0.5 ? "½" : VELOCITA[vel][0]) + "×"; };
 Q("em").addEventListener("toggle", cassetto);
 document.querySelectorAll("#campo button").forEach(b => b.onclick = () => {
   raffica = b.dataset.c === "raffica";
   document.querySelectorAll("#campo button").forEach(x => x.setAttribute("aria-pressed", x === b));
-  if (tempi.length) vai(indiceOra());
+  if (T0 != null) vaiT(t);
 });
 addEventListener("resize", () => { cassetto(); posa(); });
 
