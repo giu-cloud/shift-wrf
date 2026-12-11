@@ -17,7 +17,7 @@ on:
     inputs:
       area:
         description: "eolie (1 km), tirreno-sud (3 km), golfo-palermo (1 km), kothon-palermo (333 m)"
-        default: "eolie"
+        default: ""
       corsa:
         description: "AAAAMMGG_HH; vuoto = l'ultima corsa intera"
         default: ""
