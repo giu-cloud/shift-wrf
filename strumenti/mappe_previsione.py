@@ -26,10 +26,10 @@ FINESTRE = {
     "eolie": {"riq": (38.06, 39.03, 14.16, 15.54), "ris": "1km", "nome": "Phoenician 1 km", "px_km": 8.0, "freccia_km": 5.0},
     # dal 10/12 il 3 km di ogni giorno è quello che gira insieme al 1 km del golfo (area di calcolo tirreno-sud-palermo)
     "tirreno-sud": {"riq": (36.6, 39.05, 11.75, 15.75), "ris": "3km", "nome": "Phoenician 3 km", "px_km": 3.0, "freccia_km": 9.0,
-                    "dati": "tirreno-sud-palermo", "pezzi": 6},
+                    "dati": "tirreno-sud-palermo", "pezzi": 5},
     # 9/12/2026: il 1 km sul golfo di Palermo, innestato nel 3 km largo (area di calcolo tirreno-sud-palermo)
     "golfo-palermo": {"riq": (37.97, 38.44, 12.99, 13.70), "ris": "1km", "nome": "Phoenician 1 km", "px_km": 8.0, "freccia_km": 3.0,
-                      "dati": "tirreno-sud-palermo", "pezzi": 6},
+                      "dati": "tirreno-sud-palermo", "pezzi": 5},
     # Kothon a 333 m sul golfo (area di calcolo palermo, terzo dominio), per la regata del 13/12
     "kothon-palermo": {"riq": (38.045, 38.228, 13.295, 13.585), "ris": "333m", "nome": "Kothon 333 m", "px_km": 24.0, "freccia_km": 1.0,
                        "dati": "palermo", "pezzi": 2},
