@@ -83,7 +83,7 @@ input[type=range]{width:100%;margin:8px 0 2px;accent-color:#14171c}
   <input type="range" id="cur" min="0" max="0" value="0" aria-label="Ora">
   <div id="griglia"></div>
   <details id="em"><summary id="emsum">Emissioni</summary><div id="emlv"></div>
-    <div class="nota">Si accendono e si spengono dai tasti in alto a destra: il più fine sta sopra, intorno resta il più largo. ECMWF, se acceso, va sopra tutto per il confronto (ogni 3 ore; le ore in mezzo sono interpolate). Tocca la carta: adesso, tra 1 e tra 2 ore, in nodi. Modello sperimentale, non verificato.</div>
+    <div class="nota">Un modello per volta, dai tasti in alto a destra; la griglia sotto il cursore mostra quali ore copre ognuno. ECMWF, se acceso, va sopra per il confronto (ogni 3 ore; le ore in mezzo sono interpolate). Tocca la carta: adesso, tra 1 e tra 2 ore, in nodi. Modello sperimentale, non verificato.</div>
   </details>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -119,7 +119,7 @@ const fmtCalc = new Intl.DateTimeFormat("it-IT", { weekday: "short", day: "numer
 const ms = s => new Date(s).getTime();
 
 let T0 = null, T1 = null, giroT = null, ultimoT = 0, tempi = [], t = null, ecmwf = false, raffica = false, sel = null, giro = null, vel = 0;
-for (const l of LIVELLI) Object.assign(l, { on: true, indice: null, cartella: "", corse: [], passo: 3600e3, mappa: new Map() });
+for (const l of LIVELLI) Object.assign(l, { on: l.k === "kothon-golfo", indice: null, cartella: "", corse: [], passo: 3600e3, mappa: new Map() });
 
 const map = L.map("map", { zoomControl: false, attributionControl: true, zoomSnap: 0.25 });
 L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", { maxZoom: 14, attribution: "© OpenStreetMap, © CARTO · rilievo Copernicus GLO-30" }).addTo(map);
@@ -349,7 +349,7 @@ function vaiT(tt, leggero) {
   Q("ora").textContent = fmt.format(new Date(t));
   const vis = visibili();
   Q("sotto").textContent = vis.length ? (ecmwf ? "ECMWF 0,1°" + (vis.some(v => v.l.indice.ore[v.k].ecmwf_interpolato) ? " · interpolato" : "") + " · confronto"
-    : vis.slice().reverse().map(v => v.l.corto).join(" · ")) + (raffica ? (vis.some(v => cartellaImm(v.l, v.k, v.m)) ? " · raffica" : " · raffica non calcolata per questa emissione") : "") : "nessun modello acceso a quest'ora";
+    : vis.slice().reverse().map(v => v.l.corto).join(" · ")) + (raffica ? (vis.some(v => cartellaImm(v.l, v.k, v.m)) ? " · raffica" : " · raffica non calcolata per questa emissione") : "") : (attivi()[0] ? attivi()[0].nome + " non copre quest'ora" : "nessun modello acceso");
   campo.disegna(); aggiornaFrecce(); if (sel && !giroT) bolla();
   // le immagini delle prossime ore, perché lo scorrimento non salti
   for (let d = 1; d <= 3; d++) for (const v of visibili(t + d * 3600e3 / 4)) for (const k of [v.a, v.b]) { const ci = cartellaImm(v.l, k, v.m); if (ci) immagine(url(v.l, k, ci, "png")); }
@@ -363,7 +363,7 @@ function tasti() {
     `<button class="ec" data-k="ecmwf" aria-pressed="${ecmwf}">ECMWF (confronto)</button>`;
   document.querySelectorAll("#strati button").forEach(b => b.onclick = () => {
     if (b.dataset.k === "ecmwf") ecmwf = !ecmwf;
-    else { const l = LIVELLI.find(x => x.k === b.dataset.k); l.on = !l.on; }
+    else { for (const l of LIVELLI) l.on = l.k === b.dataset.k; }   // un modello per volta (Giano 11/12 sera)
     tasti(); rifaiTempi();
   });
 }
@@ -480,6 +480,7 @@ addEventListener("resize", () => { cassetto(); posa(); });
   const q = new URLSearchParams(location.search).get("area");
   inquadra(q === "tirreno-sud" ? ZONE[5][1] : ZONE[0][1]);
   await Promise.all(LIVELLI.map(carica));
+  if (!attivi().length) { const f = LIVELLI.filter(l => l.indice).pop(); if (f) f.on = true; }
   tasti(); emissioni(); rifaiTempi();
 })();
 </script>
