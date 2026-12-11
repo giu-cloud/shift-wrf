@@ -117,6 +117,7 @@ const fmtOra = new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-di
 const fmtG = new Intl.DateTimeFormat("it-IT", { weekday: "short", day: "numeric", month: "numeric", timeZone: "Europe/Rome" });
 const fmtCalc = new Intl.DateTimeFormat("it-IT", { weekday: "short", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
 const ms = s => new Date(s).getTime();
+const fmtCorsa = c => { const d = new Date(c); return d.toLocaleString("it-IT", { timeZone: "UTC", weekday: "short", day: "numeric", month: "numeric" }) + " " + String(d.getUTCHours()).padStart(2, "0") + " UTC"; };
 
 let T0 = null, T1 = null, giroT = null, ultimoT = 0, tempi = [], t = null, ecmwf = false, raffica = false, sel = null, giro = null, vel = 0;
 for (const l of LIVELLI) Object.assign(l, { on: l.k === "kothon-golfo", indice: null, cartella: "", corse: [], passo: 3600e3, mappa: new Map() });
@@ -146,7 +147,9 @@ const attivi = () => LIVELLI.filter(l => l.on && l.indice);
 const modelloDi = (l, k) => (ecmwf && l.indice.ore[k].ecmwf) ? "ecmwf" : "phoenician";
 // la cartella delle immagini: vento o raffica (Giano 11/12); i valori (json) stanno sempre con il vento
 const cartellaImm = (l, k, m) => !raffica ? m : (m === "ecmwf" ? (l.indice.ore[k].ecmwf_raffica ? "ecmwf_raffica" : null) : (l.indice.ore[k].raffica ? "raffica" : null));
-const url = (l, k, m, est) => `${BASE}${l.k}/${l.cartella}${m}/${l.indice.ore[k].file}.${est}?v=${encodeURIComponent(l.indice.fatto || "")}`;
+// ogni ora sa da quale emissione viene (nella vista «la più recente per ogni ora» le emissioni si mescolano)
+const url = (l, k, m, est) => { const o = l.indice.ore[k]; return `${BASE}${l.k}/${o.cartella ?? l.cartella}${m}/${o.file}.${est}?v=${encodeURIComponent(o.v ?? l.indice.fatto ?? "")}`; };
+const conf = (l, k) => l.indice.ore[k].conf || l.indice.confini;
 const scatola = l => l.indice.dati || l.indice.confini;
 const immagini = new Map();
 function immagine(u) {
@@ -192,15 +195,17 @@ const Tela = L.Layer.extend({
 });
 const rett = b => { const a = map.latLngToContainerPoint([b[1][0], b[0][1]]), z = map.latLngToContainerPoint([b[0][0], b[1][1]]); return [a.x, a.y, z.x - a.x, z.y - a.y]; };
 // dove un livello ha i dati: dalla trasparenza di una sua immagine, una volta per emissione
-function maschera(l, im) {
-  if (l._mk && l._mk.id === l.cartella + l.indice.fatto) return l._mk.c;
+function maschera(l, im, k) {
+  const o = l.indice.ore[k], id = (o.cartella ?? l.cartella) + (o.v ?? l.indice.fatto);
+  l._mk = l._mk || {};
+  if (l._mk[id]) return l._mk[id];
   if (!im.complete || !im.naturalWidth) return null;
   const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
   const x = c.getContext("2d"); x.drawImage(im, 0, 0);
   const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
   for (let i = 3; i < p.length; i += 4) p[i] = p[i] > 0 ? 255 : 0;
   x.putImageData(d, 0, 0);
-  l._mk = { id: l.cartella + l.indice.fatto, c };
+  l._mk[id] = c;
   return c;
 }
 // tela d'appoggio per la dissolvenza (non più grande dello schermo: oltre si usa l'immagine più vicina)
@@ -219,9 +224,9 @@ const campo = new Tela("campo", (x) => {
     const ia = immagine(url(l, a, ca, "png")), ib = immagine(url(l, b, cb, "png"));
     const okA = ia.complete && ia.naturalWidth, okB = ib.complete && ib.naturalWidth;
     // sotto questo livello si toglie il più largo esattamente dove questo ha i dati (la sua maschera)
-    const ma = maschera(l, okA ? ia : ib);
-    if (ma) { x.globalCompositeOperation = "destination-out"; x.drawImage(ma, ...rett(l.indice.confini)); x.globalCompositeOperation = "source-over"; }
-    const r = rett(l.indice.confini);
+    const ma = maschera(l, okA ? ia : ib, okA ? a : b);
+    if (ma) { x.globalCompositeOperation = "destination-out"; x.drawImage(ma, ...rett(conf(l, okA ? a : b))); x.globalCompositeOperation = "source-over"; }
+    const r = rett(conf(l, a));
     if (okA && okB && w > 0) {
       // dissolvenza fra le due ore, su una tela a parte perché i colori trasparenti non si sommino
       const o = fuori(Math.ceil(Math.abs(r[2])), Math.ceil(Math.abs(r[3])));
@@ -349,7 +354,7 @@ function vaiT(tt, leggero) {
   Q("ora").textContent = fmt.format(new Date(t));
   const vis = visibili();
   Q("sotto").textContent = vis.length ? (ecmwf ? "ECMWF 0,1°" + (vis.some(v => v.l.indice.ore[v.k].ecmwf_interpolato) ? " · interpolato" : "") + " · confronto"
-    : vis.slice().reverse().map(v => v.l.corto).join(" · ")) + (raffica ? (vis.some(v => cartellaImm(v.l, v.k, v.m)) ? " · raffica" : " · raffica non calcolata per questa emissione") : "") : (attivi()[0] ? attivi()[0].nome + " non copre quest'ora" : "nessun modello acceso");
+    : vis.slice().reverse().map(v => { const o = v.l.indice.ore[v.k]; return v.l.corto + (o.corsa ? " · dati ECMWF " + fmtCorsa(o.corsa) : ""); }).join(" · ")) + (raffica ? (vis.some(v => cartellaImm(v.l, v.k, v.m)) ? " · raffica" : " · raffica non calcolata per questa emissione") : "") : (attivi()[0] ? attivi()[0].nome + " non copre quest'ora" : "nessun modello acceso");
   campo.disegna(); aggiornaFrecce(); if (sel && !giroT) bolla();
   // le immagini delle prossime ore, perché lo scorrimento non salti
   for (let d = 1; d <= 3; d++) for (const v of visibili(t + d * 3600e3 / 4)) for (const k of [v.a, v.b]) { const ci = cartellaImm(v.l, k, v.m); if (ci) immagine(url(v.l, k, ci, "png")); }
@@ -373,7 +378,7 @@ function emissioni() {
   Q("emlv").innerHTML = LIVELLI.slice().reverse().filter(l => l.indice).map(l => {
     const vecchia = (Date.now() - ms(l.indice.corsa)) / 864e5 > 1.5;
     const sc = l.corse.length > 1
-      ? `<select data-k="${l.k}">${l.corse.map((c, n) => `<option value="${c.corsa_id}" ${c.corsa_id === l.cartella.slice(0, -1) ? "selected" : ""}>${n ? "" : "ultima · "}ECMWF ${new Date(c.corsa).toLocaleString("it-IT", itC)} ${c.corsa_id.slice(9)} UTC</option>`).join("")}</select>`
+      ? `<select data-k="${l.k}"><option value="" ${l.scelta === "" ? "selected" : ""}>la più recente per ogni ora</option>${l.corse.map((c, n) => `<option value="${c.corsa_id}" ${c.corsa_id === l.scelta ? "selected" : ""}>${n ? "solo " : "solo l'ultima · "}ECMWF ${new Date(c.corsa).toLocaleString("it-IT", itC)} ${c.corsa_id.slice(9)} UTC</option>`).join("")}</select>`
       : `<span>${testo(l)}</span>`;
     return `<div class="lv"><b>${l.nome}</b>${sc}<small class="${vecchia ? "vecchia" : ""}">dati ${testo(l)} · calcolata ${l.indice.fatto ? fmtCalc.format(new Date(l.indice.fatto)) : "?"}${vecchia ? " · vecchia" : ""}</small></div>`;
   }).join("");
@@ -384,7 +389,7 @@ function emissioni() {
 async function carica(l) {
   try {
     const c = await fetch(BASE + l.k + "/corse.json", { cache: "no-store" });
-    if (c.ok) { l.corse = await c.json(); if (l.corse.length) return cambiaCorsa(l, l.corse[0].corsa_id, true); }
+    if (c.ok) { l.corse = await c.json(); if (l.corse.length) return cambiaCorsa(l, "", true); }
     const r = await fetch(BASE + l.k + "/indice.json", { cache: "no-store" });   // la disposizione di prima, senza cartelle
     if (r.ok) { l.indice = await r.json(); l.cartella = ""; passo(l); }
   } catch (e) { /* il livello resta spento */ }
@@ -394,11 +399,34 @@ function passo(l) {
   for (let k = 1; k < o.length; k++) p = Math.min(p, ms(o[k].ora) - ms(o[k - 1].ora));
   l.passo = isFinite(p) ? p : 3600e3;
 }
+async function indiceDi(l, id) {
+  l.indici = l.indici || {};
+  if (!l.indici[id]) {
+    const r = await fetch(`${BASE}${l.k}/${id}/indice.json`, { cache: "no-store" });
+    l.indici[id] = r.ok ? await r.json() : null;
+  }
+  return l.indici[id];
+}
+// Giano 11/12 notte: «la più recente per ogni ora» — ogni ora presa dall'emissione più fresca che la copre,
+// così non ci sono buchi quando l'ultima emissione non arriva fino a domenica
 async function cambiaCorsa(l, id, primaVolta) {
   try {
-    const r = await fetch(`${BASE}${l.k}/${id}/indice.json`, { cache: "no-store" });
-    if (!r.ok) return;
-    l.indice = await r.json(); l.cartella = id + "/"; passo(l);
+    if (id === "") {
+      const ids = l.corse.map(c => c.corsa_id);   // dalla più recente
+      const ind = await Promise.all(ids.map(x => indiceDi(l, x).catch(() => null)));
+      const ore = new Map();
+      for (let n = ids.length - 1; n >= 0; n--) {   // dalla più vecchia: la più recente sovrascrive
+        const I = ind[n]; if (!I) continue;
+        for (const o of I.ore) if (ms(o.ora) >= Date.now() - 864e5) ore.set(ms(o.ora), { ...o, cartella: ids[n] + "/", v: I.fatto, conf: I.confini, corsa: I.corsa, corsa_id: ids[n] });
+      }
+      const base = ind.find(x => x); if (!base) return;
+      l.indice = { ...base, ore: [...ore.entries()].sort((a, b) => a[0] - b[0]).map(e => e[1]), composto: true };
+      l.cartella = ""; l.scelta = "";
+    } else {
+      const I = await indiceDi(l, id); if (!I) return;
+      l.indice = I; l.cartella = id + "/"; l.scelta = id;
+    }
+    passo(l);
   } catch (e) { return; }
   if (!primaVolta) { emissioni(); rifaiTempi(); }
 }
