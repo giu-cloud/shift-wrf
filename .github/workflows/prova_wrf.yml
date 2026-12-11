@@ -54,6 +54,7 @@ on:
         default: "0"
 permissions:
   contents: write
+  actions: write
 
 jobs:
   prova:
@@ -154,6 +155,10 @@ jobs:
           [ "${INIZIO:-0}" != "0" ] && etichetta="${AREA}_${CORSA}_h${INIZIO}_inv-${INVILUPPO}_${MAXDOM}dom"
           python strumenti/wrf_grib.py lavoro/uscite lavoro/grib "$etichetta" "${{ inputs.domini_grib || '2,3' }}" "${{ inputs.avvio_grib || '0' }}" && cp lavoro/grib/resoconto.md lavoro/registri/grib.md
           gh release upload prove-grib lavoro/grib/*.grb2 --clobber || true
+          # 11/12: i lanci fatti con il GITHUB_TOKEN non fanno partire workflow_run, e GitHub salta gli orari:
+          # le mappe e l'indice per Shift si chiedono da qui (tutte le aree; quelle già fatte si saltano)
+          gh workflow run mappe_previsione.yml --ref main || true
+          gh workflow run ultima.yml --ref main || true
       - name: Uscite di WRF
         if: always() && inputs.analisi == ''
         uses: actions/upload-artifact@v4
