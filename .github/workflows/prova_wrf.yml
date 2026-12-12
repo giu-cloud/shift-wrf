@@ -4,7 +4,7 @@ name: Prova WRF
 # chiesto, metgrid, real, wrf), la velocità vera e un controllo delle uscite.
 # Registri nel ramo "sonde", cartella prove/; uscite come artefatto per 14 giorni.
 
-run-name: "Prova WRF · ${{ inputs.area || 'eolie' }} · corsa ${{ inputs.corsa }} +${{ inputs.inizio || '0' }} · ${{ inputs.ore }} h · ${{ inputs.max_dom }} dom · inviluppo ${{ inputs.inviluppo || 'no' }} · grib ${{ inputs.grib || 'no' }}"
+run-name: "Prova WRF · ${{ inputs.area || 'eolie' }} · corsa ${{ inputs.corsa }} +${{ inputs.inizio || '0' }} · ${{ inputs.ore }} h · ${{ inputs.max_dom }} dom · inviluppo ${{ inputs.inviluppo || 'no' }} · grib ${{ inputs.grib || 'no' }}${{ inputs.macchina && inputs.macchina != 'github' && format(' · noleggio {0}', inputs.macchina) || '' }}"
 
 on:
   workflow_dispatch:
@@ -130,6 +130,13 @@ jobs:
         if: env.MACCHINA != 'github'
         run: |
           # 12/12 (Giano, C1.1): prova di costo. La macchina si crea qui e si distrugge nel passo finale, sempre.
+          # 12/12 (Giano: "non voglio un conto per 20 accensioni fallite"): ogni accensione si paga almeno un'ora.
+          # Tetto: 3 accensioni in 24 ore e 8 in tutto; oltre, la macchina non si crea e il lavoro si ferma qui.
+          n24=$(gh run list -R "$GITHUB_REPOSITORY" --workflow prova_wrf.yml --limit 200 --json displayTitle,createdAt \
+            -q "[.[] | select(.displayTitle | test(\"noleggio\")) | select(.createdAt > \"$(date -u -d '24 hours ago' +%FT%TZ)\")] | length")
+          ntot=$(gh run list -R "$GITHUB_REPOSITORY" --workflow prova_wrf.yml --limit 500 --json displayTitle -q '[.[] | select(.displayTitle | test("noleggio"))] | length')
+          echo "accensioni a noleggio (compresa questa): $n24 nelle ultime 24 ore, $ntot in tutto"
+          [ "$n24" -le 3 ] && [ "$ntot" -le 8 ] || { echo "TETTO DELLE ACCENSIONI RAGGIUNTO: nessuna macchina creata"; exit 1; }
           python strumenti/hetzner.py crea "$MACCHINA" "gh-${{ github.run_id }}" > ip.txt
           IP=$(cat ip.txt); echo "IP=$IP" >> "$GITHUB_ENV"
           S="ssh -i chiave -o StrictHostKeyChecking=no -o ServerAliveInterval=60 root@$IP"
