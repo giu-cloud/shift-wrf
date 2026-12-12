@@ -78,10 +78,13 @@ def uv(istanti, t, lat, lon):
     return out
 
 
-# La scala di Shift (MapColors.wind, Giano 9/12: "come quando su Shift uso Compare"): nodi e colori
-SCALA_SHIFT = [(0, (0x7F, 0xB2, 0xE5)), (5, (0x4C, 0xAF, 0x50)), (10, (0xC0, 0xCA, 0x33)), (15, (0xFF, 0xB3, 0x00)),
-               (20, (0xFF, 0x70, 0x43)), (25, (0xE5, 0x39, 0x35)), (32, (0x8E, 0x24, 0xAA))]
-ALFA_MARE, ALFA_TERRA = 150, 40  # come Shift sul mare (0,55-0,6); sulla terra appena un velo, il rilievo si vede
+# La scala di Windy (Giano 12/12: "la scala a cui sono abituati tutti"); in Windy è in m/s, qui in nodi
+_WINDY_MS = [(0, (98, 113, 183)), (1, (57, 97, 159)), (3, (74, 148, 169)), (5, (77, 141, 123)), (7, (83, 165, 83)),
+             (9, (53, 159, 53)), (11, (167, 157, 81)), (13, (159, 127, 58)), (15, (161, 108, 92)), (17, (129, 58, 78)),
+             (19, (175, 80, 136)), (21, (117, 74, 147)), (24, (109, 97, 163)), (27, (68, 105, 141)), (29, (92, 144, 152)),
+             (36, (125, 68, 165))]
+SCALA_SHIFT = [(ms * 1.943844, col) for ms, col in _WINDY_MS]  # nome rimasto: la usano anche le altre funzioni
+ALFA_MARE, ALFA_TERRA = 205, 40  # 12/12: più pieno, i colori di Windy si leggono veri  # come Shift sul mare (0,55-0,6); sulla terra appena un velo, il rilievo si vede
 
 
 def terra_fine(lat, lon):
