@@ -65,7 +65,7 @@ def crea(tipo, nome):
         s = chiama("GET", f"/servers/{sid}")["server"]
         if s["status"] == "running":
             print(s["public_net"]["ipv4"]["ip"])
-            print(f"creata {nome} ({tipo}) a {s['datacenter']['location']['name']}", file=sys.stderr)
+            print(f"creata {nome} ({tipo}) a {(s.get('datacenter') or s.get('location') or {}).get('name', '?') if isinstance(s.get('datacenter') or s.get('location'), dict) else '?'}", file=sys.stderr)
             return
         time.sleep(5)
     sys.exit("la macchina non si è accesa in 7 minuti (la cancella il passo finale)")
