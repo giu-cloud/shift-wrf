@@ -101,6 +101,8 @@ jobs:
           RE=0p1; if [ "$d" -lt 20261021 ]; then RE=0p25; ARCHIVIO=no; fi
           { [ "$ARCHIVIO" = si ] && gh release download "ecmwf-${d:0:4}-${d:4:2}" -p "ecmwf_0p1_${CORSA}z.grib2" -D lavoro; } || \
             for n in 1 2 3 4 5 6 7 8 9; do
+              # 12/12 (Giano: dati più freschi): prima il sito ECMWF, che esce 1-2 ore prima e non resta a metà; poi la copia Google
+              python strumenti/archivio_ecmwf.py corsa "$CORSA" lavoro --risoluzione $RE --passi "0,$passi" --fonte portale && break
               python strumenti/archivio_ecmwf.py corsa "$CORSA" lavoro --risoluzione $RE --passi "0,$passi" --fonte google && break
               echo "ECMWF $CORSA non ancora completo: riprovo tra 10 minuti ($n di 9)"; sleep 600
             done
