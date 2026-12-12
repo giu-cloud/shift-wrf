@@ -34,6 +34,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#cfe3ec;font:15px/1.4 
 .bolla i{display:block;font-style:normal;font-size:10.5px;color:#ffcf8a;font-variant-numeric:tabular-nums}
 .bolla small{display:flex;align-items:center;justify-content:center;gap:2px;font-size:9.5px;opacity:.9;font-variant-numeric:tabular-nums}
 .bolla svg{width:12px;height:12px}
+.bolla.b2{align-items:center}.bolla .ora0 b{font-size:26px}.bolla .ora0 i{font-size:11.5px}.bolla .poi{display:flex;gap:6px;border-left:1px solid rgba(255,255,255,.18);padding-left:8px}.bolla .poi div{min-width:28px}.bolla .poi b{font-size:13px}.bolla .poi em{font-size:9px}
 .bolla .nome{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:10px;color:#14171c;text-shadow:0 0 3px #fff,0 0 3px #fff}
 .pt{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border:2px solid #14171c;border-radius:50%;background:rgba(255,255,255,.5)}
 #cas{position:fixed;left:0;right:0;bottom:0;z-index:900;background:rgba(253,253,251,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:18px 18px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.18);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
@@ -347,7 +348,8 @@ function passoParticelle(ts) {
   for (const p of particelle) {
     const ll = map.containerPointToLatLng([p.x, p.y]), v = ventoIn(ll.lat, ll.lng);
     if (!v || ++p.eta > 90) { Object.assign(p, nuova(sz, false)); continue; }
-    const nx = p.x + v[0] * k * 2.2, ny = p.y - v[1] * k * 2.2;
+    const f = 0.05 * dt / 16;   // Giano 12/12: proporzionale ai nodi, più lente: 5 nodi ~15 px/s, 20 nodi ~60
+    const nx = p.x + v[0] * f, ny = p.y - v[1] * f;
     const c = coloreNodi(Math.hypot(v[0], v[1])).map(q => Math.round(q + (255 - q) * 0.75));
     pcx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},0.92)`;
     pcx.beginPath(); pcx.moveTo(p.x, p.y); pcx.lineTo(nx, ny); pcx.stroke();
@@ -518,17 +520,22 @@ async function bolla() {
   const dentro = v => { const b = scatola(v.l); return sel.lat >= b[0][0] && sel.lat <= b[1][0] && sel.lng >= b[0][1] && sel.lng <= b[1][1]; };
   const v0 = visibili().filter(dentro).pop();
   if (!v0) { sel = null; BL.style.display = "none"; return; }
-  const col = [];
-  for (const [dh, et] of [[0, null], [1, "+1 h"], [2, "+2 h"]]) {
+  // Giano 12/12: in grande il campo scelto (vento o raffica) con l'altro sotto; poi le prossime 4 ore, piccole
+  const vals = [];
+  for (let dh = 0; dh <= 4; dh++) {
     const tt = t + dh * 3600e3, k = frame(v0.l, tt);
     if (k < 0) continue;
     const m = modelloDi(v0.l, k); if (ecmwf && m !== "ecmwf") continue;
     const v = valore(await griglia(url(v0.l, k, m, "json")), sel);
-    if (!v) continue;
-    col.push(`<div><em>${et || fmtOra.format(new Date(tt))}</em><b>${v.n}</b>${v.r != null ? `<i>raff. ${v.r}</i>` : ""}<small>${freccia(v.d)}${String(v.d).padStart(3, "0")}° ${quarto(v.d)}</small></div>`);
+    if (v) vals.push({ dh, tt, v });
   }
-  if (!col.length) { sel = null; BL.style.display = "none"; return; }
-  BL.innerHTML = `<div class="pt"></div><div class="bolla"><span class="nome">${ecmwf ? "ECMWF 0,1°" : v0.l.nome} · nodi</span>${col.join("")}</div>`;
+  if (!vals.length || vals[0].dh !== 0) { sel = null; BL.style.display = "none"; return; }
+  const grande = v => raffica && v.r != null ? v.r : v.n, altro = v => raffica ? `vento ${v.n}` : (v.r != null ? `raffica ${v.r}` : "");
+  const v = vals[0].v;
+  const dopo = vals.slice(1).map(({ dh, v }) => `<div><em>+${dh} h</em><b>${grande(v)}</b><small>${freccia(v.d)}</small></div>`).join("");
+  BL.innerHTML = `<div class="pt"></div><div class="bolla b2"><span class="nome">${ecmwf ? "ECMWF 0,1°" : v0.l.nome} · nodi</span>`
+    + `<div class="ora0"><em>${raffica ? "raffica" : "vento"} · ${fmtOra.format(new Date(t))}</em><b>${grande(v)}</b><i>${altro(v)}</i><small>${freccia(v.d)}${String(v.d).padStart(3, "0")}° ${quarto(v.d)}</small></div>`
+    + (dopo ? `<div class="poi">${dopo}</div>` : "") + `</div>`;
   BL.style.display = "block"; posa();
 }
 function posa() {
