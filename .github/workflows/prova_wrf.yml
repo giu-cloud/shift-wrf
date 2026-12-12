@@ -92,13 +92,15 @@ jobs:
           # Un'area più grande del Tirreno dice il suo riquadro in aree/<area>/riquadro_ecmwf ("sud nord ovest est"):
           # allora l'archivio (ritagliato sul Tirreno) non basta e si scarica tutto da Google.
           if [ -f "aree/$AREA/riquadro_ecmwf" ]; then export RIQUADRO_ECMWF="$(cat aree/$AREA/riquadro_ecmwf)"; ARCHIVIO=no; else ARCHIVIO=si; fi
+          # 12/12 (giornate passate, Roma per Tutti): prima del 21/10/2026 la copia Google ha solo lo 0,25°
+          RE=0p1; if [ "$d" -lt 20261021 ]; then RE=0p25; ARCHIVIO=no; fi
           { [ "$ARCHIVIO" = si ] && gh release download "ecmwf-${d:0:4}-${d:4:2}" -p "ecmwf_0p1_${CORSA}z.grib2" -D lavoro; } || \
             for n in 1 2 3 4 5 6 7 8 9; do
-              python strumenti/archivio_ecmwf.py corsa "$CORSA" lavoro --risoluzione 0p1 --passi "0,$passi" --fonte google && break
+              python strumenti/archivio_ecmwf.py corsa "$CORSA" lavoro --risoluzione $RE --passi "0,$passi" --fonte google && break
               echo "ECMWF $CORSA non ancora completo: riprovo tra 10 minuti ($n di 9)"; sleep 600
             done
-          test -s "lavoro/ecmwf_0p1_${CORSA}z.grib2" || { echo "ECMWF $CORSA non disponibile"; exit 1; }
-          python strumenti/intermedi.py "lavoro/ecmwf_0p1_${CORSA}z.grib2" lavoro/intermedi "$passi"
+          test -s "lavoro/ecmwf_${RE}_${CORSA}z.grib2" || { echo "ECMWF $CORSA non disponibile"; exit 1; }
+          python strumenti/intermedi.py "lavoro/ecmwf_${RE}_${CORSA}z.grib2" lavoro/intermedi "$passi"
           rm -f lavoro/*.grib2
           echo "T0=$(date -u -d "${d} ${CORSA#*_}:00 +${INIZIO} hours" +%Y-%m-%d_%H)" >> "$GITHUB_ENV"
           echo "T1=$(date -u -d "${d} ${CORSA#*_}:00 +${ultimo} hours" +%Y-%m-%d_%H)" >> "$GITHUB_ENV"
