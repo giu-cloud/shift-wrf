@@ -91,7 +91,8 @@ def ecmwf_025(corsa, passo):
 def mappa(ax, est):
     ax.set_extent(est, ccrs.PlateCarree())
     ax.add_feature(cf.NaturalEarthFeature("physical", "land", "10m"), facecolor="#d9d4c7", edgecolor="none", zorder=2, alpha=0.0)
-    ax.coastlines("10m", linewidth=0.7, color="#1b1b1b", zorder=4)
+    ax.add_feature(cf.NaturalEarthFeature("physical", "coastline", "10m"), facecolor="none", edgecolor="#1b1b1b", linewidth=0.7, zorder=4)
+    ax.add_feature(cf.NaturalEarthFeature("physical", "minor_islands_coastline", "10m"), facecolor="none", edgecolor="#1b1b1b", linewidth=0.7, zorder=4)
 
 
 def percorso(ax, nomi=True, z=6):
@@ -116,9 +117,9 @@ def frecce(ax, lon, lat, u, v, passo, z=5):
 
 
 def firma(fig, testo):
-    fig.text(0.012, 0.012, testo, fontsize=8, color="#333", ha="left", va="bottom")
-    fig.text(0.988, 0.012, "Phoenician Forecast · modello sperimentale", fontsize=9, color="#111",
-             ha="right", va="bottom", weight="bold")
+    fig.text(0.012, 0.035, testo, fontsize=7.5, color="#333", ha="left", va="bottom")
+    fig.text(0.012, 0.008, "Phoenician Forecast · modello sperimentale", fontsize=9, color="#111",
+             ha="left", va="bottom", weight="bold")
 
 
 def barra(fig, ax):
@@ -131,7 +132,7 @@ def barra(fig, ax):
 ora = lambda t: (t + dt.timedelta(hours=2)).strftime("%a %d/%m %H:%M").replace("Sat", "sab").replace("Sun", "dom")
 
 f3 = glob.glob(os.path.join(ENT, "phoenician_rpt-ventotene_*_3km.grb2"))[0]
-f1 = glob.glob(os.path.join(ENT, "phoenician_rpt-ventotene_*_1km.grb2"))[0]
+f1 = glob.glob(os.path.join(ENT, "phoenician_rpt-napoli_*_1km.grb2"))[0]
 c3, la3, lo3, rif = leggi(f3)
 c1, la1, lo1, _ = leggi(f1)
 corsa = rif.strftime("%Y%m%d_") + f"{rif.hour:02d}"
@@ -157,13 +158,15 @@ fig.savefig(os.path.join(USC, "rpt_percorso_3km.png"))
 plt.close(fig)
 
 # 2) 1 km attorno a Ventotene contro ECMWF 0,25° alla stessa ora
-t_c = min(tempi1, key=lambda t: abs((t - t_im).total_seconds()))
-t_c = t_c.replace(minute=0)
-passo_ec = int((t_c - dt.datetime.strptime(corsa_ec, "%Y%m%d_%H")).total_seconds() // 3600)
-passo_ec -= passo_ec % 3
-t_c = dt.datetime.strptime(corsa_ec, "%Y%m%d_%H") + dt.timedelta(hours=passo_ec)
+corsa_ec1 = "_".join(os.path.basename(f1).split("_")[2:4])
+r1 = dt.datetime.strptime(corsa_ec1, "%Y%m%d_%H")
+# l'ora (multiplo di 3 della corsa) con più vento medio nel 1 km
+cand = [t for t in tempi1 if t.minute == 0 and int((t - r1).total_seconds() // 3600) % 3 == 0]
+t_c = max(cand, key=lambda t: np.nanmean(np.hypot(c1[("10u", t)], c1[("10v", t)])))
+passo_ec = int((t_c - r1).total_seconds() // 3600)
+corsa_ec = corsa_ec1
 ue, ve, lae, loe = ecmwf_025(corsa_ec, passo_ec)
-E1 = [12.82, 13.56, 40.65, 41.05]
+E1 = [float(lo1.min()), float(lo1.max()), float(la1.min()), float(la1.max())]
 fig = plt.figure(figsize=(12, 5.6), dpi=150)
 for i, (tit, lo_, la_, u_, v_, pa) in enumerate([
         ("ECMWF 0,25° (≈ 25 km)", loe, lae, ue, ve, 1),
@@ -175,16 +178,16 @@ for i, (tit, lo_, la_, u_, v_, pa) in enumerate([
     frecce(ax, lo_, la_, u_, v_, pa)
     percorso(ax, nomi=False)
     for n, la, lo in PERCORSO:
-        if n == "Ventotene":
-            ax.text(lo + 0.01, la - 0.03, "cancello Ventotene–S. Stefano", fontsize=8, transform=ccrs.PlateCarree(), zorder=9,
+        if E1[0] < lo < E1[1] and E1[2] < la < E1[3] and n != "Torre del Greco":
+            ax.text(lo + 0.01, la + 0.012, n, fontsize=8, transform=ccrs.PlateCarree(), zorder=9,
                     bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.8))
     ax.set_title(tit, fontsize=11, loc="left")
 fig.suptitle(f"Stesso istante, stessa scala: {ora(t_c)} (ora italiana)", x=0.02, ha="left", fontsize=12)
-cax = fig.add_axes([0.25, 0.09, 0.5, 0.025])
+cax = fig.add_axes([0.25, 0.115, 0.5, 0.025])
 cb = fig.colorbar(plt.cm.ScalarMappable(norm=NORM, cmap=CMAP), cax=cax, orientation="horizontal")
 cb.set_label("vento a 10 m (nodi)", fontsize=8.5)
 firma(fig, f"Dati di prova (aprile 2026), corsa ECMWF {corsa_ec.replace('_', ' ')} UTC. Fonti: ECMWF open data, Copernicus DEM, ESA WorldCover.")
-fig.savefig(os.path.join(USC, "rpt_ventotene_1km_vs_ecmwf.png"))
+fig.savefig(os.path.join(USC, "rpt_napoli_1km_vs_ecmwf.png"))
 plt.close(fig)
 
 # 3) video: il 3 km sul percorso, ore interpolate (8 fotogrammi per ora, 6 al secondo)
