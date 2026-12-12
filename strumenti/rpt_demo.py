@@ -61,8 +61,19 @@ def leggi(f):
 def ecmwf_025(corsa, passo):
     """10u/10v dello 0,25° ECMWF (copia Google) per corsa AAAAMMGG_HH e passo in ore"""
     d, h = corsa.split("_")
-    base = f"https://storage.googleapis.com/ecmwf-open-data/{d}/{h}z/ifs/0p25/oper/{d}{h}0000-{passo}h-oper-fc"
-    righe = [json.loads(l) for l in urllib.request.urlopen(base + ".index").read().decode().splitlines() if l.strip()]
+    righe = None
+    for fonte in ("https://storage.googleapis.com/ecmwf-open-data", "https://data.ecmwf.int/forecasts",
+                  "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com"):
+        for coda in ("", "-sfc"):
+            base = f"{fonte}/{d}/{h}z/ifs/0p25/oper/{d}{h}0000-{passo}h-oper-fc{coda}"
+            try:
+                righe = [json.loads(l) for l in urllib.request.urlopen(base + ".index").read().decode().splitlines() if l.strip()]
+                print("ECMWF da", base)
+                break
+            except Exception as e:
+                print("niente:", base, e)
+        if righe:
+            break
     campi = {}
     for r in righe:
         if r.get("param") in ("10u", "10v"):
