@@ -65,3 +65,17 @@ jobs:
               gh release upload prove-grib "$U" --clobber
             fi
           done
+      - name: Kothon, un GRIB per giorno
+        run: |
+          # 12/12 (Giano): per ogni giorno un file solo, ogni istante dall'emissione più recente; nome fisso kothon_golfo_<AAAAMMGG>_<333m|1km>.grb2
+          corse=$(python -c "
+          import json,re
+          n=re.compile(r'^phoenician_palermo-(largo|ampio)_(\d{8}_\d{2})_h\d+_inv-no_3dom_(333m|1km)\.grb2$')
+          c=sorted({m.group(2) for a in json.load(open('asset.json')) if (m:=n.match(a['name']))})
+          print(' '.join(c[-3:]))")
+          echo "emissioni: $corse"
+          rm -rf k && mkdir -p k
+          for c in $corse; do gh release download prove-grib -p "phoenician_palermo-*_${c}_h*_inv-no_3dom_*.grb2" -D k || true; done
+          python strumenti/kothon_giorno.py k ko
+          gh release upload prove-grib ko/*.grb2 --clobber
+          ls ko | sed 's#^#https://github.com/${{ github.repository }}/releases/download/prove-grib/#' >> "$GITHUB_STEP_SUMMARY"
