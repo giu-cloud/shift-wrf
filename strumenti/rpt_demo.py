@@ -45,7 +45,7 @@ def leggi(f):
         while (h := ec.codes_grib_new_from_file(fh)) is not None:
             sn = ec.codes_get(h, "shortName")
             r = dt.datetime.strptime(f"{ec.codes_get(h, 'dataDate')}{ec.codes_get(h, 'dataTime'):04d}", "%Y%m%d%H%M")
-            un = ec.codes_get(h, "stepUnits")
+            un = ec.codes_get(h, "indicatorOfUnitOfTimeRange")
             st = ec.codes_get(h, "forecastTime")
             t = r + (dt.timedelta(minutes=st) if un == 0 else dt.timedelta(hours=st))
             ni, nj = ec.codes_get(h, "Ni"), ec.codes_get(h, "Nj")
