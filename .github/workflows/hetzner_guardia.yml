@@ -1,0 +1,19 @@
+name: Guardia Hetzner
+
+# 12/12/2026 (C1.1): ogni ora cancella qualunque macchina Hetzner del progetto accesa da più di 6 ore.
+# Una macchina si paga finché esiste: questa è la seconda protezione, dopo il passo finale di ogni lavoro.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+jobs:
+  guardia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 strumenti/hetzner.py guardia 6 | tee -a "$GITHUB_STEP_SUMMARY"

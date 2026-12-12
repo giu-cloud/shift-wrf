@@ -49,6 +49,9 @@ on:
       domini_grib:
         description: "Domini da scrivere in GRIB (1 = 3 km, 2 = 1 km, 3 = 333 m)"
         default: "2,3"
+      macchina:
+        description: "Dove gira WRF: github, oppure una macchina Hetzner a noleggio (ccx33, ccx53), creata e distrutta da questo lavoro"
+        default: "github"
       avvio_grib:
         description: "Ore di avvio da non scrivere nel GRIB (0 = tutte; la previsione quotidiana usa 3)"
         default: "0"
@@ -74,6 +77,8 @@ jobs:
       RIQ_INV: ${{ inputs.riquadro_inviluppo }}
       ANALISI: ${{ inputs.analisi }}
       IMMAGINE: ghcr.io/giu-cloud/shift-wrf:wrf-4.8.1
+      MACCHINA: ${{ inputs.macchina || 'github' }}
+      HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -119,26 +124,50 @@ jobs:
           g=$(dirname "$(find lavoro/geog -maxdepth 3 -type d -name topo_gmted2010_30s | head -1)")
           [ -f "lavoro/copdem_${AREA_DATI}.tar.gz" ] && { tar xzf "lavoro/copdem_${AREA_DATI}.tar.gz" -C "$g" && rm "lavoro/copdem_${AREA_DATI}.tar.gz"; }
           ls "$g" | tr '\n' ' '; echo; du -sh lavoro/geog
+      - name: Macchina a noleggio (Hetzner)
+        if: env.MACCHINA != 'github'
+        run: |
+          # 12/12 (Giano, C1.1): prova di costo. La macchina si crea qui e si distrugge nel passo finale, sempre.
+          python strumenti/hetzner.py crea "$MACCHINA" "gh-${{ github.run_id }}" > ip.txt
+          IP=$(cat ip.txt); echo "IP=$IP" >> "$GITHUB_ENV"
+          S="ssh -i chiave -o StrictHostKeyChecking=no -o ServerAliveInterval=60 root@$IP"
+          for n in $(seq 1 60); do $S 'command -v docker && test -f /root/pronta' && break; sleep 10; done
+          $S "docker pull -q $IMMAGINE && mkdir -p /root/w"
+          tar czf - lavoro | $S "tar xzf - -C /root/w"
+          tar czf - --exclude=.git --exclude=lavoro --exclude=chiave --exclude=chiave.pub . | $S "mkdir -p /root/w/lavoro/repo_src && tar xzf - -C /root/w/lavoro/repo_src"
+          echo "inizio_noleggio=$(date +%s)" >> "$GITHUB_ENV"
       - name: Catena
         run: |
           mkdir -p lavoro/registri
+          if [ "$MACCHINA" = github ]; then
           fase() { docker run --rm --ulimit stack=1073741824:1073741824 -v "$PWD/lavoro:/lavoro" -v "$PWD:/lavoro/repo:ro" $IMMAGINE \
                      bash /lavoro/repo/strumenti/catena.sh "$1" "$AREA" "$T0" "$T1" "$ORE" "$MAXDOM" "$RIS" "$TARDI"; }
+          giu() { :; }; su() { :; }
+          else
+          S="ssh -i chiave -o StrictHostKeyChecking=no -o ServerAliveInterval=60 root@$IP"
+          fase() { $S "docker run --rm --ulimit stack=1073741824:1073741824 -v /root/w/lavoro:/lavoro -v /root/w/lavoro/repo_src:/lavoro/repo:ro $IMMAGINE \
+                     bash /lavoro/repo/strumenti/catena.sh $1 $AREA $T0 $T1 $ORE $MAXDOM $RIS '$TARDI'"; }
+          giu() { $S "cd /root/w && tar czf - --exclude=lavoro/geog --exclude=lavoro/repo_src lavoro" | tar xzf -; }   # dalla macchina al runner
+          su() { tar czf - lavoro/wps | $S "tar xzf - -C /root/w"; }   # dal runner alla macchina
+          fi
           inizio=$(date +%s)
           {
             fase geogrid || exit 1
             if [ "$COSTA" = "si" ]; then
               [ -f "lavoro/worldcover_${AREA_DATI}.npz" ] || { echo "Costa chiesta ma worldcover_${AREA_DATI}.npz non c'è: fermo (niente costa di WPS in silenzio)"; exit 1; }
-              sudo chown -R "$(id -u):$(id -g)" lavoro
+              giu; sudo chown -R "$(id -u):$(id -g)" lavoro
               python strumenti/costa.py "lavoro/worldcover_${AREA_DATI}.npz" lavoro/wps/geo_em.d0*.nc > lavoro/registri/costa.md || { cat lavoro/registri/costa.md; exit 1; }
-              cat lavoro/registri/costa.md
+              cat lavoro/registri/costa.md; su
             fi
             if [ "$INVILUPPO" = "si" ] || [ "$INVILUPPO" = "sì" ]; then
               sudo chown -R "$(id -u):$(id -g)" lavoro
-              python strumenti/inviluppo.py lavoro/wps/geo_em.d02.nc "lavoro/copdem_${AREA_DATI}.npz" $RIQ_INV || exit 1
+              giu; sudo chown -R "$(id -u):$(id -g)" lavoro
+              python strumenti/inviluppo.py lavoro/wps/geo_em.d02.nc "lavoro/copdem_${AREA_DATI}.npz" $RIQ_INV || exit 1; su
             fi
             fase metgrid || exit 1
-            fase wrf || exit 1
+            fase wrf || { giu; exit 1; }
+            giu
+            if [ "$MACCHINA" != github ]; then m=$(( ($(date +%s) - inizio_noleggio) / 60 )); echo "noleggio $MACCHINA: $m minuti fino alla fine di WRF"; fi
           } 2>&1 | tee lavoro/catena.txt
           echo "fine: $(( $(date +%s) - inizio )) s" | tee -a lavoro/catena.txt
           sudo chown -R "$(id -u):$(id -g)" lavoro
@@ -184,3 +213,7 @@ jobs:
           git add prove
           git commit -m "Prova WRF $giorno" || { echo "niente da salvare"; exit 0; }
           for n in 1 2 3 4 5; do git push -q origin sonde && exit 0; sleep $(( RANDOM % 20 + 5 )); git pull -q --rebase origin sonde; done
+      - name: Distruggi la macchina a noleggio (sempre)
+        if: always() && env.MACCHINA != 'github'
+        run: |
+          python strumenti/hetzner.py distruggi "gh-${{ github.run_id }}" | tee -a "$GITHUB_STEP_SUMMARY"
